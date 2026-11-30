@@ -167,3 +167,4 @@ food_id,nome,categoria,fonte,codice_fonte,data_verifica,kcal_100g,proteine_g,car
 201500,Zucchero (saccarosio),altro,CREA+BDA-IEO,201500+2021_2,2026-11-22,392,0,104.5,0,0,1,0.3,0,0,0,0.1,2,0
 9031,Caffè espresso (senza zucchero),altro,BDA-IEO(dati USDA 171891),9031_2+171891,2026-11-22,2,0.12,0,0.18,0,2,0.13,0,1,0,0.05,80,0
 006650,Pomodori ciliegini,verdura,CREA,006650,2026-11-22,37,1.1,7.2,0.4,1.0,9,0.4,0,40,0,0.18,13,35
+888042,Cioccolato fondente 70-85% (sostituto per fondente 80%),altro,BDA-IEO(sostituto 80%: dati USDA 170273 intervallo 70-85% di cacao),888042_2+170273,2026-11-30,568,7.8,35,42.6,10.9,73,11.9,0,13,0,3.31,228,0

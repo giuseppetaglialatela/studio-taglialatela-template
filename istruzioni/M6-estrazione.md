@@ -491,3 +491,23 @@ del pomodoro da insalata (19), per gli zuccheri (carboidrati 7,2 g contro 2,8).
 **Pomodori piccadilly:** cercati in CREA (cache e sito), BDA-IEO (cache e `BDA_alimenti.xlsx`)
 e USDA (solo «grape» e «cherry» generici): nessuna voce propria. Il nutrizionista ha deciso di
 rinunciare (22/11/2026): niente proxy. Non riprovare senza una fonte nuova.
+
+## 16. CIOCCOLATO FONDENTE 80% — SOSTITUTO 70-85%, 30/11/2026
+
+Per uno spuntino serale di un piano in corso (latte parzialmente scremato e fondente 80%). La
+voce 203020 «Cioccolato fondente» (CREA, carboidrati 49,7 g) è un fondente comune e non
+rappresenta l'80%. CREA non ha fondenti per percentuale di cacao. **Cioccolato fondente 70-85%
+(888042), sostituto dichiarato:** tutte le colonne da BDA-IEO 888042_2 «CIOCCOLATO "FONDENTE"
+70%», che riporta i dati USDA SR Legacy 170273 «Chocolate, dark, 70-85% cacao solids»
+(intervallo, non l'80% esatto: dichiarato nel nome e nella `fonte`). Stesso schema del caffè
+espresso (sezione 14): kcal 568 ricalcolate da BDA con i carboidrati disponibili (35 g = 45,9
+«by difference» USDA meno 10,9 di fibra), non le 598 USDA (derivazione NC). Derivazione USDA
+controllata: proteine, grassi, fibra, calcio, ferro, zinco, magnesio analitici (2-4 campioni,
+dato debole); folati 13 µg e vitamina C 0 da FSANZ tramite BDA. Atwater 554,6 contro 568, 2,4%.
+- **Discordanze, gerarchia applicata (BDA):** B12 0 e colesterolo 0 «zero logici» BDA, contro
+  USDA 0,28 µg e 3 mg analitici (2 campioni, probabile latte in alcuni campioni). Effetto
+  trascurabile (20 g: 0,06 µg e 0,6 mg).
+- **Lipidi:** da BDA 888042_2 (grassi coincidenti, 42,6 g), acidi grassi USDA calcolati (NC);
+  EPA/DHA 0. Nessuna riga in `gap.csv`.
+- Nome per il paziente «Cioccolato fondente 80%», ruolo `dolce`, categoria `altro`, porzione
+  libera (non deperibile, assente da `formati_confezione.csv`).
