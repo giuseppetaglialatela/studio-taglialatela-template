@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/08/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30
+Ultima modifica: 16/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42
 
 ---
 
@@ -135,6 +135,43 @@ giustificate. La misura, invece, o c'è o non c'è: renderla obbligatoria costa
 tre conteggi e restituisce all'autore un numero su cui decidere. Le soglie
 stanno quindi in Q9, e si valuterà se promuoverle dopo tre o quattro lavori.
 
+**B11 — La fonte sostiene la frase** · *R41, aggiunto il 16/12/2026*
+B1 verifica che la fonte ci sia, B9 che la traduzione non esageri. B11 verifica
+che la frase dica ciò che dice la fonte. Si applica alle frasi che contengono un
+numero o un consiglio pratico.
+
+*Come si esegue*:
+1. si prepara l'elenco: frase, passo della fonte con pagina o sezione. Il passo
+   si prende riaprendo la fonte, mai dal testo da controllare;
+2. l'elenco si giudica in una **chat nuova**, con `verificatore_fonti.md`. Chi ha
+   scritto la frase non la giudica;
+3. ogni frase «da rivedere» si corregge, oppure l'autore la conferma e scrive
+   perché.
+
+Formula nel verdetto: `B11 — 34 frasi controllate, 3 da rivedere, tutte sanate`.
+Se il passo della fonte non è disponibile, la frase risulta **non controllata**,
+non superata.
+
+*Il fatto che lo produce*: nei dossier tirzepatide, già impaginati per la
+stampa, un totale di partecipanti era attribuito ai soli trattati e un andamento
+era esteso a un parametro che non lo seguiva.
+*Cosa non copre*: un passo trascritto male o scelto male. Le fonti portanti le
+rilegge l'autore.
+
+**B12 — Coerenza delle cifre** · *R42, aggiunto il 16/12/2026*
+Le stesse grandezze coincidono in corpo, riquadri, figure, tabelle, scheda e
+negli altri testi della serie. Dove differiscono, il testo dice perché: fonte,
+analisi o popolazione diversa. Cifre di analisi diverse non stanno nella stessa
+frase senza dichiararlo.
+
+*Come si verifica*: si elencano le cifre che compaiono più di una volta e quelle
+introdotte da «unico», «solo», «nessuno», e si confrontano. B11 non le vede,
+perché guarda una frase alla volta.
+
+*Il fatto che lo produce*: un dossier definiva «unica» una scala di apporto
+proteico mentre due testi della stessa serie ne citavano una seconda; un altro
+univa in una frase due percentuali di analisi diverse dello stesso studio.
+
 ---
 
 ## CONTROLLI DI QUALITÀ
@@ -239,12 +276,14 @@ questo collaudo dichiara di non poter sostituire.
 
 ```
 COLLAUDO — [nome del lavoro]
-Bloccanti: 10/10 superati
+Bloccanti: 12/12 superati
 Misure (B10): corpo 11.240 battute (corpo, spazi inclusi, marcatori esclusi)
               sostanza 81% / strumentale 19%
               prima informazione usabile al 2%
 Bloccanti (dettaglio): B1 — 7 non marcate (5 raccordi, 2 aperture),
                             di cui 1 priva di fonte, tutte sanate
+                       B11 — 34 frasi controllate, 3 da rivedere, sanate
+                       B12 — 18 cifre ripetute confrontate, 1 corretta
 Qualità: 7/10 — rilievi su Q3 (sezione 2.2 senza implicazione operativa),
                 Q5 (margine di formato nullo),
                 Q9 (scostamento +19 punti dalla stima del GATE 1)
