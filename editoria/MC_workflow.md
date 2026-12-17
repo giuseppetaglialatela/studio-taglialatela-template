@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/12/2026 · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43
+Ultima modifica: 17/12/2026 · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -237,7 +237,15 @@ caso, non sul meccanismo. Il meccanismo segue e serve a generalizzare. Il
 contesto normativo, se serve, **chiude** il pezzo spiegando perché quel problema
 sfugge — non lo apre chiedendo pazienza al lettore.
 
-**Questo passo si chiude con l'approvazione dell'autore.**
+**Saggio di prosa** *(R44, 17/12/2026)*. Con lo scheletro si presentano un
+capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Si
+approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
+in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
+L'autore l'ha visto alla quarta versione: nella riscrittura sono rimaste uguali 3
+frasi su 89, e i due giri del revisore (B11) già fatti non valevano più.
+
+**Questo passo si chiude con l'approvazione dell'autore**, che riguarda scheletro
+e saggio insieme.
 
 ---
 
@@ -415,17 +423,20 @@ lettore — e non su tutto il registro. Sulle altre il costo supererebbe il
 beneficio.
 
 Tre verifiche, per tipo di fonte:
-1. **Articoli**: controllo di ritiro o correzione (PubMed segnala *Retracted
-   publication* ed *Erratum* sulla voce stessa).
+1. **Articoli**: controllo di ritiro o correzione. **Lo esegue il motore** *(R45,
+   17/12/2026)*: pagina PubMed della voce, oppure
+   `api.crossref.org/works?filter=updates:<DOI>`, dove zero risultati vuol dire
+   nessun avviso depositato. Provato su sei fonti su sei. Se nessuna delle due
+   risponde, la voce passa all'elenco manuale.
 2. **RCP**: data dell'ultima revisione dello stampato del prodotto dispensato,
    non della classe. Se la data è più recente di `data_consultazione`, la fonte
    si riapre.
 3. **Principi attivi citati**: presenza di Note Informative Importanti
    successive alla consultazione.
 
-**Si dichiara come consegna manuale, e questo fa parte della regola.** La banca
+**Le verifiche 2 e 3 sono una consegna manuale, e questo fa parte della regola.** La banca
 dati AIFA è un'applicazione lato client e `salute.gov.it` blocca il fetch
-automatico: il motore non può eseguire queste tre verifiche da solo. Il PASSO 8
+automatico: il motore non può eseguire queste due verifiche da solo. Il PASSO 8
 produce quindi l'**elenco puntuale di cosa va guardato** — quali fonti, quali
 prodotti, quali principi attivi — e il lavoro non si chiude finché l'esito non
 rientra. Una regola scritta come se la verifica fosse automatica fallirebbe in
@@ -441,6 +452,9 @@ primo incontro.
 
 Si producono tutti gli elementi definiti in MD per il formato di destinazione,
 si esegue il collaudo di ME, e solo se l'esito è positivo si consegna.
+
+**Prima legge l'autore, poi il revisore** (R44): B11 si esegue una volta sola, sul
+testo di cui l'autore ha già approvato il tono.
 
 ---
 

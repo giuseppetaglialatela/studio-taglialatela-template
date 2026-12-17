@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, A5, A6
+Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, A5, A6
 
 Questo file resta SEMPRE attivo. Tutto il resto si carica su richiesta dal
 router (sezione 4).
@@ -378,6 +378,7 @@ Se mancano, si chiedono PRIMA di iniziare, tutte insieme:
 
 - Tema e delimitazione (cosa copre e cosa NON copre)
 - Committente e formato di destinazione
+- **Chi legge, chi decide se pubblicarlo o comprarlo, e che cosa gli serve** (R44)
 - Durata formativa dichiarata o lunghezza attesa
 - **Convenzione di conteggio della testata o del provider**, se il formato ha un
   limite di lunghezza: corpo soltanto o anche titolo e sommario, spazi inclusi o

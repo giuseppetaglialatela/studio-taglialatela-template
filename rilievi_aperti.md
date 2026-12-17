@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 23/08/2026 · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 17/12/2026 · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -169,6 +169,26 @@ cifra oraria, con la divergenza dichiarata in nota.
 
 ---
 
+### A10 · MA e MB — dove sta il registro delle fonti
+**Modifica.** MA 4 (24/08/2026) vuole in `editoria/` solo il motore e i lavori in
+`lavori/<commessa>/`. MA 7 e MB fanno invece caricare `fonti.csv` in `editoria/`.
+Va tolta la contraddizione, secondo la decisione dell'autore: nel repository, che è
+pubblico, solo ciò che riguarda il motore.
+
+**Fatto (17/12/2026).** Le otto voci dell'articolo sul PDRN stavano per essere
+caricate in `editoria/`; le ha fermate l'autore.
+
+**Dove.** MA 4 e 7, MB, MC 2 e 4, MD. Insieme allo spostamento dei lavori.
+
+---
+
+### A11 · MA — istruzioni per i caricamenti a mano
+**Modifica.** Archiviare la parte di MA 4 su rinomine, editor e caricamenti (circa
+5.400 caratteri) quando i file li caricherà solo Claude. **Non prima**: al
+17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
+
+---
+
 ## B. CANDIDATI — non sono rilievi finché non hanno un fatto
 
 Stanno qui per non essere riscoperti da capo, **non** per essere applicati.
@@ -184,6 +204,11 @@ Nessuno dei due diventa regola senza un difetto osservato su un lavoro reale.
   ciò che si può usare da un abstract, e una fonte non aperta non si può
   assegnare (vedi A1). I due vincoli tirano in direzioni opposte e la cosa va
   risolta prima, non dopo.
+- **B3 · Scheda per ogni studio portante.** Disegno, esito nei due bracci, che cosa
+  dichiarano gli autori, che cosa mostrano le figure, chi firma. *Da provare sul
+  prossimo articolo:* nel PDRN era stato omesso un risultato favorevole dichiarato
+  dagli autori, e il revisore che legge solo l'elenco non può vederlo. *Contro:*
+  è lavoro in più, e non è dimostrato che l'avrebbe evitato.
 
 ---
 
