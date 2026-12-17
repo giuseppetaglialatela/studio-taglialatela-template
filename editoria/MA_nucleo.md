@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, A5, A6
+Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
 
 Questo file resta SEMPRE attivo. Tutto il resto si carica su richiesta dal
 router (sezione 4).
@@ -190,25 +190,23 @@ Base raw:
 | MB | `MB_bibliografia.md` | Registro fonti, gerarchia, accesso alle fonti, citazioni, schema CSV | — |
 | MC | `MC_workflow.md` | I nove passi, gate di verifica, budget di testo, gestione dei buchi | MB |
 | MD | `MD_formati.md` | Specifiche di consegna per ciascun formato, regole delle schede di testata | — |
-| — | `fonti.csv` | Dati: registro delle fonti (governato da MB) | MB |
+| — | `fonti.csv` | Dati: registro delle fonti (governato da MB). Sta nei documenti del progetto Claude, `claude/fonti.csv`, **non su GitHub** | MB |
 | — | `schede_testata.md` | Dati: schede delle testate misurate (governato da MD) | MD |
 | ME | `ME_collaudo.md` | Controlli pre-consegna | MB, MD |
 | — | `conta.py` | Strumento: contatore canonico del corpo (governato da MD) | MD |
 | — | `estrai_frasi.py` | Strumento: estrae le frasi da verificare sulle fonti (governato da ME, B11) | ME |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
-**Il motore è generico, il lavoro è specifico** *(24/08/2026).* La cartella
-`editoria/` contiene **soltanto** i cinque moduli, i due file di dati del motore,
-i due strumenti `.py` e `verificatore_fonti.md`. I file di una commessa — registro fonti, note d'uso, obiettivi
-formativi, scheletro, corpo del testo, pacchetto di consegna, estratti — stanno
-in `lavori/<commessa>/`, una cartella per commessa.
+**Nel repository sta solo il motore** *(R46, 17/12/2026; sostituisce la regola del
+24/08).* La cartella `editoria/` contiene **soltanto** i cinque moduli, le schede
+di testata, i due strumenti `.py` e `verificatore_fonti.md`. I file di una commessa
+— registro delle fonti, note d'uso, obiettivi formativi, scheletro, corpo del
+testo, pacchetto di consegna, estratti — stanno nei documenti del progetto Claude
+della commessa, mai qui: il repository è pubblico.
 
-Motivo: il 23/08/2026 in `editoria/` convivevano i cinque moduli e tre commesse
-diverse, trentotto file. Il difetto non è di ordine, è di collisione: alla seconda
-commessa `fonti.csv` collide con sé stesso, e non c'è modo di caricare il motore
-senza caricare anche il lavoro di qualcun altro. `rilievi_aperti.md` resta in
-**radice**, perché raccoglie i rilievi sul motore e non su una commessa: i rilievi
-di commessa restano nei file della commessa e non entrano lì.
+Motivo: il 17/12/2026 in `editoria/` c'erano 36 file, 26 dei quali di commessa,
+compresa una dispensa destinata alla vendita. `rilievi_aperti.md` resta in
+**radice**, perché raccoglie i rilievi sul motore e non su una commessa.
 
 **Convenzione sui nomi dei file** *(fissata il 14/08/2026)*
 I nomi dei moduli usano l'**underscore**, mai lo spazio, e sono
@@ -230,7 +228,7 @@ di modifica:
 sostituisce il vecchio, lo affianca. Restano online due copie dello stesso
 modulo, il router ne carica una e l'altra invecchia in silenzio — è lo stesso
 difetto delle copie sciolte dei `.py`. La convenzione vale anche per i file di
-DATI della cartella (`fonti.csv`, `schede_testata.md`), non solo per i moduli.
+DATI della cartella (`schede_testata.md`), non solo per i moduli.
 
 **L'albero si legge dal motore, non a schermo** *(R27, 17/08/2026)*
 La **traduzione automatica del browser altera i nomi dei file** nella pagina di
@@ -396,13 +394,9 @@ sono due moduli diversi.
 ## 7. GESTIONE DELLA SESSIONE
 
 **Consegna a fine sessione**
-Sempre, senza che venga richiesto:
-1. Le righe NUOVE di `fonti.csv` in formato incollabile, con ID già assegnati
-2. Il file `fonti.csv` completo aggiornato, come allegato
-3. Il link diretto della pagina di upload
-
-Pagina di upload:
-`https://github.com/giuseppetaglialatela/studio-taglialatela-template/upload/main/editoria`
+Sempre, senza che venga richiesto: le voci nuove si aggiungono a `claude/fonti.csv`
+nel progetto, con ID già assegnati, e si dice in una riga quali sono. All'autore
+non si chiede di caricare il registro.
 
 **Peso della chat**
 Avvisare quando una chat diventa pesante, PRIMA del punto in cui una risposta

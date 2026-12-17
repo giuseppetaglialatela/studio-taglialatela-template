@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -24,17 +24,12 @@ legge PRIMA di cercare, perché una fonte già presente non va ricercata.
 
 ## 2. CARICAMENTO E ACCESSO ALLE FONTI
 
-### 2.1 Caricamento del registro — da GitHub, con `curl`
+### 2.1 Caricamento del registro — dal progetto Claude *(R46, 17/12/2026)*
 
-Base raw:
-`https://raw.githubusercontent.com/giuseppetaglialatela/studio-taglialatela-template/refs/heads/main/editoria/`
-
-Con `bash` + `curl`, non con web_fetch (su GitHub fallisce spesso per robots.txt).
-
-```
-curl -s .../editoria/MB_bibliografia.md
-curl -s .../editoria/fonti.csv
-```
+Il registro è il documento `claude/fonti.csv` del progetto in cui si lavora, e si
+legge con lo strumento dei documenti di progetto. Non sta su GitHub, che è
+pubblico e contiene solo il motore. I moduli si caricano invece da GitHub con
+`bash` + `curl` (MA sezione 4).
 
 Si carica UNA VOLTA per sessione. Se il caricamento fallisce, si dichiara e ci
 si ferma: non si procede a memoria su un registro non letto, perché il rischio
@@ -404,41 +399,23 @@ riferimento»: un'affermazione senza fonte in una bozza tende a sopravvivere fin
 al deliverable.
 
 **A fine sessione**
-Produco due cose, sempre, senza che vengano richieste:
-1. Le righe NUOVE in formato CSV pronte da incollare, con gli ID già assegnati
-   in continuità con l'ultimo presente nel file
-2. Il file `fonti.csv` completo e aggiornato, come allegato scaricabile
+Aggiungo le voci nuove a `claude/fonti.csv` nel progetto, con gli ID in
+continuità, e dico in una riga quali sono. All'autore non chiedo di caricarlo.
 
 **Assegnazione degli ID**
 Leggo l'ultimo `id` presente e proseguo. Mai ripartire da `F001`. Mai riusare un
 id di una riga rimossa.
 
-**Stato reale del file online**
-Prima di dichiarare che il registro online è indietro rispetto alla copia di
-lavoro, lo si scarica e si contano le righe. Il 14/08/2026 un documento di
-passaggio dichiarava il file online fermo a 3 righe: ne conteneva 15, già
-aggiornate. Un conteggio costa una riga di comando.
+Nel registro del progetto Utifar mancano gli ID F021-F066: sono le voci della
+dispensa Mediserve, archiviate con quella commessa. Non si riusano.
 
 ---
 
-## 8. AGGIORNAMENTO DEL FILE — passaggio manuale
+## 8. AGGIORNAMENTO DEL FILE
 
-Il caricamento su GitHub non è automatizzabile da qui: va fatto a mano.
-
-Pagina di upload della cartella:
-`https://github.com/giuseppetaglialatela/studio-taglialatela-template/upload/main/editoria`
-
-Si trascina il `fonti.csv` aggiornato, stesso nome, e si preme «Commit changes»
-in fondo alla pagina — passaggio che da cellulare finisce sotto la piega.
-
-**Questo è il punto debole del sistema e va detto chiaramente**: se il file non
-viene ricaricato a fine sessione, il lavoro di annotazione di quella sessione è
-perso e alla successiva le stesse fonti verranno ricercate da capo. Il registro
-vale quanto la costanza con cui viene aggiornato.
-
-Mitigazione: il file completo va consegnato in conversazione a fine sessione
-insieme al link diretto sopra, così il caricamento è un gesto di trenta secondi
-e non un compito da ricordare.
+Lo fa il motore, scrivendo `claude/fonti.csv` nel progetto. Se la scrittura non
+riesce, si dichiara subito e si consegna il file in conversazione: una voce non
+salvata è una fonte che verrà ricercata da capo.
 
 ---
 

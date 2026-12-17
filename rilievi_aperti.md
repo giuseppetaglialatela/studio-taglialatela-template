@@ -169,16 +169,9 @@ cifra oraria, con la divergenza dichiarata in nota.
 
 ---
 
-### A10 · MA e MB — dove sta il registro delle fonti
-**Modifica.** MA 4 (24/08/2026) vuole in `editoria/` solo il motore e i lavori in
-`lavori/<commessa>/`. MA 7 e MB fanno invece caricare `fonti.csv` in `editoria/`.
-Va tolta la contraddizione, secondo la decisione dell'autore: nel repository, che è
-pubblico, solo ciò che riguarda il motore.
-
-**Fatto (17/12/2026).** Le otto voci dell'articolo sul PDRN stavano per essere
-caricate in `editoria/`; le ha fermate l'autore.
-
-**Dove.** MA 4 e 7, MB, MC 2 e 4, MD. Insieme allo spostamento dei lavori.
+### A10 · MA e MB — dove sta il registro delle fonti — CHIUSO il 17/12/2026
+Nel repository resta solo il motore (R46). Il registro e i file delle commesse
+stanno nei documenti del progetto Claude; 26 file di commessa tolti da `editoria/`.
 
 ---
 
