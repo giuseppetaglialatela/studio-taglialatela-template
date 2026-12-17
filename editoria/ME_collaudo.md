@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 16/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42
+Ultima modifica: 17/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42
 
 ---
 
@@ -141,20 +141,42 @@ che la frase dica ciò che dice la fonte. Si applica alle frasi che contengono u
 numero o un consiglio pratico.
 
 *Come si esegue*:
-1. si prepara l'elenco: frase, passo della fonte con pagina o sezione. Il passo
-   si prende riaprendo la fonte, mai dal testo da controllare;
-2. l'elenco si giudica in una **chat nuova**, con `verificatore_fonti.md`. Chi ha
+1. `estrai_frasi.py` ricava dal testo finito le frasi con cifre, quantità o
+   parole assolute. I consigli pratici senza numeri si aggiungono a mano. Una
+   riga si toglie solo se non afferma nulla che dipenda da una fonte, e si
+   dichiara quante se ne sono tolte;
+2. si compilano fonte, pagina, studio e passo. Il passo si prende riaprendo la
+   fonte, mai dal testo da controllare, e deve coprire **ogni** parte della
+   frase, compresi dose, gruppo e grandezza misurata. Se la stesura ha seguito
+   MC 7.2 i passi ci sono già: si controlla che siano completi;
+3. l'elenco si giudica con `verificatore_fonti.md` in un ambiente isolato,
+   descritto in quel file: una chat nuova dentro un progetto non lo è. Chi ha
    scritto la frase non la giudica;
-3. ogni frase «da rivedere» si corregge, oppure l'autore la conferma e scrive
-   perché.
+4. per ogni frase **non coperta** si riapre la fonte. Se il punto c'è, si completa
+   il passo e la frase si rigiudica; se non c'è, è un difetto del testo;
+5. ogni difetto si corregge, oppure l'autore conferma la frase e scrive perché.
+   Un **errore** si conferma solo dopo aver riletto la fonte.
 
-Formula nel verdetto: `B11 — 34 frasi controllate, 3 da rivedere, tutte sanate`.
-Se il passo della fonte non è disponibile, la frase risulta **non controllata**,
-non superata.
+Formula nel verdetto: `B11 — 34 frasi controllate (6 tolte), 3 da rivedere (1
+errore), 2 non coperte: 1 passo completato, 1 difetto; tutte sanate`.
+Se la fonte non è disponibile, la frase risulta **non controllata**, non superata.
 
 *Il fatto che lo produce*: nei dossier tirzepatide, già impaginati per la
 stampa, un totale di partecipanti era attribuito ai soli trattati e un andamento
 era esteso a un parametro che non lo seguiva.
+*Il fatto che produce i passi 1, 3 e 4* (17/12/2026): alla prima prova su un
+testo reale 5 segnalazioni su 7 erano passi incompleti, non difetti del testo, e
+la scelta delle frasi era discrezionale.
+*Affidabilità misurata*: 17 difetti inseriti su 17 (16/12/2026) e 4 su 4
+(17/12/2026, versione del 16/12, una esecuzione), con almeno 2 difetti reali
+sfuggiti. Versione del 17/12, due esecuzioni su 29 frasi: trovati in entrambe
+tutti i 14 errori reali presi dal registro, 1 inserito e 2 passi tagliati;
+giudizio uguale in 27 frasi su 29; su 12 frasi corrette, 1 segnalata nella prima e
+3 nella seconda. Limiti: frasi riscritte una per una a partire dal registro,
+quindi più nette che in un capoverso; isolamento parziale. I ritocchi successivi
+(gravità, studio nominato) non sono stati riprovati.
+I risultati stanno qui e non nel file del verificatore, che non deve sapere
+quanti difetti aspettarsi.
 *Cosa non copre*: un passo trascritto male o scelto male. Le fonti portanti le
 rilegge l'autore.
 
@@ -282,7 +304,7 @@ Misure (B10): corpo 11.240 battute (corpo, spazi inclusi, marcatori esclusi)
               prima informazione usabile al 2%
 Bloccanti (dettaglio): B1 — 7 non marcate (5 raccordi, 2 aperture),
                             di cui 1 priva di fonte, tutte sanate
-                       B11 — 34 frasi controllate, 3 da rivedere, sanate
+                       B11 — 34 frasi controllate, 3 da rivedere, 2 non coperte, sanate
                        B12 — 18 cifre ripetute confrontate, 1 corretta
 Qualità: 7/10 — rilievi su Q3 (sezione 2.2 senza implicazione operativa),
                 Q5 (margine di formato nullo),

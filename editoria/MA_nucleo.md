@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 24/08/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, A5, A6
+Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, A5, A6
 
 Questo file resta SEMPRE attivo. Tutto il resto si carica su richiesta dal
 router (sezione 4).
@@ -194,10 +194,12 @@ Base raw:
 | — | `schede_testata.md` | Dati: schede delle testate misurate (governato da MD) | MD |
 | ME | `ME_collaudo.md` | Controlli pre-consegna | MB, MD |
 | — | `conta.py` | Strumento: contatore canonico del corpo (governato da MD) | MD |
+| — | `estrai_frasi.py` | Strumento: estrae le frasi da verificare sulle fonti (governato da ME, B11) | ME |
+| — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
 **Il motore è generico, il lavoro è specifico** *(24/08/2026).* La cartella
-`editoria/` contiene **soltanto** i cinque moduli, i due file di dati del motore
-e `conta.py`. I file di una commessa — registro fonti, note d'uso, obiettivi
+`editoria/` contiene **soltanto** i cinque moduli, i due file di dati del motore,
+i due strumenti `.py` e `verificatore_fonti.md`. I file di una commessa — registro fonti, note d'uso, obiettivi
 formativi, scheletro, corpo del testo, pacchetto di consegna, estratti — stanno
 in `lavori/<commessa>/`, una cartella per commessa.
 

@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 19/08/2026 · Dipendenze: MB, MD · Rilievi R33, R35, R37
+Ultima modifica: 17/12/2026 · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43
 
 ---
 
@@ -341,6 +341,13 @@ quale sia ammissibile.
 ### 7.2 Regole di stesura
 
 - Ogni affermazione tecnica porta `[Fxxx]` in linea, scritto contestualmente
+- **Il passo si salva insieme alla frase** *(R43, 17/12/2026)*. Per ogni frase con
+  un numero o un consiglio pratico si copia subito in `passi_fonte.md`, nella
+  cartella della commessa, la riga dell'elenco B11: frase, fonte, pagina, studio,
+  passo letterale. Se il passo non c'è, la frase non si scrive. *Il fatto che lo
+  produce*: al collaudo del 17/12/2026 i passi raccolti a testo finito erano
+  incompleti in 5 segnalazioni su 7. All'autore arrivano solo gli errori che
+  cambiano un consiglio pratico e i casi che la fonte non risolve
 - **La stesura procede una sezione alla volta**, avendo davanti le sole fonti
   mappate su quella sezione al PASSO 5 e il loro `conflitto_dichiarato`. Non si
   genera il corpo intero in un blocco unico. Il motivo è documentato dalla
