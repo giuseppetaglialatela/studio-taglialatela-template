@@ -195,11 +195,12 @@ Base raw:
 | ME | `ME_collaudo.md` | Controlli pre-consegna | MB, MD |
 | — | `conta.py` | Strumento: contatore canonico del corpo (governato da MD) | MD |
 | — | `estrai_frasi.py` | Strumento: estrae le frasi da verificare sulle fonti (governato da ME, B11) | ME |
+| — | `controlla_tipografia.py` | Strumento: richiami attaccati a cifre, autori senza nota, cifre senza richiamo (governato da ME, B13) | ME |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
 **Nel repository sta solo il motore** *(R46, 17/12/2026; sostituisce la regola del
 24/08).* La cartella `editoria/` contiene **soltanto** i cinque moduli, le schede
-di testata, i due strumenti `.py` e `verificatore_fonti.md`. I file di una commessa
+di testata, i tre strumenti `.py` e `verificatore_fonti.md`. I file di una commessa
 — registro delle fonti, note d'uso, obiettivi formativi, scheletro, corpo del
 testo, pacchetto di consegna, estratti — stanno nei documenti del progetto Claude
 della commessa, mai qui: il repository è pubblico.

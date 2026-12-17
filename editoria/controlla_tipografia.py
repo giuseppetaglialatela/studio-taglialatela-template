@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Controlli tipografici meccanici sul corpo di un articolo (ME, B13).
+
+Uso: python3 controlla_tipografia.py testo.md [--fonti fonti.csv]
+
+Tre controlli, nessun giudizio sul significato:
+  T1  richiamo attaccato a una cifra: dopo l'impaginazione l'apice si legge come
+      parte del numero («26²», «1:16»). Conta anche una cifra seguita solo da
+      punteggiatura prima del richiamo.
+  T2  autore citato per nome senza una nota sua: con --fonti, il richiamo della
+      frase deve puntare a una voce il cui primo autore è quel cognome.
+  T3  cifra senza richiamo nella stessa frase. È un elenco da valutare, non un
+      errore: una cifra può venire dalla frase precedente o non essere un dato.
+Richiami riconosciuti: [F012], [F012, F014], [3], [3,4], apici ¹²³.
+Salta titoli, sezioni di servizio e bibliografia. Esce 1 se trova T1 o T2.
+"""
+import re
+import sys
+
+RICH = r"(?:\[(?:F?\d+)(?:\s*,\s*F?\d+)*\]|[¹²³⁴⁵⁶⁷⁸⁹⁰]+)"
+T1 = re.compile(r"(\d[\d.,]*)\s*([.,;:]?)\s*(" + RICH + ")")
+AUTORE = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ'’-]+)(?:\s+(?:et al\.|e coll\.|e colleghi)|\s+\(?((?:19|20)\d{2})\b)")
+# cifre che sono parte di nomi o codici: N01, H2, B12, CYP3A4, Note 1 e 48
+CODICE = re.compile(r"(?<![\w])(?:[A-Za-z]+\d+[A-Za-z\d]*|Note?\s+\d+(?:\s*(?:e|,)\s*\d+)*|(?:sezione|paragrafo|n\.)\s+[\d.]+(?:/\d+)?)(?![\w])")
+CIFRA = re.compile(r"(?<![\w/])\d+(?:[.,]\d+)?")
+SERVIZIO = re.compile(r"^#+\s*(?:\d+[.)]\s*)?(?:bibliografia|riferimenti|nota biografica|note redazionali|"
+                      r"titoli proposti|pacchetto|dichiarazion|scheda per la redazione)", re.I)
+FRASE = re.compile(r"(?<=[.!?])(?:\s*" + RICH + r")*\s+(?=[«\"(]?[A-ZÀ-Ý])")
+NONDATO = re.compile(r"^(?:19|20)\d{2}$")
+
+
+def capoversi(testo):
+    fuori = False
+    for riga in testo.split("\n"):
+        s = riga.strip()
+        if s.startswith("#"):
+            fuori = bool(SERVIZIO.match(s))
+            continue
+        if fuori or not s or s.startswith(("---", "|", ">", "*(", "**A —", "**B —", "**Occhiello", "**Sommario", "Tema ")):
+            continue
+        yield s
+
+
+def frasi(cap):
+    pos = 0
+    for m in FRASE.finditer(cap):
+        yield cap[pos:m.end()].strip()
+        pos = m.end()
+    if cap[pos:].strip():
+        yield cap[pos:].strip()
+
+
+def primi_autori(percorso):
+    out = {}
+    for riga in open(percorso, encoding="utf-8"):
+        c = riga.split("|")
+        if len(c) > 3 and re.match(r"F\d+$", c[0]):
+            out[c[0]] = c[3].split()[0].strip(",.").lower() if c[3].split() else ""
+    return out
+
+
+def main(argv):
+    if not argv or argv[0].startswith("-"):
+        print(__doc__)
+        return 2
+    autori = primi_autori(argv[argv.index("--fonti") + 1]) if "--fonti" in argv else None
+    testo = open(argv[0], encoding="utf-8").read()
+    t1, t2, t3 = [], [], []
+    for cap in capoversi(testo):
+        for m in T1.finditer(cap):
+            t1.append(f"«…{cap[max(0, m.start() - 35):m.end()]}»")
+        for f in frasi(cap):
+            pulita = CODICE.sub(" ", re.sub(RICH, " ", f))
+            cifre = [c for c in CIFRA.findall(pulita) if not NONDATO.match(c)]
+            rich = re.findall(r"F\d+", " ".join(re.findall(RICH, f)))
+            if cifre and not re.search(RICH, f):
+                t3.append(f"{', '.join(cifre[:4])} — «{f[:110]}{'…' if len(f) > 110 else ''}»")
+            for m in AUTORE.finditer(f):
+                nome = m.group(1)
+                if nome in ("Nota", "Note", "Regolamento", "Decreto", "Legge", "Tabella", "Figura"):
+                    continue
+                if not re.search(RICH, f):
+                    t2.append(f"{nome}: nessun richiamo nella frase — «{f[:90]}…»")
+                elif autori is not None and rich and not any(autori.get(r, "") == nome.lower() for r in rich):
+                    t2.append(f"{nome}: il richiamo punta a {', '.join(rich)}, primo autore diverso — «{f[:90]}…»")
+    print(f"T1 richiamo attaccato a una cifra: {len(t1)}")
+    for x in t1:
+        print("   ", x)
+    print(f"T2 autore senza nota propria: {len(t2)}" + ("" if autori is not None else " (senza --fonti: solo frasi senza richiamo)"))
+    for x in t2:
+        print("   ", x)
+    print(f"T3 cifre senza richiamo nella frase, da valutare: {len(t3)}")
+    for x in t3:
+        print("   ", x)
+    return 1 if t1 or t2 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

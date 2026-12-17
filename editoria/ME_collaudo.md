@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42
+Ultima modifica: 17/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -195,6 +195,18 @@ perché guarda una frase alla volta.
 *Il fatto che lo produce*: un dossier definiva «unica» una scala di apporto
 proteico mentre due testi della stessa serie ne citavano una seconda; un altro
 univa in una frase due percentuali di analisi diverse dello stesso studio.
+
+**B13 — Controllo tipografico** · *R47, aggiunto il 17/12/2026*
+`python3 controlla_tipografia.py testo.md --fonti fonti.csv` sul corpo, prima di
+generare il file. Bloccano: un richiamo attaccato a una cifra (T1), che
+nell'impaginato si legge come parte del numero; un autore citato per nome senza
+una nota sua (T2). L'elenco T3, cifre senza richiamo nella frase, si valuta:
+non è un errore in sé. Lo strumento non giudica il significato.
+
+*Il fatto che lo produce*: l'articolo sugli IPP, già approvato e passato dal
+revisore, stampava «Note 1 e 48.3». Sui cinque articoli scritti fino al
+17/12/2026 lo strumento ha trovato 5 richiami attaccati a una cifra; su un testo
+con 5 difetti inseriti li ha trovati tutti, senza falsi allarmi.
 
 ---
 
