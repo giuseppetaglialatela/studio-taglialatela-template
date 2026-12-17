@@ -2,9 +2,10 @@
 """Prepara l'elenco per verificatore_fonti.md (ME, B11).
 
 Uso: python3 estrai_frasi.py testo.md [altro.docx ...] > elenco.md
-Estrae ogni frase che contiene una cifra, una quantita' in lettere o una parola
-assoluta, saltando bibliografia e sezioni di servizio. I consigli pratici senza numeri NON vengono trovati: si aggiungono a
-mano. Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
+Elenca TUTTE le frasi, saltando bibliografia e sezioni di servizio. La colonna
+Motivo segnala cifre, quantita' in lettere e parole assolute; «da valutare» vuol
+dire che chi prepara l'elenco decide se la frase dipende da una fonte, e toglie
+la riga solo se non ne dipende. Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
 """
 import re
 import sys
@@ -99,11 +100,11 @@ def motivo(f):
         return "quantità"
     if ASSOLUTE.search(pulita):
         return "assoluta"
-    return None
+    return "da valutare"
 
 
 def main(percorsi):
-    n, totale, conti, righe, saltate = 0, 0, {}, [], []
+    n, conti, righe, saltate = 0, {}, [], []
     for p in percorsi:
         sezione = "-"
         for tipo, t in (blocchi_docx(p) if p.lower().endswith(".docx") else blocchi_md(p)):
@@ -116,16 +117,16 @@ def main(percorsi):
             if SERVIZIO.match(sezione):
                 continue
             for f in ([t] if tipo != "testo" else frasi(t)):
-                totale += 1
+                if not re.search(r"[A-Za-zÀ-ÿ]", f):
+                    continue
                 m = motivo(f)
-                if m:
-                    n += 1
-                    conti[m] = conti.get(m, 0) + 1
-                    righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {f.replace('|', '/')} | | | | |")
+                n += 1
+                conti[m] = conti.get(m, 0) + 1
+                righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {f.replace('|', '/')} | | | | |")
     print("| N. | Motivo | Sezione | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |")
     print("|---|---|---|---|---|---|---|---|")
     print("\n".join(righe))
-    print(f"{totale} frasi lette, {n} estratte: " + ", ".join(f"{k} {v}" for k, v in sorted(conti.items())),
+    print(f"{n} frasi elencate: " + ", ".join(f"{k} {v}" for k, v in sorted(conti.items())),
           file=sys.stderr)
     if saltate:
         print("Sezioni saltate: " + "; ".join(saltate), file=sys.stderr)

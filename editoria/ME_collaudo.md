@@ -137,14 +137,14 @@ stanno quindi in Q9, e si valuterà se promuoverle dopo tre o quattro lavori.
 
 **B11 — La fonte sostiene la frase** · *R41, aggiunto il 16/12/2026*
 B1 verifica che la fonte ci sia, B9 che la traduzione non esageri. B11 verifica
-che la frase dica ciò che dice la fonte. Si applica alle frasi che contengono un
-numero o un consiglio pratico.
+che la frase dica ciò che dice la fonte. Si applica a ogni frase che dipende da
+una fonte, anche senza numeri.
 
 *Come si esegue*:
-1. `estrai_frasi.py` ricava dal testo finito le frasi con cifre, quantità o
-   parole assolute. I consigli pratici senza numeri si aggiungono a mano. Una
-   riga si toglie solo se non afferma nulla che dipenda da una fonte, e si
-   dichiara quante se ne sono tolte;
+1. `estrai_frasi.py` elenca tutte le frasi del testo finito e segnala quelle con
+   cifre, quantità o parole assolute. Una riga si toglie solo se non afferma
+   nulla che dipenda da una fonte (scene, giudizi dichiarati come propri,
+   raccordi), e si dichiara quante se ne sono tolte;
 2. si compilano fonte, pagina, studio e passo. Il passo si prende riaprendo la
    fonte, mai dal testo da controllare, e deve coprire **ogni** parte della
    frase, compresi dose, gruppo e grandezza misurata. Se la stesura ha seguito
@@ -166,7 +166,9 @@ stampa, un totale di partecipanti era attribuito ai soli trattati e un andamento
 era esteso a un parametro che non lo seguiva.
 *Il fatto che produce i passi 1, 3 e 4* (17/12/2026): alla prima prova su un
 testo reale 5 segnalazioni su 7 erano passi incompleti, non difetti del testo, e
-la scelta delle frasi era discrezionale.
+la scelta delle frasi era discrezionale. Nella seconda prova dello stesso giorno
+l'estrattore cercava solo cifre e parole assolute e ha mancato 5 frasi su 11, di
+cui 3 delle 4 poi contestate: da qui l'elenco completo.
 *Affidabilità misurata*: 17 difetti inseriti su 17 (16/12/2026) e 4 su 4
 (17/12/2026, versione del 16/12, una esecuzione), con almeno 2 difetti reali
 sfuggiti. Versione del 17/12, due esecuzioni su 29 frasi: trovati in entrambe
