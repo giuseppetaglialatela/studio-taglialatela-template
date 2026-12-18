@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 18/12/2026 (testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -254,6 +254,8 @@ sfugge — non lo apre chiedendo pazienza al lettore.
 
 **Saggio di prosa** *(R44, 17/12/2026)*. Con lo scheletro si presentano un
 capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Si
+scrivono dopo aver riletto il testo modello di tono del committente, indicato
+nella sua scheda di testata; se manca, l'autore lo sceglie al PASSO 0. Si
 approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
 in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
 L'autore l'ha visto alla quarta versione: nella riscrittura sono rimaste uguali 3
