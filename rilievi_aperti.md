@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -201,21 +201,18 @@ Nessuno dei due diventa regola senza un difetto osservato su un lavoro reale.
 
 ## C. PENDENTI OPERATIVI — non sono modifiche ai moduli
 
-### C1 · Rinomina dei cinque file di estratti — NON è una cancellazione
-`F024 estratti.md`, `F034 estratti.md`, `F035 estratti.md`, `F036 estratti.md`,
-`F037 estratti.md`.
+### C1 · `schede testata addendum.md` — NON è un duplicato
+**Verifica del 18/12/2026.** È l'unico esemplare delle schede 2, 3 e 4 (iFarma,
+Tema Farmacia News, Edra): `schede_testata.md` contiene solo la scheda 1 (Utifar).
+Il file stesso dice «da innestare in `schede_testata.md` dopo la sezione 8 della
+scheda 1», e l'innesto non è mai stato fatto. Le versioni precedenti di questo
+rilievo lo davano per cancellabile: era sbagliato.
 
-**Correzione del 21/08/2026, importante.** I pacchetti precedenti li elencavano
-fra le «copie col nome corrotto da cancellare». **Non sono copie: sono gli unici
-esemplari.** Non esiste alcuna versione con l'underscore. Sono stati usati tutti
-e cinque per scrivere l'unità 4. Cancellarli avrebbe distrutto il materiale su
-cui poggiano le sezioni 4.2, 4.4 e 4.5.
+**Azione:** innestare le tre schede in `schede_testata.md`; solo dopo, con la
+conferma dell'autore, il file si toglie.
 
-**Azione corretta:** rinomina dall'editor di GitHub (MA R14), un file alla volta,
-`F0xx estratti.md` → `F0xx_estratti.md`. Non prima della chiusura del PASSO 7.
-
-Restano invece cancellabili, questi sì duplicati o superati:
-`schede testata addendum.md`, `moduli editoria 20260817.zip`.
+I cinque `F0xx estratti.md` e `moduli editoria 20260817.zip` citati prima qui sono
+usciti con R46 (commit `d91709c`, archiviati dall'autore) e restano nella cronologia.
 
 ### C2 · Identificatori non letti alla fonte (MB 6.1)
 Da dichiarare come non confermati finché non letti sulla pagina della fonte:
