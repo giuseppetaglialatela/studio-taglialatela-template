@@ -28,8 +28,8 @@ legge PRIMA di cercare, perché una fonte già presente non va ricercata.
 
 Il registro è il documento `claude/fonti.csv` del progetto in cui si lavora, e si
 legge con lo strumento dei documenti di progetto. Non sta su GitHub, che è
-pubblico e contiene solo il motore. I moduli si caricano invece da GitHub con
-`bash` + `curl` (MA sezione 4).
+pubblico e contiene solo il motore. I moduli si caricano invece da GitHub, per
+fase, con `carica.py` (MA sezione 4).
 
 Si carica UNA VOLTA per sessione. Se il caricamento fallisce, si dichiara e ci
 si ferma: non si procede a memoria su un registro non letto, perché il rischio

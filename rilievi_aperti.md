@@ -35,7 +35,7 @@ compare nell'albero, ma il file è **vuoto**: il contenuto non era stato incolla
 prima del commit e l'editor non ha segnalato nulla. L'endpoint raw rispondeva
 404, che a prima lettura sembrava ritardo di CDN.
 
-**Dove.** MA, sezione sulle regole GitHub, accanto alla regola che distingue
+**Dove.** MA sezione 9 (regole GitHub, solo fase M), accanto alla regola che distingue
 albero e endpoint raw.
 
 ---
@@ -59,14 +59,15 @@ sono stati costruiti tre tentativi falliti di modifica e cancellazione. Il difet
 è stato smontato dalla cronologia del percorso: un commit su
 `editoria/scheletro.md.atom`, zero su `editoria/rilievi_aperti.md.atom`.
 
-**Dove.** MA, sezione sulle regole GitHub, a sostituzione della regola vigente
+**Dove.** MA sezione 9 (regole GitHub, solo fase M), a sostituzione della regola vigente
 sull'albero.
 
 ---
 
 ### A11 · MA — istruzioni per i caricamenti a mano
-**Modifica.** Archiviare la parte di MA 4 su rinomine, editor e caricamenti (circa
-5.400 caratteri) quando i file li caricherà solo Claude. **Non prima**: al
+**Modifica.** Archiviare la parte su rinomine, editor e caricamenti quando i file
+li caricherà solo Claude. Il 18/12/2026 è passata da MA 4 alla nuova MA sezione 9,
+che si carica solo in fase M: le chat di scrittura già non la leggono. **Non prima**: al
 17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
 
 ---

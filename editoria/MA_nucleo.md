@@ -1,9 +1,9 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 17/12/2026 · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
+Studio Taglialatela · Ultima modifica: 18/12/2026 (router per fase con carica.py; caricamenti a mano in sezione 9) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
 
-Questo file resta SEMPRE attivo. Tutto il resto si carica su richiesta dal
-router (sezione 4).
+Questo file resta SEMPRE attivo (la sezione 9 solo in manutenzione). Il resto
+si carica per fase dal router (sezione 4).
 
 ---
 
@@ -196,11 +196,12 @@ Base raw:
 | — | `conta.py` | Strumento: contatore canonico del corpo (governato da MD) | MD |
 | — | `estrai_frasi.py` | Strumento: estrae le frasi da verificare sulle fonti (governato da ME, B11) | ME |
 | — | `controlla_tipografia.py` | Strumento: richiami attaccati a cifre, autori senza nota, cifre senza richiamo (governato da ME, B13) | ME |
+| — | `carica.py` | Strumento: stampa le sole sezioni dei moduli che servono alla fase (governato da MA sezione 4) | — |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
 **Nel repository sta solo il motore** *(R46, 17/12/2026; sostituisce la regola del
 24/08).* La cartella `editoria/` contiene **soltanto** i cinque moduli, le schede
-di testata, i tre strumenti `.py` e `verificatore_fonti.md`. I file di una commessa
+di testata, gli strumenti `.py` e `verificatore_fonti.md`. I file di una commessa
 — registro delle fonti, note d'uso, obiettivi formativi, scheletro, corpo del
 testo, pacchetto di consegna, estratti — stanno nei documenti del progetto Claude
 della commessa, mai qui: il repository è pubblico.
@@ -213,116 +214,35 @@ compresa una dispensa destinata alla vendita. `rilievi_aperti.md` resta in
 I nomi dei moduli usano l'**underscore**, mai lo spazio, e sono
 **case-sensitive**: `MB_bibliografia.md`, non `MB bibliografia.md` né
 `mb_bibliografia.md`. Vanno copiati da questa tabella, non ricostruiti a
-intuito.
-Motivo: i file erano stati caricati con lo spazio nel nome, e tutti e cinque i
-`curl` di apertura di una sessione hanno risposto 404 perché lo spazio in un URL
-raw va codificato `%20`. Rinominare i file è stata la correzione scelta rispetto
-ad adeguare i router, perché toglie il problema alla radice invece di
-richiedere una codifica corretta a ogni chiamata futura.
+intuito. Perché, e come si rinomina: sezione 9.
 
-**Come si rinomina** *(R14, 15/08/2026)*
-Dall'**editor di GitHub**: si apre il file, si preme la matita, si modifica il
-nome nel campo in alto e si preme «Commit changes». URL diretto della schermata
-di modifica:
-`github.com/<utente>/<repo>/edit/main/<percorso/file>`
-**Non si rinomina ricaricando** il file con il nome nuovo: quel gesto non
-sostituisce il vecchio, lo affianca. Restano online due copie dello stesso
-modulo, il router ne carica una e l'altra invecchia in silenzio — è lo stesso
-difetto delle copie sciolte dei `.py`. La convenzione vale anche per i file di
-DATI della cartella (`schede_testata.md`), non solo per i moduli.
+**Routing per fase** *(18/12/2026; sostituisce il routing per compito)*
+Una chat, una fase: si carica solo ciò che serve alla fase, non i moduli interi.
+Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
-**L'albero si legge dal motore, non a schermo** *(R27, 17/08/2026)*
-La **traduzione automatica del browser altera i nomi dei file** nella pagina di
-GitHub: `MC workflow.md` è comparso come «Flusso di lavoro MC.md» e
-`schede testata.md` come «carte testata.md», mentre i nomi con l'underscore
-restavano intatti perché l'underscore li rende una parola sola. Ne è seguita la
-convinzione, sbagliata, che non esistessero due copie dello stesso modulo.
-Su una convenzione case-sensitive **una verifica visiva non fa stato**. Se una
-schermata va comunque letta a occhio, prima si disattiva la traduzione («Mostra
-originale»).
-
-**Che cosa prova che cosa** *(A6, 21-23/08/2026 — sostituisce la regola
-precedente sull'albero, che era sbagliata).* Le tre verifiche non sono
-intercambiabili e ciascuna prova una cosa sola:
-
-| Domanda | Strumento | Che cosa prova |
+| Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| Il file **non** è mai esistito a questo percorso? | `commits/main/<percorso>.atom` | **Zero voci** lo prova. Voci ≠ 0 **non** provano che ci sia adesso |
-| Il file **c'è** adesso? | codice HTTP sull'endpoint raw | 200 sì, 404 no |
-| Il file è **quello giusto**? | `md5sum` sul raw contro l'atteso | l'unica prova di contenuto |
-| Il file sta **in questa cartella**? | nessuna delle tre a schermo | l'albero della cartella elenca anche nomi che non le appartengono |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 67.400 |
+| B | PASSI 6-7: buchi e stesura | 56.900 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 82.100 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 52.600 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 119.500 |
 
-**L'albero della cartella non prova nulla in nessuna direzione.** Fatto
-(21/08/2026): `rilievi_aperti.md` è stato creato in **radice** anziché in
-`editoria/`, pur essendo stato aperto l'editor su `/new/main/editoria`. La pagina
-dell'albero di `editoria` lo elencava comunque, e su quella lettura errata sono
-stati costruiti tre tentativi falliti di modifica e cancellazione.
+Prima, con il routing per compito, ogni chat di un articolo caricava MA, MB, MC e
+MD interi (100.300 byte), più ME alla consegna (117.900).
 
-**L'atom conserva la storia di rinomine e spostamenti**, e per questo le voci non
-provano la presenza. Misura del 23/08/2026: cinque voci su
-`editoria/rilievi_aperti.md` e quattro su `editoria/rilievi aperti.md`, **entrambi
-404 sul raw**, mentre il file vivo è in radice con tre voci soltanto.
-
-**L'editor `/new/main/<cartella>` non garantisce la cartella**: prima di digitare
-il nome va controllato che sopra il campo compaia il percorso di destinazione.
-
-**`api.github.com` non è una via di verifica.** Senza autenticazione esaurisce il
-rate limit e risponde 403; per elencare una cartella funziona finché dura, per
-leggere un file si usa il raw.
-
-**Un commit non prova un contenuto — l'editor committa file vuoti senza avvisare**
-*(A5, 21/08/2026).* Il commit `Create rilievi_aperti.md for module modification
-tracking` è stato registrato regolarmente alle 07:07 e il file compariva
-nell'albero, ma **il file era vuoto**: il contenuto non era stato incollato prima
-del commit e l'editor non ha segnalato nulla. Su un blob vuoto il raw risponde
-**404**, non 200 con zero byte, e a prima lettura sembra un ritardo di CDN. Dopo
-ogni creazione o modifica da editor si verifica quindi il **contenuto** —
-dimensione e md5 sul raw — non la presenza del commit.
-
-**Un passaggio alla volta** *(R28, 17/08/2026)*
-**Un link di cancellazione e una rinomina che puntano allo stesso percorso non
-si consegnano insieme.** Dopo la rinomina il link di cancellazione colpisce il
-file nuovo: è successo, `MC_workflow.md` è stato cancellato due volte e la
-revisione è stata ricaricata da capo. Si consegna prima una delle due
-operazioni, si verifica l'albero, poi si consegna l'altra.
-
-**Il nome non deve passare dalla scheda del file** *(R29, 17/08/2026)*
-La scheda del file allegato in conversazione **trasforma il nome in un titolo
-leggibile**: `MA_nucleo.md` compare come «MA nucleo» e il download lo salva così.
-Chi carica su GitHub riproduce lo spazio senza accorgersene, il router va in 404
-alla sessione dopo, e la rinomina di recupero è il passaggio che è già fallito
-più volte. Il difetto è nel canale di consegna, non nella convenzione: non si
-corregge dichiarando il nome, si corregge **non facendolo passare di lì**.
-
-Due vie, in quest'ordine:
-
-1. **Consegna in archivio.** Più file insieme si consegnano in uno `.zip`: i nomi
-   dentro un archivio non passano dal livello che li altera ed escono
-   dall'estrazione con l'underscore intatto. Si trascinano sulla pagina di
-   upload senza toccarli.
-2. **Modifica sul posto.** Un file solo si aggiorna dall'editor di GitHub, il cui
-   URL contiene già il percorso corretto: `.../edit/main/<percorso/file>`, si
-   seleziona tutto, si incolla il contenuto nuovo, «Commit changes». Il nome non
-   entra nell'operazione e quindi non si può sbagliare.
-
-Il nome esatto da digitare si dichiara comunque accanto alla consegna, come
-controllo di ultima istanza — ma non è più il rimedio, è la verifica.
-
-**Routing per compito**
-
-| Richiesta | Carica |
-|---|---|
-| Nuovo modulo FAD/ECM | MB + MC + MD → ME alla consegna |
-| Articolo per rivista | MB + MC + MD |
-| Capitolo di manuale | MB + MC + MD |
-| Solo ricerca bibliografica | MB |
-| Revisione di un contenuto esistente | MB + ME |
-| Aggiornamento del registro fonti | MB |
-
-**Come si carica**
-Con `bash` + `curl` sull'URL raw, non con web_fetch (su GitHub fallisce spesso
-per robots.txt). Una volta per sessione. Se un caricamento fallisce, si dichiara
-e ci si ferma: non si procede a memoria su un modulo non letto.
+**Come si carica** — un solo comando, all'inizio della chat; il formato è quello
+di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa):
+```
+rm -rf /tmp/ed && git clone --depth 1 -q https://github.com/giuseppetaglialatela/studio-taglialatela-template /tmp/ed && cd /tmp/ed/editoria && python3 carica.py A --formato 2
+```
+La copia resta in `/tmp/ed/editoria` con gli strumenti (`conta.py` e gli altri).
+Se il comando fallisce, o `carica.py` si ferma perché la mappa non corrisponde ai
+moduli, si dichiara e ci si ferma: non si procede a memoria su un modulo non
+letto. In fondo l'output elenca le sezioni non caricate: se un testo caricato
+rimanda a una di queste, la si carica da sola (`python3 carica.py --sezione MB 10`)
+invece di dedurne il contenuto. Chi aggiunge o rinomina una sezione `## ` di un
+modulo aggiorna la mappa di `carica.py` nello stesso commit.
 
 **Attenzione — questo vale per GitHub, non per le fonti.** Il `bash` del motore
 ha rete limitata a una whitelist (GitHub, PyPI, npm, USDA): `curl` non raggiunge
@@ -405,7 +325,8 @@ rischia di troncarsi, e generare in quel momento le istruzioni di passaggio:
 tema, passo raggiunto, obiettivi approvati, fonti raccolte, prossimo passo.
 
 Divisione standard di un modulo: **chat A** = obiettivi, ricerca, scheletro;
-**chat B** = stesura; **chat C** = slide, test, pacchetto.
+**chat B** = stesura; **chat C** = slide, test, pacchetto. Sono le fasi A, B e C
+del router.
 
 **Distinguere verificato da dedotto**
 Quando si afferma che una fonte è stata controllata, dev'essere vero il
@@ -499,3 +420,104 @@ Le soglie operative stanno in ME, controllo Q10.
 Quattro rilievi su quattro di Q10 su un testo dello Studio significano una cosa
 sola: va riletto ad alta voce da una persona, che è il controllo che ME dichiara
 di non poter sostituire.
+
+---
+
+## 9. MANUTENZIONE DEL REPOSITORY
+
+*Si carica solo in fase M. Regole nate dai caricamenti a mano dall'editor di
+GitHub (rilievi A5, A6, A11 in attesa, rotta passo 4).*
+
+**Perché l'underscore nei nomi** *(14/08/2026)* — I file erano stati caricati con lo spazio nel nome, e tutti e cinque i
+`curl` di apertura di una sessione hanno risposto 404 perché lo spazio in un URL
+raw va codificato `%20`. Rinominare i file è stata la correzione scelta rispetto
+ad adeguare i router, perché toglie il problema alla radice invece di
+richiedere una codifica corretta a ogni chiamata futura.
+
+**Come si rinomina** *(R14, 15/08/2026)*
+Dall'**editor di GitHub**: si apre il file, si preme la matita, si modifica il
+nome nel campo in alto e si preme «Commit changes». URL diretto della schermata
+di modifica:
+`github.com/<utente>/<repo>/edit/main/<percorso/file>`
+**Non si rinomina ricaricando** il file con il nome nuovo: quel gesto non
+sostituisce il vecchio, lo affianca. Restano online due copie dello stesso
+modulo, il router ne carica una e l'altra invecchia in silenzio — è lo stesso
+difetto delle copie sciolte dei `.py`. La convenzione vale anche per i file di
+DATI della cartella (`schede_testata.md`), non solo per i moduli.
+
+**L'albero si legge dal motore, non a schermo** *(R27, 17/08/2026)*
+La **traduzione automatica del browser altera i nomi dei file** nella pagina di
+GitHub: `MC workflow.md` è comparso come «Flusso di lavoro MC.md» e
+`schede testata.md` come «carte testata.md», mentre i nomi con l'underscore
+restavano intatti perché l'underscore li rende una parola sola. Ne è seguita la
+convinzione, sbagliata, che non esistessero due copie dello stesso modulo.
+Su una convenzione case-sensitive **una verifica visiva non fa stato**. Se una
+schermata va comunque letta a occhio, prima si disattiva la traduzione («Mostra
+originale»).
+
+**Che cosa prova che cosa** *(A6, 21-23/08/2026 — sostituisce la regola
+precedente sull'albero, che era sbagliata).* Le tre verifiche non sono
+intercambiabili e ciascuna prova una cosa sola:
+
+| Domanda | Strumento | Che cosa prova |
+|---|---|---|
+| Il file **non** è mai esistito a questo percorso? | `commits/main/<percorso>.atom` | **Zero voci** lo prova. Voci ≠ 0 **non** provano che ci sia adesso |
+| Il file **c'è** adesso? | codice HTTP sull'endpoint raw | 200 sì, 404 no |
+| Il file è **quello giusto**? | `md5sum` sul raw contro l'atteso | l'unica prova di contenuto |
+| Il file sta **in questa cartella**? | nessuna delle tre a schermo | l'albero della cartella elenca anche nomi che non le appartengono |
+
+**L'albero della cartella non prova nulla in nessuna direzione.** Fatto
+(21/08/2026): `rilievi_aperti.md` è stato creato in **radice** anziché in
+`editoria/`, pur essendo stato aperto l'editor su `/new/main/editoria`. La pagina
+dell'albero di `editoria` lo elencava comunque, e su quella lettura errata sono
+stati costruiti tre tentativi falliti di modifica e cancellazione.
+
+**L'atom conserva la storia di rinomine e spostamenti**, e per questo le voci non
+provano la presenza. Misura del 23/08/2026: cinque voci su
+`editoria/rilievi_aperti.md` e quattro su `editoria/rilievi aperti.md`, **entrambi
+404 sul raw**, mentre il file vivo è in radice con tre voci soltanto.
+
+**L'editor `/new/main/<cartella>` non garantisce la cartella**: prima di digitare
+il nome va controllato che sopra il campo compaia il percorso di destinazione.
+
+**`api.github.com` non è una via di verifica.** Senza autenticazione esaurisce il
+rate limit e risponde 403; per elencare una cartella funziona finché dura, per
+leggere un file si usa il raw.
+
+**Un commit non prova un contenuto — l'editor committa file vuoti senza avvisare**
+*(A5, 21/08/2026).* Il commit `Create rilievi_aperti.md for module modification
+tracking` è stato registrato regolarmente alle 07:07 e il file compariva
+nell'albero, ma **il file era vuoto**: il contenuto non era stato incollato prima
+del commit e l'editor non ha segnalato nulla. Su un blob vuoto il raw risponde
+**404**, non 200 con zero byte, e a prima lettura sembra un ritardo di CDN. Dopo
+ogni creazione o modifica da editor si verifica quindi il **contenuto** —
+dimensione e md5 sul raw — non la presenza del commit.
+
+**Un passaggio alla volta** *(R28, 17/08/2026)*
+**Un link di cancellazione e una rinomina che puntano allo stesso percorso non
+si consegnano insieme.** Dopo la rinomina il link di cancellazione colpisce il
+file nuovo: è successo, `MC_workflow.md` è stato cancellato due volte e la
+revisione è stata ricaricata da capo. Si consegna prima una delle due
+operazioni, si verifica l'albero, poi si consegna l'altra.
+
+**Il nome non deve passare dalla scheda del file** *(R29, 17/08/2026)*
+La scheda del file allegato in conversazione **trasforma il nome in un titolo
+leggibile**: `MA_nucleo.md` compare come «MA nucleo» e il download lo salva così.
+Chi carica su GitHub riproduce lo spazio senza accorgersene, il router va in 404
+alla sessione dopo, e la rinomina di recupero è il passaggio che è già fallito
+più volte. Il difetto è nel canale di consegna, non nella convenzione: non si
+corregge dichiarando il nome, si corregge **non facendolo passare di lì**.
+
+Due vie, in quest'ordine:
+
+1. **Consegna in archivio.** Più file insieme si consegnano in uno `.zip`: i nomi
+   dentro un archivio non passano dal livello che li altera ed escono
+   dall'estrazione con l'underscore intatto. Si trascinano sulla pagina di
+   upload senza toccarli.
+2. **Modifica sul posto.** Un file solo si aggiorna dall'editor di GitHub, il cui
+   URL contiene già il percorso corretto: `.../edit/main/<percorso/file>`, si
+   seleziona tutto, si incolla il contenuto nuovo, «Commit changes». Il nome non
+   entra nell'operazione e quindi non si può sbagliare.
+
+Il nome esatto da digitare si dichiara comunque accanto alla consegna, come
+controllo di ultima istanza — ma non è più il rimedio, è la verifica.
