@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -110,23 +110,5 @@ possibili acquirenti; nessun progetto in corso con queste testate. Si innesta in
 I cinque `F0xx estratti.md` e `moduli editoria 20260817.zip` citati prima qui sono
 usciti con R46 (commit `d91709c`, archiviati dall'autore) e restano nella cronologia.
 
-### C2 · Identificatori non letti alla fonte (MB 6.1)
-Da dichiarare come non confermati finché non letti sulla pagina della fonte:
-PMID di F059, F063, F064, F066 · PMCID di F058 e F061 · data di revisione ISS
-di F062.
-
-### C3 · Consegne manuali ancora aperte
-F025 (DM 20 maggio 2022, GU SG n. 160 dell'11/07/2022) · F002 (L. 2 dicembre
-2025, n. 182) · F003 (D.lgs. 24 aprile 2006, n. 219) · Accordo Stato-Regioni
-17/12/2020 rep. 215/CSR · F029 art. 5.
-
-Nota: F025 e F002 non sono più bloccanti per la stesura — le sezioni 4.2 e 4.6
-sono state scritte su fonti verificate. Restano necessarie per sciogliere il
-rinvio dell'art. 1 c. 2 lett. e-sexies) del D.lgs. 153/2009.
-
-### C5 · Approvazione del titolo dell'elaborato
-Aperta.
-
-### C6 · Da dichiarare nel testo finale
-Conflitto sponsor Pfizer per F001. Modalità di accesso non editoriali per F040,
-F050, F061 (`note_uso_fonti.md` §9).
+C2, C3, C5, C6 (pendenti della dispensa Mediserve) spostati il 18/12/2026 nel progetto
+Mediserve, file `PendenzeDispensaMediserve.md` (R46).
