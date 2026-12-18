@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 18/12/2026 (sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 18/12/2026 (codice tema T9; sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -182,6 +182,7 @@ titolo riformulato: «nessuna differenza significativa vs placebo a 12 settimane
 | `T5` | Counseling nelle affezioni minori |
 | `T6` | Categorie di integratori al banco: interazioni per prodotto |
 | `T7` | Acquisto e valutazione della farmacia (requisiti, cessione, valore, finanziamento, procedura) |
+| `T9` | Presa in carico e follow-up del paziente cronico (aderenza, fidelizzazione) |
 | `T0` | Trasversale (dati di settore, contesto normativo generale) |
 
 Una fonte può servire più temi. È il caso normale, non l'eccezione: gli RCP
