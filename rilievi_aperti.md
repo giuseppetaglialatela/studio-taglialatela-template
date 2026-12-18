@@ -208,8 +208,9 @@ Il file stesso dice «da innestare in `schede_testata.md` dopo la sezione 8 dell
 scheda 1», e l'innesto non è mai stato fatto. Le versioni precedenti di questo
 rilievo lo davano per cancellabile: era sbagliato.
 
-**Azione:** innestare le tre schede in `schede_testata.md`; solo dopo, con la
-conferma dell'autore, il file si toglie.
+**Decisione dell'autore (18/12/2026):** il file resta com'è, come promemoria dei
+possibili acquirenti; nessun progetto in corso con queste testate. Si innesta in
+`schede_testata.md` solo quando ne parte uno. Non si cancella.
 
 I cinque `F0xx estratti.md` e `moduli editoria 20260817.zip` citati prima qui sono
 usciti con R46 (commit `d91709c`, archiviati dall'autore) e restano nella cronologia.
