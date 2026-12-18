@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/12/2026 · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -117,12 +117,10 @@ quelle che, se sbagliate, cambierebbero il comportamento del lettore al banco.
 
 Bloccante è **il fatto di aver misurato**, non il valore che ne esce. Tre
 grandezze, tutte calcolate sul testo finito e nessuna stimata:
-
-| Grandezza | Come si ottiene |
-|---|---|
-| Lunghezza del corpo | conteggio, con la convenzione di MD dichiarata accanto |
-| Ripartizione sostanza / strumentale | conteggio per sezione, secondo la classificazione di MC PASSO 1.1 |
-| Posizione della prima informazione usabile | battute dall'inizio ÷ totale |
+lunghezza del corpo e ripartizione sostanza/strumentale con `conta.py --battute
+--strumentale "titolo"` (classificazione delle sezioni di MC PASSO 1.1, convenzione
+di MD dichiarata accanto); posizione della prima informazione usabile come battute
+dall'inizio ÷ totale.
 
 Il controllo fallisce quando una di queste è dichiarata a stima, o non è stata
 calcolata affatto. Un «rientra nel formato» senza numero **non passa B10**.
@@ -231,11 +229,9 @@ nessun trabocchetto.
 
 **Q5 — Misura**
 I numeri prodotti da B10 rientrano negli intervalli di MD, **limite operativo
-incluso**: un testo sopra il limite meno il 5% è un rilievo anche se sta sotto
-il limite dichiarato, perché la redazione aggiunge. Il limite operativo si
-calcola sul **tetto scelto al PASSO 5**, non sul massimo di formato (MD regola 3,
-R30): se la scheda della testata colloca il tetto a 11.000, al collaudo vale
-10.450 anche se il formato ne ammette 12.000. Numero di slide e voci
+incluso** (MD regola 3). Il limite lo calcola `conta.py --battute --tetto N`, con N
+il tetto imposto dalla destinazione oppure, se il bersaglio è scelto al GATE 2, il
+massimo di formato (R30). Numero di slide e voci
 bibliografiche negli intervalli previsti: cinquanta voci su un modulo di due ore
 segnalano accumulo, non rigore.
 Quando la bibliografia sta **sotto** l'intervallo perché la ricerca era esclusa a
@@ -278,14 +274,9 @@ testata, il coefficiente di variazione della lunghezza dei capoversi sta fra
 **0,52 e 0,72**: la regolarità eccessiva è la firma più riconoscibile di un testo
 generato, e nessun altro controllo la intercetta.
 
-Rilievo se, sul corpo finito:
-
-| # | Rilievo se |
-|---|---|
-| 1 | CV della lunghezza dei capoversi **sotto 0,45** |
-| 2 | **nessun** capoverso sotto 120 battute |
-| 3 | **nessuna** frase sotto 8 parole |
-| 4 | escursione fra frase minima e massima **sotto 5 volte** |
+I quattro rilievi (CV sotto 0,45, nessun capoverso corto, nessuna frase corta,
+escursione stretta fra le frasi) li stampa `conta.py --battute` nella riga Q10; le
+soglie stanno nello script.
 
 **Perché non diventerà mai bloccante.** Un indice di dispersione non produce una
 voce: intercetta un testo piatto. Un testo che insegue il CV inserendo frasi

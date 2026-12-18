@@ -1,6 +1,6 @@
 # MD — FORMATI DI CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/12/2026 · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
 
 ---
 
@@ -46,10 +46,7 @@ Corollario già noto: il contatore **non si applica a file concatenati** — le
 unità si contano separatamente e si sommano, ma al PASSO 8 il totale si rimisura
 per intero.
 
-**2. Il numero si misura sul testo reale.** Mai dichiarare conforme un formato
-senza aver contato. Una stima di 12.300 battute su un testo che ne misurava
-16.669 — errore del 45% — è il motivo per cui questa regola esiste (MA
-principio 8).
+**2. Il numero si misura sul testo reale**, con `conta.py` (MA principio 8).
 
 **3. Margine minimo del 5% sotto il limite superiore.** La redazione interviene
 aggiungendo: sigle sciolte, nomi commerciali fra parentesi, box, didascalie,
@@ -109,7 +106,7 @@ della testata si presenta come contributo minore e verrà collocato di
 conseguenza. Fissato l'intervallo, si dichiara un **bersaglio** — un numero, non
 una forbice — e lo si sceglie sulla scheda della testata quando esiste, non
 sull'intervallo astratto del formato. Il controllo di metà stesura è in MC PASSO
-7.1e.
+7.1b.
 
 ---
 

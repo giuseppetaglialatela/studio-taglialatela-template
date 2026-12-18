@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 17/12/2026 · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -229,7 +229,7 @@ Quattro controlli obbligatori prima di chiudere il passo:
 - **Somma dei tetti**: il totale sta sotto il limite di formato con il margine
   del PASSO 7. Se non ci sta, si toglie una sezione adesso — non si conta di
   «stringere in stesura», che non funziona mai. La somma punta al **bersaglio**
-  dichiarato (PASSO 7.1e), non al limite superiore: un bersaglio non dichiarato
+  dichiarato (PASSO 7.1b), non al limite superiore: un bersaglio non dichiarato
   qui diventa, di fatto, la lunghezza che il testo ha preso da solo.
 
 **Ordine interno delle sezioni.** Ogni sezione apre sull'associazione o sul
@@ -272,56 +272,23 @@ conferma a ogni sezione.
 
 ### 7.1 Il budget di testo — regola aggiunta il 14/08/2026
 
-*Perché esiste.* Una stima dichiarata di 12.300 battute corrispondeva a 16.669
-battute reali: **errore del 45%**, scoperto solo eseguendo il conteggio. Sono
-seguite otto iterazioni di taglio per rientrare nel formato, con perdita di
-controllo su cosa veniva sacrificato, e il testo è atterrato a quattro battute
-dal limite.
+Misura, convenzione di conteggio e margine del 5% stanno in MD «Misura della
+lunghezza»; si misura con `conta.py`, mai a stima (MA principio 8). Qui restano le
+regole della stesura.
 
-Quattro regole, tutte non negoziabili:
-
-**(a) La lunghezza si misura, non si stima.** Un conteggio costa una riga di
-comando. Nessuna dichiarazione di conformità a un formato senza aver contato
-(MA principio 8).
-
-**(b) Il tetto si assegna per sezione, prima della stesura**, al PASSO 5.
+**(a) Il tetto si assegna per sezione, prima della stesura**, al PASSO 5.
 Assegnarlo dopo significa decidere cosa tagliare quando il testo è già scritto,
 cioè nel momento in cui si è meno lucidi e più affezionati.
 
-**(c) Margine minimo del 5% sotto il limite superiore.** La redazione interviene
-**aggiungendo**: sigle sciolte, nomi commerciali fra parentesi, box, didascalie,
-occhielli. Un testo consegnato al limite esatto sfora in redazione, e il taglio
-lo fa qualcun altro.
-
-**(d) La convenzione di conteggio si dichiara insieme al numero.** Un conteggio
-senza convenzione non è confrontabile con quello della testata. Convenzione
-predefinita, da confermare con il committente:
-
-> corpo dell'articolo, spazi inclusi; marcatori `[Fxxx]` esclusi; titolo,
-> occhiello e sommario esclusi
-
-Se la convenzione del committente è diversa, **il conteggio va rifatto**, non
-convertito a stima.
-
-**(e) Il tetto è un bersaglio nei due sensi.** *(R15, 15/08/2026.)* Un formato
-che dichiara 8.000–12.000 battute ha un limite inferiore quanto uno superiore, e
-il limite inferiore non è un suggerimento: un pezzo consegnato a 7.100 battute
-dove la media della testata è 9.000 si presenta come contributo minore, e
-occuperà lo spazio che gli somiglia. Stare corti non è prudenza, è
-posizionamento — solo non scelto.
-
-Da qui la regola di posizionamento: fissato l'intervallo di formato, si dichiara
-al PASSO 5 **il bersaglio**, non solo il tetto, e i tetti di sezione si sommano a
-quello. Il bersaglio si sceglie guardando la scheda della testata quando esiste
-(media, mediana e dispersione del campione), non l'intervallo astratto del
-formato.
+**(b) Il tetto è un bersaglio nei due sensi** *(R15, 15/08/2026; principio in MD
+regola 4).* Al PASSO 5 si dichiara **il bersaglio**, non solo il tetto, e i tetti
+di sezione si sommano a quello.
 
 **Misura a metà stesura.** Il conteggio non si fa solo alla fine. Quando è
 scritta all'incirca **metà delle sezioni previste**, si contano le battute
 prodotte e si confrontano con la somma dei tetti di quelle sezioni. È il momento
 in cui una deriva costa una sezione da riscrivere e non otto iterazioni di
-taglio; alla fine costa il triplo e si paga sul materiale a cui si è più
-affezionati. Lo scarto si dichiara in una riga e si decide subito: si stringe, si
+taglio. Lo scarto si dichiara in una riga e si decide subito: si stringe, si
 toglie una sezione, o si sposta il bersaglio dentro l'intervallo motivandolo.
 
 Crescere per arrivare al bersaglio si fa **in sostanza** — un'associazione in
@@ -329,7 +296,7 @@ più, una sezione di risultati negativi, un caso al banco — mai allungando le
 aperture di sezione. Un testo portato a misura con il contesto peggiora esattamente
 la grandezza che il bilancio di destinazione misura (PASSO 1.1, ME Q9).
 
-**(f) Il vincolo si legge prima di produrre le alternative.** *(R33,
+**(c) Il vincolo si legge prima di produrre le alternative.** *(R33,
 17/08/2026.)* Vale per il corpo e **per ogni elemento accessorio** — nota
 biografica, occhiello, sommario, didascalia, abstract — che ha un limite proprio
 in MD.
