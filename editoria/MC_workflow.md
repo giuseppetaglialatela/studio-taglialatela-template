@@ -253,10 +253,10 @@ contesto normativo, se serve, **chiude** il pezzo spiegando perché quel problem
 sfugge — non lo apre chiedendo pazienza al lettore.
 
 **Saggio di prosa** *(R44, 17/12/2026)*. Con lo scheletro si presentano un
-capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Si
-scrivono dopo aver riletto il testo modello di tono del committente, indicato
-nella sua scheda di testata; se manca, l'autore lo sceglie al PASSO 0. Si
-approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
+capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Se la
+scheda di testata indica un testo modello di tono, si scrivono dopo averlo riletto.
+Il modello è uno per committente e non è mai un testo di Claude: imitarlo
+rinforzerebbe la voce di Claude invece di correggerla. Si approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
 in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
 L'autore l'ha visto alla quarta versione: nella riscrittura sono rimaste uguali 3
 frasi su 89, e i due giri del revisore (B11) già fatti non valevano più.

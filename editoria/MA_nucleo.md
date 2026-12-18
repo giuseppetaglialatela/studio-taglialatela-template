@@ -222,11 +222,11 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 67.400 |
-| B | PASSI 6-7: buchi e stesura | 56.900 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 82.100 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 52.600 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 119.500 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 67.700 |
+| B | PASSI 6-7: buchi e stesura | 57.000 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 82.200 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 52.700 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 119.800 |
 
 Prima, con il routing per compito, ogni chat di un articolo caricava MA, MB, MC e
 MD interi (100.300 byte), più ME alla consegna (117.900).

@@ -25,7 +25,7 @@ Campione a otto pezzi secondo R21 · compilata il 15/08/2026
 | Lettore | farmacista di comunità |
 | Rubriche rilevate | Ricerca Scientifica, Salute e Benessere, Professione, Galenica, Veterinaria, Editoriale, Dalle Aziende |
 | Testi in rete | **articoli in testo integrale sul sito**, con autore, data e numero di rivista |
-| Testo modello di tono | Articolo sugli IPP e l'ipersecrezione di rimbalzo, versione 6 (`IPP-rimbalzo-articolo-v6.docx`, 10.446 battute), approvato dall'autore il 17/12/2026 e scelto come modello il 18/12/2026. Il testo sta nel progetto Utifar, non qui (R46) |
+| Testo modello di tono | nessuno. Deve essere un testo non scritto da Claude, con il tono voluto per questo committente: lo sceglie l'autore (18/12/2026) |
 | Riga a registro | `da_verificare` — la frase sull'apertura della collaborazione ricorre solo in snippet del PDF 2019. Serve la gerenza di un numero 2026 |
 
 ---
