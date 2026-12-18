@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 18/12/2026 (A12: lettura web e PDF, sezione 2.3). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -74,6 +74,7 @@ respinto.
 | `utifar.it/articoli/…` | nessun ostacolo | **`web_fetch` diretto sull'indice per categoria** |
 | `utifar.it/flip`, `publications.mazzmedia.com` | visore sfogliabile, testo non nel markup | trascrizione manuale |
 | `api.github.com` | rate limit | pagina HTML dell'albero del repo |
+| strumento di lettura web | cita al massimo 125 caratteri: righe di tabella e passi lunghi arrivano parafrasati (A12, 18/12/2026: 7 righe su 49 di B11) | PDF in consegna manuale **prima della stesura** per le fonti che reggono raccomandazioni graduate |
 
 **Indice per categoria di `utifar.it`** *(R22, 15/08/2026 — corregge quanto
 dichiarato in un passaggio precedente).* L'indirizzo

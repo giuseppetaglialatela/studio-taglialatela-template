@@ -5,7 +5,9 @@ Uso: python3 estrai_frasi.py testo.md [altro.docx ...] > elenco.md
 Elenca TUTTE le frasi, saltando bibliografia e sezioni di servizio. La colonna
 Motivo segnala cifre, quantita' in lettere e parole assolute; «da valutare» vuol
 dire che chi prepara l'elenco decide se la frase dipende da una fonte, e toglie
-la riga solo se non ne dipende. Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
+la riga solo se non ne dipende. Una frase che apre con un rimando («ne», «ciò»,
+«questi pazienti», «l'altro») porta davanti la precedente tra parentesi quadre (A13).
+Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
 """
 import re
 import sys
@@ -26,6 +28,13 @@ LETTERE = re.compile(
 ASSOLUTE = re.compile(
     r"\b(?:unic[oaie]|unicamente|nessun[oa]?|tutt[ie]|sempre|mai|soltanto|solo|sol[aie]|"
     r"esclusivamente|ogni|qualsiasi)\b", re.I)
+
+# apertura che rimanda alla frase precedente (A13, 18/12/2026)
+RIMANDO = re.compile(
+    r"^[«“\"(]*(?:(?:in|per|su|tra|fra|da|di|a|con|nei|negli|nelle|nel|nella|dai|dagli|"
+    r"dalle|ai|agli|alle|sui|sugli|sulle|oltre\s+a)\s+)?"
+    r"(?:ciò|ne|quindi|pertanto|gli\s+stessi\s+autori|(?:quest[aeio]|quest['’]|tal[ei])|"
+    r"(?:lo|la|gli|le)\s+stess[aeio]|l['’]altr[oa])\b", re.I)
 
 
 # sezioni di servizio del pacchetto di consegna: non sono testo da verificare
@@ -106,11 +115,12 @@ def motivo(f):
 def main(percorsi):
     n, conti, righe, saltate = 0, {}, [], []
     for p in percorsi:
-        sezione = "-"
+        sezione, prec = "-", None
         for tipo, t in (blocchi_docx(p) if p.lower().endswith(".docx") else blocchi_md(p)):
             if not t:
                 continue
             if tipo == "titolo":
+                prec = None
                 sezione = re.sub(r"[*_]", "", t)
                 if SERVIZIO.match(sezione):
                     saltate.append(sezione)
@@ -122,7 +132,13 @@ def main(percorsi):
                 m = motivo(f)
                 n += 1
                 conti[m] = conti.get(m, 0) + 1
-                righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {f.replace('|', '/')} | | | | |")
+                testo_riga = f
+                if tipo == "testo" and prec and RIMANDO.match(f):
+                    testo_riga = f"[{prec}] {f}"
+                    conti["con rimando"] = conti.get("con rimando", 0) + 1
+                if tipo == "testo":
+                    prec = f
+                righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {testo_riga.replace('|', '/')} | | | | |")
     print("| N. | Motivo | Sezione | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |")
     print("|---|---|---|---|---|---|---|---|")
     print("\n".join(righe))

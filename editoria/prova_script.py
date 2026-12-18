@@ -157,12 +157,18 @@ def frasi_servizio():
     assert "1 frasi elencate" in out and "Sezioni saltate: Bibliografia; Nota biografica" in out, out
 
 
-@caso("A13, 18/12/2026: 6 frasi non coperte su 28 perché mancava la frase precedente", attesa="A13")
+@caso("A13, 18/12/2026: 6 frasi non coperte su 28 perché mancava la frase precedente")
 def frasi_rimando():
     _, out = esegui("estrai_frasi.py", scrivi("e4.md",
                     "La Nota non menziona la RAHS [F067, F068]. "
-                    "Ne deriva, a giudizio di chi scrive, un rischio di errata classificazione.\n"))
-    assert "[La Nota non menziona la RAHS" in out, out
+                    "Ne deriva, a giudizio di chi scrive, un rischio di errata classificazione. "
+                    "Un trial su 48 volontari sani ha rilevato dispepsia nel 44% dei soggetti [F070, F071]. "
+                    "L'altro non ha osservato dispepsia di rimbalzo [F071].\n\n"
+                    "Lo studio di riferimento è un trial randomizzato su 120 volontari sani [F070].\n"))
+    assert "| [La Nota non menziona la RAHS [F067, F068].] Ne deriva" in out, out
+    assert "dei soggetti [F070, F071].] L'altro non ha" in out, out
+    assert "| Lo studio di riferimento" in out, out
+    assert "con rimando 2" in out, out
 
 
 def main():

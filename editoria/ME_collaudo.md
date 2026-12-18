@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -140,7 +140,8 @@ una fonte, anche senza numeri.
 
 *Come si esegue*:
 1. `estrai_frasi.py` elenca tutte le frasi del testo finito e segnala quelle con
-   cifre, quantità o parole assolute. Una riga si toglie solo se non afferma
+   cifre, quantità o parole assolute; alle frasi che aprono con un rimando («ne»,
+   «ciò», «questi pazienti») antepone la precedente tra parentesi quadre. Una riga si toglie solo se non afferma
    nulla che dipenda da una fonte (scene, giudizi dichiarati come propri,
    raccordi), e si dichiara quante se ne sono tolte;
 2. si compilano fonte, pagina, studio e passo. Il passo si prende riaprendo la

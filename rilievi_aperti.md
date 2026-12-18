@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -169,79 +169,10 @@ cifra oraria, con la divergenza dichiarata in nota.
 
 ---
 
-### A10 · MA e MB — dove sta il registro delle fonti — CHIUSO il 17/12/2026
-Nel repository resta solo il motore (R46). Il registro e i file delle commesse
-stanno nei documenti del progetto Claude; 26 file di commessa tolti da `editoria/`.
-
----
-
 ### A11 · MA — istruzioni per i caricamenti a mano
 **Modifica.** Archiviare la parte di MA 4 su rinomine, editor e caricamenti (circa
 5.400 caratteri) quando i file li caricherà solo Claude. **Non prima**: al
 17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
-
----
-
-### A12 · MB 2.3 — lo strumento di lettura tronca i passi: tabelle di raccomandazioni da PDF
-**Modifica.** Fra gli ostacoli noti di MB 2.3 si aggiunge: lo strumento di lettura web
-restituisce citazioni di al massimo 125 caratteri. Le righe di una tabella di
-raccomandazioni e ogni passo più lungo arrivano parafrasati. Per le fonti che reggono
-raccomandazioni graduate si chiede il PDF in consegna manuale **prima della stesura**.
-
-**Fatto (18/12/2026).** Articolo di prova Utifar: le due raccomandazioni ESC 2024 sul
-potassio sono arrivate parafrasate. Al primo giro di B11, 7 righe su 49 avevano passi
-parziali o parafrasati; si sono chiuse solo con il PDF allegato dall'autore.
-
-**Dove.** MB 2.3, tabella degli ostacoli; MC PASSO 4.
-
----
-
-### A13 · ME B11 — l'elenco perde il contesto delle frasi che rimandano alla precedente
-**Modifica.** `estrai_frasi.py` segnala le frasi che aprono con un rimando («ciò»,
-«ne», «gli stessi autori», «questi farmaci», «quindi») e ne prepara la precedente tra
-parentesi quadre, come già chiede `verificatore_fonti.md`.
-
-**Fatto (18/12/2026).** Riverifica dell'articolo di prova: 6 frasi non coperte su 28
-solo perché mancava la frase precedente; il testo era corretto.
-
-**Dove.** `estrai_frasi.py`; ME B11, passo 1.
-
----
-
-### A14 · verificatore_fonti.md — la chat in incognito non è isolata
-**Modifica.** La sezione «Esecuzione» dice come sospendere preferenze personali e
-memoria prima della verifica, oppure fa dichiarare sempre «isolamento parziale».
-
-**Fatto (18/12/2026).** In entrambi i verdetti dell'articolo di prova, eseguiti in chat
-in incognito fuori da ogni progetto, il verificatore dichiara di vedere il nucleo M0 e
-la memoria dell'autore.
-
-**Dove.** `verificatore_fonti.md`, «Esecuzione».
-
----
-
-### A15 · MC PASSO 5 — il bersaglio non lascia riserva per le correzioni di B11
-**Modifica.** Il controllo «Somma dei tetti» richiama la regola di MA 7 (bersaglio dal 3
-al 5% sotto il limite operativo) e aggiunge che la riserva serve anche alle correzioni
-di B11, che allungano il testo.
-
-**Fatto (18/12/2026).** Articolo di prova: bersaglio fissato a 10.400 su limite
-operativo 10.450, cioè senza riserva, e il GATE 2 non l'ha fermato. Le correzioni del
-primo B11 hanno portato il corpo a 10.880: tagli di raccordi per rientrare.
-
-**Dove.** MC PASSO 5; MD FORMATO 2.
-
----
-
-### A16 · MC PASSO 8 — Crossref non è raggiungibile dal bash
-**Modifica.** R45 dice che il controllo di ritiro «lo esegue il motore» su
-`api.crossref.org`: va precisato che la via è lo strumento di lettura web, una chiamata
-alla volta, perché il bash riceve 403 dalla rete della sessione.
-
-**Fatto (18/12/2026).** Sei chiamate da bash respinte con 403; dallo strumento web
-cinque riuscite e una fallita due volte (DECIDE-Salt), passata all'elenco manuale.
-
-**Dove.** MC PASSO 8, verifica 1.
 
 ---
 
@@ -299,30 +230,6 @@ F025 (DM 20 maggio 2022, GU SG n. 160 dell'11/07/2022) · F002 (L. 2 dicembre
 Nota: F025 e F002 non sono più bloccanti per la stesura — le sezioni 4.2 e 4.6
 sono state scritte su fonti verificate. Restano necessarie per sciogliere il
 rinvio dell'art. 1 c. 2 lett. e-sexies) del D.lgs. 153/2009.
-
-### C4 · Convenzione di conteggio — scarto rilevato, ora su tre contatori
-Convenzione dichiarata: corpo, titoli esclusi, marcatori `[Fxxx]` esclusi,
-marcatura Markdown esclusa. **Tutti i conteggi successivi usano questa.** Al
-PASSO 8 il totale si rimisura per intero, non si somma per unità.
-
-Il problema è che la convenzione è dichiarata e lo **strumento no**. Sulle stesse
-unità 1-3 si hanno ormai tre misure:
-
-| Data | Unità 1-3 | Scarto sul più basso |
-|---|---|---|
-| pacchetto ante 21/08 | 10.791 | +1,98% |
-| contatore 21/08 | 10.639 | +0,55% |
-| contatore 23/08 | 10.581 | — |
-
-Sullo stesso testo i totali dichiarati sono stati 16.441 e 16.535 nella stessa
-settimana. Nessuno dei tre contatori è nel repository: sono stati scritti da capo
-a ogni sessione, e ogni riscrittura produce uno scarto proprio. Su un formato in
-cui il limite operativo dista 113 parole dal totale, mezzo punto percentuale è
-90 parole: lo scarto non è più trascurabile.
-
-**Azione.** Il contatore va messo nel repository come file, insieme alla
-convenzione, e non riscritto a ogni sessione. Finché non c'è, ogni conteggio si
-dichiara insieme allo strumento che l'ha prodotto.
 
 ### C5 · Approvazione del titolo dell'elaborato
 Aperta.

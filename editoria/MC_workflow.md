@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -170,6 +170,9 @@ Si compila anche `conflitto_dichiarato` (MB sezione 5.4) leggendo la
 dichiarazione degli autori: è il momento in cui costa meno, perché la fonte è
 già aperta.
 
+Le fonti che reggono raccomandazioni graduate si chiedono in PDF adesso, non in
+stesura: lo strumento di lettura web ne restituisce le righe parafrasate (MB 2.3).
+
 Misura attesa a fine passo, per formato: **50-70 fonti candidate per FORMATO 5**
 (dispensa universitaria, bibliografia finale di 40-60 voci), 25-40 per un modulo
 FAD, 10-15 per un articolo. La riga di FORMATO 5 viene dal GATE 1 e prevale su
@@ -230,7 +233,10 @@ Quattro controlli obbligatori prima di chiudere il passo:
   del PASSO 7. Se non ci sta, si toglie una sezione adesso — non si conta di
   «stringere in stesura», che non funziona mai. La somma punta al **bersaglio**
   dichiarato (PASSO 7.1b), non al limite superiore: un bersaglio non dichiarato
-  qui diventa, di fatto, la lunghezza che il testo ha preso da solo.
+  qui diventa, di fatto, la lunghezza che il testo ha preso da solo. Il bersaglio
+  sta dal 3 al 5% sotto il limite operativo (MA, «Sforare per difetto»): la
+  riserva serve anche alle correzioni di B11, che allungano il testo (A15: un
+  bersaglio di 10.400 su 10.450 è finito a 10.880).
 
 **Ordine interno delle sezioni.** Ogni sezione apre sull'associazione o sul
 caso, non sul meccanismo. Il meccanismo segue e serve a generalizzare. Il
@@ -392,8 +398,9 @@ beneficio.
 Tre verifiche, per tipo di fonte:
 1. **Articoli**: controllo di ritiro o correzione. **Lo esegue il motore** *(R45,
    17/12/2026)*: pagina PubMed della voce, oppure
-   `api.crossref.org/works?filter=updates:<DOI>`, dove zero risultati vuol dire
-   nessun avviso depositato. Provato su sei fonti su sei. Se nessuna delle due
+   `api.crossref.org/works?filter=updates:<DOI>` con lo strumento di lettura web,
+   una chiamata alla volta (dal bash la rete della sessione risponde 403), dove zero
+   risultati vuol dire nessun avviso depositato. Provato su sei fonti su sei. Se nessuna delle due
    risponde, la voce passa all'elenco manuale.
 2. **RCP**: data dell'ultima revisione dello stampato del prodotto dispensato,
    non della classe. Se la data è più recente di `data_consultazione`, la fonte

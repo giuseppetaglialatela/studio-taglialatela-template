@@ -80,8 +80,11 @@ quadre. «Motivo» e «Sezione» servono a chi prepara l'elenco.
 
 ## Esecuzione
 
-Serve un ambiente che veda solo questo file e l'elenco: una
-chat in incognito fuori da ogni progetto, con i due file allegati.
+Serve un ambiente che veda solo questo file e l'elenco. Oggi non c'è: anche la
+chat in incognito fuori da ogni progetto riceve le preferenze personali e l'indice
+della memoria (18/12/2026). Si usa comunque, con i due file allegati, perché vede
+meno di ogni alternativa; il verdetto dichiara sempre «isolamento parziale» e che
+cosa il verificatore dice di vedere.
 
 Non bastano una chat nuova dentro un progetto né un agente lanciato dalla chat di
 lavoro: il 17/12/2026 gli agenti hanno ricevuto istruzioni di progetto, memoria e
