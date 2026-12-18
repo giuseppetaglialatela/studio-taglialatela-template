@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 17/12/2026 · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -179,6 +179,69 @@ stanno nei documenti del progetto Claude; 26 file di commessa tolti da `editoria
 **Modifica.** Archiviare la parte di MA 4 su rinomine, editor e caricamenti (circa
 5.400 caratteri) quando i file li caricherà solo Claude. **Non prima**: al
 17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
+
+---
+
+### A12 · MB 2.3 — lo strumento di lettura tronca i passi: tabelle di raccomandazioni da PDF
+**Modifica.** Fra gli ostacoli noti di MB 2.3 si aggiunge: lo strumento di lettura web
+restituisce citazioni di al massimo 125 caratteri. Le righe di una tabella di
+raccomandazioni e ogni passo più lungo arrivano parafrasati. Per le fonti che reggono
+raccomandazioni graduate si chiede il PDF in consegna manuale **prima della stesura**.
+
+**Fatto (18/12/2026).** Articolo di prova Utifar: le due raccomandazioni ESC 2024 sul
+potassio sono arrivate parafrasate. Al primo giro di B11, 7 righe su 49 avevano passi
+parziali o parafrasati; si sono chiuse solo con il PDF allegato dall'autore.
+
+**Dove.** MB 2.3, tabella degli ostacoli; MC PASSO 4.
+
+---
+
+### A13 · ME B11 — l'elenco perde il contesto delle frasi che rimandano alla precedente
+**Modifica.** `estrai_frasi.py` segnala le frasi che aprono con un rimando («ciò»,
+«ne», «gli stessi autori», «questi farmaci», «quindi») e ne prepara la precedente tra
+parentesi quadre, come già chiede `verificatore_fonti.md`.
+
+**Fatto (18/12/2026).** Riverifica dell'articolo di prova: 6 frasi non coperte su 28
+solo perché mancava la frase precedente; il testo era corretto.
+
+**Dove.** `estrai_frasi.py`; ME B11, passo 1.
+
+---
+
+### A14 · verificatore_fonti.md — la chat in incognito non è isolata
+**Modifica.** La sezione «Esecuzione» dice come sospendere preferenze personali e
+memoria prima della verifica, oppure fa dichiarare sempre «isolamento parziale».
+
+**Fatto (18/12/2026).** In entrambi i verdetti dell'articolo di prova, eseguiti in chat
+in incognito fuori da ogni progetto, il verificatore dichiara di vedere il nucleo M0 e
+la memoria dell'autore.
+
+**Dove.** `verificatore_fonti.md`, «Esecuzione».
+
+---
+
+### A15 · MC PASSO 5 — il bersaglio non lascia riserva per le correzioni di B11
+**Modifica.** Il controllo «Somma dei tetti» richiama la regola di MA 7 (bersaglio dal 3
+al 5% sotto il limite operativo) e aggiunge che la riserva serve anche alle correzioni
+di B11, che allungano il testo.
+
+**Fatto (18/12/2026).** Articolo di prova: bersaglio fissato a 10.400 su limite
+operativo 10.450, cioè senza riserva, e il GATE 2 non l'ha fermato. Le correzioni del
+primo B11 hanno portato il corpo a 10.880: tagli di raccordi per rientrare.
+
+**Dove.** MC PASSO 5; MD FORMATO 2.
+
+---
+
+### A16 · MC PASSO 8 — Crossref non è raggiungibile dal bash
+**Modifica.** R45 dice che il controllo di ritiro «lo esegue il motore» su
+`api.crossref.org`: va precisato che la via è lo strumento di lettura web, una chiamata
+alla volta, perché il bash riceve 403 dalla rete della sessione.
+
+**Fatto (18/12/2026).** Sei chiamate da bash respinte con 403; dallo strumento web
+cinque riuscite e una fallita due volte (DECIDE-Salt), passata all'elenco manuale.
+
+**Dove.** MC PASSO 8, verifica 1.
 
 ---
 
