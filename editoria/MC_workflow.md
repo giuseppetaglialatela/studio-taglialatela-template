@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 18/12/2026 (PASSO 4 esteso alle affermazioni portanti; testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -172,8 +172,12 @@ Si compila anche `conflitto_dichiarato` (MB sezione 5.4) leggendo la
 dichiarazione degli autori: è il momento in cui costa meno, perché la fonte è
 già aperta.
 
-Le fonti che reggono raccomandazioni graduate si chiedono in PDF adesso, non in
-stesura: lo strumento di lettura web ne restituisce le righe parafrasate (MB 2.3).
+Le fonti che reggono affermazioni portanti (PASSO 8: quelle su cui poggia un
+comportamento consigliato al lettore, raccomandazioni graduate comprese) si
+chiedono in PDF adesso, non in stesura: lo strumento di lettura web ne restituisce
+le righe parafrasate (MB 2.3). Nell'articolo sulla fidelizzazione del cronico
+(18/12/2026) ha perso il p = 0,16 di una tabella, e un consiglio pratico è finito
+su un confronto non significativo.
 
 Misura attesa a fine passo, per formato: **50-70 fonti candidate per FORMATO 5**
 (dispensa universitaria, bibliografia finale di 40-60 voci), 25-40 per un modulo

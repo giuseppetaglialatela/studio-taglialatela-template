@@ -222,11 +222,11 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 67.700 |
-| B | PASSI 6-7: buchi e stesura | 57.000 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 82.200 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 52.700 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 119.800 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 68.300 |
+| B | PASSI 6-7: buchi e stesura | 57.700 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 83.000 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 53.300 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 120.900 |
 
 Prima, con il routing per compito, ogni chat di un articolo caricava MA, MB, MC e
 MD interi (100.300 byte), più ME alla consegna (117.900).
@@ -241,7 +241,9 @@ Se il comando fallisce, o `carica.py` si ferma perché la mappa non corrisponde 
 moduli, si dichiara e ci si ferma: non si procede a memoria su un modulo non
 letto. In fondo l'output elenca le sezioni non caricate: se un testo caricato
 rimanda a una di queste, la si carica da sola (`python3 carica.py --sezione MB 10`)
-invece di dedurne il contenuto. Chi aggiunge o rinomina una sezione `## ` di un
+invece di dedurne il contenuto. Se la piattaforma blocca il comando, si chiede
+all'autore l'autorizzazione esplicita: il blocco non si aggira con altri comandi
+(18/12/2026, fasi B e C dell'articolo sulla fidelizzazione). Chi aggiunge o rinomina una sezione `## ` di un
 modulo aggiorna la mappa di `carica.py` nello stesso commit.
 
 **Attenzione — questo vale per GitHub, non per le fonti.** Il `bash` del motore

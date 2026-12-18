@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 18/12/2026 (A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 18/12/2026 (sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -74,7 +74,7 @@ respinto.
 | `utifar.it/articoli/…` | nessun ostacolo | **`web_fetch` diretto sull'indice per categoria** |
 | `utifar.it/flip`, `publications.mazzmedia.com` | visore sfogliabile, testo non nel markup | trascrizione manuale |
 | `api.github.com` | rate limit | pagina HTML dell'albero del repo |
-| strumento di lettura web | cita al massimo 125 caratteri: righe di tabella e passi lunghi arrivano parafrasati (A12, 18/12/2026: 7 righe su 49 di B11) | PDF in consegna manuale **prima della stesura** per le fonti che reggono raccomandazioni graduate |
+| strumento di lettura web | cita al massimo 125 caratteri: righe di tabella e passi lunghi arrivano parafrasati (A12, 18/12/2026: 7 righe su 49 di B11) | PDF in consegna manuale **prima della stesura** per le fonti che reggono affermazioni portanti (MC PASSO 4) |
 
 **Indice per categoria di `utifar.it`** *(R22, 15/08/2026 — corregge quanto
 dichiarato in un passaggio precedente).* L'indirizzo
@@ -440,6 +440,8 @@ un'affermazione falsa, e nessun controllo formale lo intercetta.
 | further research is needed | i dati non sono conclusivi | *omissione* |
 | trend towards | tendenza non significativa | miglioramento |
 | significant | statisticamente significativo | rilevante, importante |
+| odds | odds (rapporto fra chi ha l'evento e chi non lo ha) | probabilità |
+| OR 1,003 | moltiplica gli odds per 1,003 (+0,3%) | aumenta di 1,003 |
 
 **Tre regole**
 
@@ -457,6 +459,10 @@ un'affermazione falsa, e nessun controllo formale lo intercetta.
    `black box warning`, `boxed warning`, `contraindication`, `precaution`,
    `interaction` hanno un corrispettivo italiano preciso nell'RCP AIFA: si
    verifica lì, non si improvvisa.
+
+*Le due righe su odds e OR* (18/12/2026): nello stesso articolo gli odds di una
+fonte sono diventati «probabilità» e un OR di 1,003 un «aumento di 1,003». Li ha
+trovati solo B11.
 
 **Quando la resa è incerta**, si riporta anche il termine originale tra
 parentesi. Appesantisce, ma è preferibile a un'affermazione più forte

@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 18/12/2026 (B11 passo 6: si rigiudicano le frasi corrette; regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -154,7 +154,10 @@ una fonte, anche senza numeri.
 4. per ogni frase **non coperta** si riapre la fonte. Se il punto c'è, si completa
    il passo e la frase si rigiudica; se non c'è, è un difetto del testo;
 5. ogni difetto si corregge, oppure l'autore conferma la frase e scrive perché.
-   Un **errore** si conferma solo dopo aver riletto la fonte.
+   Un **errore** si conferma solo dopo aver riletto la fonte;
+6. le frasi corrette si rigiudicano, solo quelle, finché un giro non produce
+   correzioni. Fatto (18/12/2026): la seconda passata ha trovato 2 errori nati
+   dalle correzioni della prima.
 
 Formula nel verdetto: `B11 — 34 frasi controllate (6 tolte), 3 da rivedere (1
 errore), 2 non coperte: 1 passo completato, 1 difetto; tutte sanate`.
