@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 18/12/2026 (A12: lettura web e PDF, sezione 2.3). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 18/12/2026 (A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -131,7 +131,7 @@ mai in una citazione biomedica.
 | `temi` | `T1`,`T2`,… separati da virgola | Vedi sezione 4 |
 | `usata_in` | Nome del modulo o articolo | `-` se raccolta ma non ancora usata |
 | `esito_sintetico` | Cosa dice, in una riga | Il campo più importante |
-| `stato` | `verificata`, `abstract_verificato`, `da_verificare`, `da_reperire`, `superata` | Vedi sezione 6 |
+| `stato` | `verificata`, `abstract_verificato`, `da_verificare`, `da_reperire`, `inesistente`, `superata` | Vedi sezione 6 |
 | `conflitto_dichiarato` | `na`, `no`, `non_dichiarato`, `si_neutro`, `si_concorde` | **Campo aggiunto il 14/08/2026.** Vedi sezione 5.4 |
 
 **Posizione del campo nuovo: ultima.** Un campo aggiunto in coda non sposta la
@@ -314,6 +314,9 @@ a escludere.
 - `da_verificare` — citazione presa da un riferimento indiretto o da uno
   snippet, non ancora aperta di persona. **Non usabile in un deliverable**
 - `da_reperire` — si sa che esiste, non si è ancora trovato il testo
+- `inesistente` — cercata e accertata come non esistente (citazione errata o
+  inventata da un riferimento indiretto). Non si cancella: impedisce di cercarla
+  di nuovo. L'esito dice come lo si è accertato (A3: F051, 21/08/2026)
 - `superata` — sostituita da una versione più recente. Non si cancella: si
   marca, così un modulo vecchio che la cita resta interpretabile
 

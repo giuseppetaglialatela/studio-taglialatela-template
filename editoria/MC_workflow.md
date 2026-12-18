@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -93,7 +93,9 @@ come il testo verrà letto davvero.
 **Questo passo si chiude con l'approvazione dell'autore**, che riguarda gli
 obiettivi **e il bilancio di destinazione insieme**. Approvare gli obiettivi
 significa approvare la forma che il testo prenderà: modificarli dopo la stesura
-costa una riscrittura.
+costa una riscrittura. Il testo approvato degli obiettivi si salva in un documento
+del progetto, non resta in conversazione: è il riferimento dei controlli di
+copertura ai PASSI 5 e 8 (A7).
 
 ---
 
@@ -220,12 +222,19 @@ Formato di lavoro:
    2.2 Statine e pompelmo              [OF2] [F022, F031]        1.600
 ```
 
-Quattro controlli obbligatori prima di chiudere il passo:
+Cinque controlli obbligatori prima di chiudere il passo:
 
 - **Copertura**: ogni obiettivo `OF` compare accanto ad almeno una sezione. Un
-  obiettivo scoperto è un obiettivo da togliere o una sezione da aggiungere.
+  obiettivo scoperto è un obiettivo da togliere o una sezione da aggiungere. Il
+  confronto si fa con il testo approvato degli obiettivi, non con lo scheletro:
+  nella dispensa Mediserve lo scheletro aveva sostituito i flussi nominati in OF4
+  e il controllo non l'ha visto (A7, 21/08/2026).
 - **Giustificazione**: ogni sezione ha un `OF`. Una sezione senza obiettivo è
   materiale interessante che non serve: si toglie.
+- **Stato delle fonti**: nessuna sezione si approva con fonti in stato diverso da
+  `verificata` o `abstract_verificato`, salvo una fonte di riserva già verificata
+  dichiarata accanto. Nella dispensa Mediserve due sezioni approvate su fonti
+  `da_verificare` si sono dovute rifare in stesura (A1, 21/08/2026).
 - **Bilancio di destinazione**: sommando i tetti delle sezioni che servono
   obiettivi di sostanza, la quota deve stare sopra il 65% stimato al GATE 1. Qui
   la stima diventa un numero verificabile, prima che una riga sia scritta.
@@ -373,8 +382,8 @@ quanto sembri: le frasi di raccordo tendono a contenere affermazioni tecniche
 non marcate. In un caso reale il controllo ne ha trovate sette, di cui una priva
 di qualsiasi fonte.
 
-Secondo controllo: ogni `OF` è effettivamente coperto dal testo scritto, non
-solo dallo scheletro.
+Secondo controllo: ogni `OF` è effettivamente coperto dal testo scritto,
+confrontato con il testo approvato degli obiettivi (PASSO 1), non con lo scheletro.
 
 Terzo controllo: ogni fonte citata ha stato `verificata` o
 `abstract_verificato`. Le `da_verificare` vanno aperte adesso o rimosse.
@@ -382,6 +391,12 @@ Terzo controllo: ogni fonte citata ha stato `verificata` o
 Quarto controllo: le citazioni in bibliografia — autori, rivista, anno — sono
 state controllate sulla fonte primaria o su PubMed, non su un riferimento
 indiretto.
+
+Quinto controllo: il testo rispetta le prescrizioni di struttura del suo formato
+in MD (per FORMATO 5, ad esempio, l'esempio clinico in ogni unità). L'elenco si
+legge da MD, non si ricopia qui. I quattro controlli precedenti guardano
+l'apparato: nella dispensa Mediserve sono passati puliti su due unità prive di
+esempi clinici, trovate solo alla lettura dell'autore (A8, 22-23/08/2026).
 
 **VERIFICA DI VALIDITÀ CORRENTE** *(R37, 19/08/2026)*
 R35 controlla **quando** una fonte è stata scritta. Non controlla se è ancora

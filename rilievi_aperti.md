@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -23,56 +23,6 @@ qui: si scarta.
 ---
 
 ## A. MODIFICHE AI MODULI — da applicare in sessione dedicata
-
-### A1 · MC PASSO 5 — controllo di stato delle fonti nello scheletro
-**Modifica.** Nessuna sezione dello scheletro può essere chiusa al GATE 2 con
-fonti in stato diverso da `verificata` o `abstract_verificato`, salvo che sia
-dichiarata accanto una fonte di riserva già verificata.
-
-**Fatto (21/08/2026).** Lo scheletro dell'elaborato Mediserve assegnava alla
-sezione 4.2 la fonte F025 e alla 4.6 la fonte F002, entrambe `da_verificare`.
-Il GATE 2 le ha approvate senza che alcun controllo lo intercettasse. Il difetto
-è emerso a stesura in corso, dove costa di più: le due sezioni sono state
-riinstradate su F034-F035-F036-F037-F038 e su F032.
-
-**Dove.** MC, PASSO 5, fra i quattro controlli esistenti.
-
----
-
-### A2 · MD FORMATO 6 — rimozione
-**Modifica.** Togliere il FORMATO 6 da MD.
-
-**Fatto.** MA §2.1 lo marca già come **regola speculativa, scritta senza
-committente**, e stabilisce che una parte di modulo priva del fatto che l'ha
-prodotta è candidata alla rimozione, non alla manutenzione. Alla data non è
-arrivata alcuna commessa che lo riguardi.
-
-**Dove.** MD. È l'unica potatura a costo zero oggi disponibile: nessun lavoro in
-corso vi poggia.
-
----
-
-### A3 · MB — due rilievi ereditati, da riformulare con il fatto
-**Modifica attesa.** (a) trattamento delle fonti dietro paywall; (b) valore di
-stato per una fonte accertata come inesistente.
-
-**Fatto (b).** F051 è stata chiusa come fonte non esistente, ma MB non prevede
-un valore di stato corrispondente: la riga resta `da_reperire` con un avviso in
-chiaro nel campo esito. È una soluzione che funziona e non è dichiarata.
-
-**Fatto (a) — DA COMPLETARE.** Il rilievo è ereditato senza il fatto che lo ha
-prodotto. Per la regola di ammissione va ricostruito o scartato.
-
----
-
-### A4 · ME — rilievo ereditato, difetto di ciclo
-**Modifica attesa.** Correzione del difetto di ciclo segnalato nella sessione
-del 19/08/2026.
-
-**DA COMPLETARE.** Come A3(a): ereditato senza il fatto. Va ricostruito sul
-diff o scartato.
-
----
 
 ### A5 · MA — l'editor «Create new file» committa file vuoti senza avvisare
 **Modifica.** Aggiungere alle regole GitHub di MA: dopo aver creato un file
@@ -111,61 +61,6 @@ sono stati costruiti tre tentativi falliti di modifica e cancellazione. Il difet
 
 **Dove.** MA, sezione sulle regole GitHub, a sostituzione della regola vigente
 sull'albero.
-
----
-
-### A7 · MC PASSO 5 — il controllo di copertura gira sul documento sbagliato
-**Modifica.** Il controllo di copertura degli obiettivi formativi al PASSO 5 va
-eseguito confrontando lo scheletro con **il testo approvato degli OF**, non con lo
-scheletro stesso. Presuppone che il testo degli OF esista in un file del
-repository: il PASSO 1 deve produrlo, non lasciarlo in conversazione.
-
-**Fatto (21/08/2026).** Lo scheletro aveva sostituito i flussi nominati in OF4
-(ricetta dematerializzata, scheda di dimissione, piattaforme territoriali) con
-altri, e il GATE 2 non l'ha rilevato perché il confronto avveniva contro lo
-scheletro. Il difetto è emerso al PASSO 8, a testo scritto. Stessa famiglia di A1:
-un controllo che gira sul documento intermedio invece che sull'originale.
-
-**Dove.** MC, PASSO 5 e PASSO 1.
-
----
-
-### A8 · MC PASSO 8 — nessun controllo verifica la conformità al formato
-**Modifica.** Aggiungere ai controlli del PASSO 8 una verifica delle prescrizioni
-del formato di destinazione che riguardano la **struttura del testo**, non il suo
-apparato. Per il FORMATO 5 sono almeno due: il primo esempio clinico applicabile
-entro le prime 900 parole e in ogni unità didattica; il materiale da checklist
-reso con elenchi numerati in linea dove il formato non ammette box.
-
-**Fatto (22-23/08/2026).** Le unità 4 e 5 sono state consegnate al PASSO 7 prive
-di qualunque esempio clinico applicabile, e le sezioni 4.2 e 4.3 riversavano
-elenchi di documenti in periodi lunghi. Entrambe le cose sono vietate da FORMATO 5
-in MD. **I quattro controlli del PASSO 8 sono passati puliti**: verificano
-marcatori, stato delle fonti, copertura degli obiettivi e bibliografia, cioè
-l'apparato, e nessuno guarda la forma prescritta dal formato. Il difetto è stato
-rilevato dal nutrizionista alla lettura, non da un controllo, e ha richiesto una
-sessione di riscrittura a testo già chiuso.
-
-**Dove.** MC, PASSO 8, come quinto controllo. La lista delle prescrizioni da
-verificare va letta da MD e non ricopiata in MC, o divergerà.
-
----
-
-### A9 · MD FORMATO 5 — la velocità di lettura non regge il monte ore
-**Modifica.** Correggere in MD FORMATO 5 la cifra della velocità di lettura di
-studio, oppure il monte ore che ne discende. Le due grandezze oggi si
-contraddicono.
-
-**Fatto (23/08/2026).** MD indica «una velocità di lettura di studio di circa 250
-parole al minuto su testo tecnico» e conclude che 15.000-18.000 parole occupano
-«fra le 12 e le 15 ore effettive». A 250 parole al minuto quelle stesse parole si
-leggono in poco più di un'ora: per ottenere 12-15 ore la velocità implicita è di
-circa **1.200 parole all'ora**, cioè venti al minuto. Il difetto è emerso
-producendo l'elemento 3 del pacchetto Mediserve, dove la conversione va dichiarata
-al committente e quindi il numero doveva reggere. Nel pacchetto è stata usata la
-cifra oraria, con la divergenza dichiarata in nota.
-
-**Dove.** MD, FORMATO 5, paragrafo «Dimensionamento — perché quei numeri».
 
 ---
 
