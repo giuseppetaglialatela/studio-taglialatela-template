@@ -7,6 +7,8 @@ Motivo segnala cifre, quantita' in lettere e parole assolute; «da valutare» vu
 dire che chi prepara l'elenco decide se la frase dipende da una fonte, e toglie
 la riga solo se non ne dipende. Una frase che apre con un rimando («ne», «ciò»,
 «questi pazienti», «l'altro») porta davanti la precedente tra parentesi quadre (A13).
+La colonna Contesto riporta fino a due frasi precedenti dello stesso capoverso: non si
+giudicano. I titoli hanno motivo «titolo»: si tolgono se non affermano nulla.
 Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
 """
 import re
@@ -38,7 +40,7 @@ RIMANDO = re.compile(
 
 
 # sezioni di servizio del pacchetto di consegna: non sono testo da verificare
-SERVIZIO = re.compile(r"^(?:\d+[.)]\s*)?(?:titoli proposti|dichiarazioni$|pacchetto di consegna|bibliografia|riferimenti|nota biografica|"
+SERVIZIO = re.compile(r"^(?:\d+[.)]\s*)?(?:titoli proposti|dichiarazioni$|pacchetto di consegna|fonti$|bibliografia|riferimenti|nota biografica|"
                       r"dichiarazione di conteggio|note redazionali|indice|sommario e indice)", re.I)
 
 
@@ -126,21 +128,24 @@ def main(percorsi):
                     saltate.append(sezione)
             if SERVIZIO.match(sezione):
                 continue
+            capoverso = []
             for f in ([t] if tipo != "testo" else frasi(t)):
                 if not re.search(r"[A-Za-zÀ-ÿ]", f):
                     continue
-                m = motivo(f)
+                m = "titolo" if tipo == "titolo" else motivo(f)
                 n += 1
                 conti[m] = conti.get(m, 0) + 1
                 testo_riga = f
                 if tipo == "testo" and prec and RIMANDO.match(f):
                     testo_riga = f"[{prec}] {f}"
                     conti["con rimando"] = conti.get("con rimando", 0) + 1
+                contesto = " ".join(capoverso[-2:]).replace("|", "/")
                 if tipo == "testo":
                     prec = f
-                righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {testo_riga.replace('|', '/')} | | | | |")
-    print("| N. | Motivo | Sezione | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |")
-    print("|---|---|---|---|---|---|---|---|")
+                    capoverso.append(f)
+                righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {contesto} | {testo_riga.replace('|', '/')} | | | | |")
+    print("| N. | Motivo | Sezione | Contesto | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |")
+    print("|---|---|---|---|---|---|---|---|---|")
     print("\n".join(righe))
     print(f"{n} frasi elencate: " + ", ".join(f"{k} {v}" for k, v in sorted(conti.items())),
           file=sys.stderr)

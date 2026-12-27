@@ -3,7 +3,7 @@
 
 Uso: python3 controlla_tipografia.py testo.md [--fonti fonti.csv]
 
-Tre controlli, nessun giudizio sul significato:
+Quattro controlli, nessun giudizio sul significato:
   T1  richiamo attaccato a una cifra: dopo l'impaginazione l'apice si legge come
       parte del numero («26²», «1:16»). Conta anche una cifra seguita solo da
       punteggiatura prima del richiamo.
@@ -11,6 +11,9 @@ Tre controlli, nessun giudizio sul significato:
       frase deve puntare a una voce il cui primo autore è quel cognome.
   T3  cifra senza richiamo nella stessa frase. È un elenco da valutare, non un
       errore: una cifra può venire dalla frase precedente o non essere un dato.
+  T4  affermazione di frequenza («spesso», «di solito», «quasi sempre») senza
+      richiamo: o ha una fonte, o si dichiara esperienza propria, o si toglie.
+      Elenco da valutare.
 Richiami riconosciuti: [F012], [F012, F014], [3], [3,4], apici ¹²³.
 Salta titoli, sezioni di servizio e bibliografia. Esce 1 se trova T1 o T2.
 """
@@ -23,9 +26,15 @@ AUTORE = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ'’-]+)(?:\s+(?:et al\.|e coll\.|e 
 # cifre che sono parte di nomi o codici: N01, H2, B12, CYP3A4, Note 1 e 48
 CODICE = re.compile(r"(?<![\w])(?:[A-Za-z]+\d+[A-Za-z\d]*|Note?\s+\d+(?:\s*(?:e|,)\s*\d+)*|(?:sezione|paragrafo|n\.)\s+[\d.]+(?:/\d+)?)(?![\w])")
 CIFRA = re.compile(r"(?<![\w/])\d+(?:[.,]\d+)?")
-SERVIZIO = re.compile(r"^#+\s*(?:\d+[.)]\s*)?(?:bibliografia|riferimenti|nota biografica|note redazionali|"
+SERVIZIO = re.compile(r"^#+\s*(?:\d+[.)]\s*)?(?:bibliografia|riferimenti|fonti\s*$|nota biografica|note redazionali|"
                       r"titoli proposti|pacchetto|dichiarazion|scheda per la redazione)", re.I)
 FRASE = re.compile(r"(?<=[.!?])(?:\s*" + RICH + r")*\s+(?=[«\"(]?[A-ZÀ-Ý])")
+FREQ = re.compile(r"\b(?:spesso|quasi tutt[ie]|di frequente|(?:nella|la) (?:grande )?maggioranza de\w+|poch[ie] pazienti|abitualmente|"
+                  r"(?:errore|problema|abitudine|dubbio) (?:molto |piuttosto )?(?:comune|diffus[oa]|frequente)|quasi sempre|quasi mai|di solito|raramente|frequentemente|in genere|"
+                  r"(?:la )?maggior parte|molti|molte|sempre più)\b", re.I)
+PARLATO = re.compile(r"\b(?:noi|(?:li|le|lo|la) consegniamo|correggiamo|diciamo|possiamo|consegniamo|"
+                     r"[a-z]*(?:erei|irei|darei|farei|direi|starei|vorrei|potrei|dovrei|proporrei|saprei|andrei)|"
+                     r"i nostri pazienti|dei nostri pazienti|non dubito|non mi aspetto|io)\b", re.I)
 NONDATO = re.compile(r"^(?:19|20)\d{2}$")
 
 
@@ -64,8 +73,11 @@ def main(argv):
         print(__doc__)
         return 2
     autori = primi_autori(argv[argv.index("--fonti") + 1]) if "--fonti" in argv else None
+    if argv[0].lower().endswith((".docx", ".pdf")):
+        print("Questo controllo legge il testo .md o .txt, non Word o PDF: si esegue sul sorgente.")
+        return 2
     testo = open(argv[0], encoding="utf-8").read()
-    t1, t2, t3 = [], [], []
+    t1, t2, t3, t4, t5 = [], [], [], [], []
     for cap in capoversi(testo):
         for m in T1.finditer(cap):
             t1.append(f"«…{cap[max(0, m.start() - 35):m.end()]}»")
@@ -75,6 +87,11 @@ def main(argv):
             rich = re.findall(r"F\d+", " ".join(re.findall(RICH, f)))
             if cifre and not re.search(RICH, f):
                 t3.append(f"{', '.join(cifre[:4])} — «{f[:110]}{'…' if len(f) > 110 else ''}»")
+            q = FREQ.search(f)
+            if q and not re.search(RICH, f):
+                t4.append(f"«{q.group(0)}» — «{f[:130]}{'…' if len(f) > 130 else ''}»")
+            if PARLATO.search(f):
+                t5.append(f"«{PARLATO.search(f).group(0)}» — «{f[:110]}{'…' if len(f) > 110 else ''}»")
             for m in AUTORE.finditer(f):
                 nome = m.group(1)
                 if nome in ("Nota", "Note", "Regolamento", "Decreto", "Legge", "Tabella", "Figura"):
@@ -91,6 +108,12 @@ def main(argv):
         print("   ", x)
     print(f"T3 cifre senza richiamo nella frase, da valutare: {len(t3)}")
     for x in t3:
+        print("   ", x)
+    print(f"T4 affermazioni di frequenza senza richiamo, da valutare: {len(t4)}")
+    for x in t4:
+        print("   ", x)
+    print(f"T5 prima persona e parlato, da togliere se il registro è impersonale (MC 7.2): {len(t5)}")
+    for x in t5:
         print("   ", x)
     return 1 if t1 or t2 else 0
 

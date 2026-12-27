@@ -155,7 +155,7 @@ calcola sul **tetto scelto qui**, non sul massimo di formato né sul massimo del
 campione (MD regola 3, R30): tetto 11.000 × 0,95 = **10.450 battute**. È questo
 il numero che vale al collaudo, non gli 11.400 del formato.
 
-Ne segue che la differenziazione va cercata dove era già stata ipotizzata — sul metodo, non sull'involucro metrico: attacco dal banco anziché dal mercato, scala di confidenza dichiarata, conflitto di fonte in nota, risultati negativi come sezione. Con un'aggiunta suggerita dal campione: **i riferimenti numerati in linea non sono una convenzione di testata**, quindi usarli è già di per sé un segno distintivo, e non un adeguamento.
+Ne segue che la differenziazione va cercata dove era già stata ipotizzata — sul metodo, non sull'involucro metrico: scala di confidenza dichiarata, conflitto di fonte in nota, risultati negativi come sezione. Con un'aggiunta suggerita dal campione: **i riferimenti numerati in linea non sono una convenzione di testata**, quindi usarli è già di per sé un segno distintivo, e non un adeguamento.
 
 ---
 

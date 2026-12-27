@@ -46,7 +46,7 @@ MAPPA = {
         "11.": "AFM", "12.": "CM",
     },
     "MC": {
-        "SEQUENZA": TUTTE,
+        "SEQUENZA": TUTTE, "PERCORSO": "ABCM",
         "PASSO 0": "AM", "PASSO 1": "AM", "PASSO 2": "AFM", "PASSO 3": "AFM",
         "PASSO 4": "AFM", "PASSO 5": "AM", "PASSO 6": "BM", "PASSO 7": "BM",
         "PASSO 8": "CM", "PASSO 9": "CM", "GESTIONE": TUTTE,
@@ -54,7 +54,7 @@ MAPPA = {
     "MD": {
         "PRINCIPIO": "ABCM", "MISURA": "ABCM",
         "FORMATO 1": "FMT", "FORMATO 2": "FMT", "FORMATO 3": "FMT",
-        "FORMATO 4": "FMT", "FORMATO 5": "FMT",
+        "FORMATO 4": "FMT", "FORMATO 5": "FMT", "FORMATO 6": "FMT",
         "SCHEDE": "M", "ELEMENTI": "BCM",
     },
     "ME": {
@@ -63,6 +63,8 @@ MAPPA = {
     },
 }
 FASI_CON_FORMATO = "ABC"
+# sottosezioni che servono anche a fasi in cui il passo intero non si carica
+EXTRA = {"C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
 
 
 def sezioni(testo):
@@ -138,11 +140,11 @@ def main(argv):
     formato = None
     if "--formato" in argv:
         formato = argv[argv.index("--formato") + 1]
-        if formato not in "12345" or len(formato) != 1:
-            print("--formato vale 1, 2, 3, 4 o 5 (MD).")
+        if formato not in "123456" or len(formato) != 1:
+            print("--formato vale da 1 a 6 (MD).")
             return 1
     elif fase in FASI_CON_FORMATO:
-        print("AVVISO: formato non indicato, si caricano tutti e cinque i formati di MD.")
+        print("AVVISO: formato non indicato, si caricano tutti i formati di MD.")
 
     stampato, omesse = [], []
     for mod in MODULI:
@@ -161,6 +163,13 @@ def main(argv):
                 stampato.append(testo)
             else:
                 omesse.append(f"{mod} {k}")
+    for mod, inizio in EXTRA.get(fase, []):
+        intero = "".join(t for _, t in testi[mod])
+        m = re.search(r"(?ms)^" + re.escape(inizio) + r"\b.*?(?=^#{2,3} |\Z)", intero)
+        if m is None:
+            print(f"CARICAMENTO FERMATO: {mod} non ha la sottosezione '{inizio}'.")
+            return 1
+        stampato.append(m.group(0))
     corpo = "".join(stampato)
     print(corpo)
     print("=" * 70)

@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (B11 passo 6: si rigiudicano le frasi corrette; regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (B11 passo 6: si rigiudicano le frasi corrette; regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -148,6 +148,12 @@ una fonte, anche senza numeri.
    fonte, mai dal testo da controllare, e deve coprire **ogni** parte della
    frase, compresi dose, gruppo e grandezza misurata. Se la stesura ha seguito
    MC 7.2 i passi ci sono già: si controlla che siano completi;
+   **Prima di passarli al revisore i passi si controllano sulla fonte** *(27/12/2026)*:
+   `python3 controlla_passi.py fonti.csv --id F012 fonte.pdf`. DIVERSO, TAGLIATO e
+   ASSENTE si risolvono aprendo la pagina. Senza il PDF il passo è «non controllato», e
+   lo è anche la frase che regge. TROVATO dice che il passo esiste, non che è nel
+   contesto giusto: quello lo guarda chi ha la fonte. Senza `--id` lo strumento elenca
+   le fonti verificate che non hanno alcun passo;
 3. l'elenco si giudica con `verificatore_fonti.md` in un ambiente isolato,
    descritto in quel file: una chat nuova dentro un progetto non lo è. Chi ha
    scritto la frase non la giudica;
@@ -190,25 +196,60 @@ negli altri testi della serie. Dove differiscono, il testo dice perché: fonte,
 analisi o popolazione diversa. Cifre di analisi diverse non stanno nella stessa
 frase senza dichiararlo.
 
-*Come si verifica*: si elencano le cifre che compaiono più di una volta e quelle
-introdotte da «unico», «solo», «nessuno», e si confrontano. B11 non le vede,
+*Come si verifica*, in tre passaggi *(27/12/2026)*. B11 non vede queste differenze,
 perché guarda una frase alla volta.
+1. `python3 controlla_cifre.py testo1.md testo2.md …` su tutti i testi della serie:
+   ogni coppia stampata si risolve (uguale, diversa e spiegata, da correggere).
+2. `--termini "…"` sulle voci chiave: ogni farmaco, ogni studio e ogni grandezza
+   della scheda operativa. È il passaggio che trova più errori.
+3. A mano: le cifre introdotte da «unico», «solo», «nessuno».
+Lo strumento propone, non giudica: un elenco vuoto non prova che le cifre siano
+giuste.
 
 *Il fatto che lo produce*: un dossier definiva «unica» una scala di apporto
 proteico mentre due testi della stessa serie ne citavano una seconda; un altro
 univa in una frase due percentuali di analisi diverse dello stesso studio.
+Il 27/12/2026, su una serie di testi già collaudati, restavano tre differenze: 13,5% e
+16,6% per lo stesso esito, 7 e 14 giorni per lo stesso lassativo, 95 e 97 g per la
+stessa giornata. Il primo passaggio ne trova una, il secondo tutte e tre.
 
 **B13 — Controllo tipografico** · *R47, aggiunto il 17/12/2026*
 `python3 controlla_tipografia.py testo.md --fonti fonti.csv` sul corpo, prima di
 generare il file. Bloccano: un richiamo attaccato a una cifra (T1), che
 nell'impaginato si legge come parte del numero; un autore citato per nome senza
-una nota sua (T2). L'elenco T3, cifre senza richiamo nella frase, si valuta:
-non è un errore in sé. Lo strumento non giudica il significato.
+una nota sua (T2). Gli elenchi T3, cifre senza richiamo nella frase, e T4,
+affermazioni di frequenza («spesso», «quasi sempre») senza richiamo, si valutano:
+non sono errori in sé. Fatto per T4 (27/12/2026): la prima bozza dell'articolo su
+tirzepatide e semaglutide diceva «vengono spesso confuse» senza fonte né esperienza
+dell'autore. Lo strumento non giudica il significato.
+
+T5 elenca prima persona e parlato: contano solo se il registro approvato è impersonale.
 
 *Il fatto che lo produce*: l'articolo sugli IPP, già approvato e passato dal
 revisore, stampava «Note 1 e 48.3». Sui cinque articoli scritti fino al
 17/12/2026 lo strumento ha trovato 5 richiami attaccati a una cifra; su un testo
 con 5 difetti inseriti li ha trovati tutti, senza falsi allarmi.
+
+**B14 — Ricalco** · *aggiunto il 27/12/2026, decisione dell'autore*
+`python3 controlla_ricalco.py testo.md …`, in due passate:
+1. contro le fonti in italiano (RCP, linee guida, note AIFA). Un brano identico si
+   riscrive o si virgoletta con la fonte. Le fonti in inglese lo strumento non le vede;
+2. contro i propri testi già offerti, ceduti o in valutazione, tesi e pubblicati compresi. Se il
+   diritto è ceduto, i brani si riscrivono; se il testo è solo in valutazione, si dichiara.
+*Il fatto che lo produce*: più testi dello stesso autore sullo stesso farmaco ripetono
+facilmente gli stessi brani, e possono andare a committenti diversi.
+Nel motore non c'era alcun controllo.
+
+**Punto cieco del revisore** *(27/12/2026)*. Una frase vera può reggere una conclusione
+che la fonte non trae: frase per frase risulta tutto sostenuto. Lo controlla l'autore
+nella seconda rilettura, solo sui consigli pratici: la fonte arriva fin qui, o ci
+arrivo io? Se ci arriva l'autore, lo si scrive in prima persona.
+
+**Nei confronti** si cerca il passo in **tutte** le fonti confrontate. «La scheda di A
+segnala X» fa credere che B non lo segnali: se anche B lo dice, si scrive. *Il fatto che
+lo produce*: nell'articolo su tirzepatide e semaglutide due frasi vere, su retinopatia e
+rene, attribuivano a un solo farmaco un'avvertenza presente in entrambe le schede. Il
+revisore le aveva giudicate sostenute; le ha viste la rilettura sui PDF.
 
 ---
 
@@ -233,7 +274,7 @@ nessun trabocchetto.
 
 **Q5 — Misura**
 I numeri prodotti da B10 rientrano negli intervalli di MD, **limite operativo
-incluso** (MD regola 3). Il limite lo calcola `conta.py --battute --tetto N`, con N
+incluso** (MD regola 3). Il limite lo calcola `conta.py --battute --minimo M --tetto N`, con M il minimo di formato e N
 il tetto imposto dalla destinazione oppure, se il bersaglio è scelto al GATE 2, il
 massimo di formato (R30). Numero di slide e voci
 bibliografiche negli intervalli previsti: cinquanta voci su un modulo di due ore
@@ -307,7 +348,7 @@ questo collaudo dichiara di non poter sostituire.
 
 ```
 COLLAUDO — [nome del lavoro]
-Bloccanti: 12/12 superati
+Bloccanti: 14/14 superati
 Misure (B10): corpo 11.240 battute (corpo, spazi inclusi, marcatori esclusi)
               sostanza 81% / strumentale 19%
               prima informazione usabile al 2%

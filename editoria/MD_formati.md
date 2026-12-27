@@ -1,6 +1,6 @@
 # MD — FORMATI DI CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
+Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
 
 ---
 
@@ -178,11 +178,11 @@ esercizio — la nota si consegna con **segnaposto espliciti**, non omessa e non
 riempita a verosimiglianza.
 
 **Struttura**
-Apertura con il problema concreto al banco, non con l'inquadramento normativo.
-Il farmacista legge in pausa: se il primo paragrafo è normativo, non arriva al
-secondo.
+Apertura libera: un dato, una domanda, un caso, il risultato di uno studio. Un solo
+divieto, l'inquadramento normativo: il farmacista legge in pausa e, se il primo
+paragrafo è normativo, non arriva al secondo.
 
-- Attacco: la situazione reale (1 paragrafo)
+- Attacco: a scelta, purché dica subito di che cosa si parla (1 paragrafo)
 - Perché conta adesso: il dato o la norma nuova (1 paragrafo)
 - Corpo: 3-4 sottotitoli
 - Chiusura: cosa cambia in pratica
@@ -315,6 +315,39 @@ Se la dispensa riusa testo già ceduto allo stesso committente o ad altri, si
 verifica **prima della stesura** se la cessione era di diritti o di licenza
 d'uso. È una verifica che costa una domanda e che, fatta dopo, costa la
 riscrittura.
+
+---
+
+## FORMATO 6 — DOSSIER E MONOGRAFIA
+
+*Aggiunto il 27/12/2026. Fatto: più dossier e una monografia della stessa serie scritti
+a dicembre 2026 in un formato che questo modulo non descriveva. Le misure sono quelle
+di quei testi, contate sul PDF intero, bibliografia compresa: vanno rifatte con
+`conta.py` sul prossimo lavoro.*
+
+| # | Elemento | Dossier | Monografia |
+|---|---|---|---|
+| 1 | Testo | 6.500-9.000 parole, 15-18 pagine | circa 19.000 parole, 45 pagine |
+| 2 | Struttura | 5-9 sezioni | 11 capitoli, indice, glossario |
+| 3 | Sintesi per la pratica | un riquadro per sezione | punti chiave per capitolo |
+| 4 | Figure e tabelle | 2-5 figure, con fonte in didascalia | come il dossier |
+| 5 | Limiti | sezione «Che cosa non sappiamo ancora» | nei capitoli |
+| 6 | Bibliografia | 12-23 voci, con finanziamenti e conflitti | circa 60 voci, conflitti in fondo |
+| 7 | Scheda operativa | una pagina, in chiusura | una pagina, più schede di lavoro |
+
+- Nota per il lettore in apertura: destinatari, data delle prove, che cosa resta al
+  medico, conflitto di interessi dell'autore.
+- Ciò che non viene da una fonte è segnalato come **proposta del testo**, anche nella
+  scheda operativa.
+- Test di verifica facoltativo; obbligatorio se il testo può diventare un corso
+  (regole del FORMATO 1).
+- **Serie di testi sullo stesso tema**: prima della consegna B12 si esegue su tutti i
+  testi insieme, scheda operativa compresa. Una correzione si riporta in ogni testo che
+  contiene quel dato.
+- Se il testo nasce da una tesi non ancora discussa, l'ok del relatore si chiede prima
+  di offrirlo.
+- Se un'azienda farmaceutica acquista il testo per darlo ai medici, diventa materiale
+  informativo da notificare all'AIFA (D&R 119-120): lo si chiarisce nel contratto.
 
 ---
 

@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 18/12/2026 (codice tema T9; sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
+Ultima modifica: 27/12/2026 (campo riscontro_verbatim e controllo dei passi). 18/12/2026 (codice tema T9; sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
 nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
 
 ---
@@ -134,7 +134,31 @@ mai in una citazione biomedica.
 | `stato` | `verificata`, `abstract_verificato`, `da_verificare`, `da_reperire`, `inesistente`, `superata` | Vedi sezione 6 |
 | `conflitto_dichiarato` | `na`, `no`, `non_dichiarato`, `si_neutro`, `si_concorde` | **Campo aggiunto il 14/08/2026.** Vedi sezione 5.4 |
 
-**Posizione del campo nuovo: ultima.** Un campo aggiunto in coda non sposta la
+| `riscontro_verbatim` | I passi della fonte, copiati alla lettera e separati da `~~`: `passo [paragrafo o pagina ~~ letto: pdf \| web \| immagine ~~ controllato AAAA-MM-GG]` | **Campo aggiunto il 27/12/2026.** Vedi sotto |
+
+**Il passo sta nel registro, e il passo stesso si controlla** *(27/12/2026)*
+Modello: un registro dell'autore già collaudato, che porta i passi accanto alla fonte e
+la storia di ogni riscontro. Prima i passi stavano solo in `passi_fonte.md` e si
+ricopiavano a ogni articolo.
+- Una trascrizione può essere sbagliata: cifra invertita, attenuazione persa, «non»
+  rimasto fuori, traduzione presentata come testo. Un passo sbagliato fa passare per
+  sostenuta una frase falsa, e il revisore non può accorgersene perché vede solo quello.
+- Il passo si controlla sul PDF con `controlla_passi.py` (ME, B11). Finché non risulta
+  TROVATO e datato `controllato`, vale come `letto: web`: orienta la stesura, non regge
+  un'affermazione portante.
+- Che cosa deve mostrare il passo, in ordine: 1) **la forza** (può, è associato a, si
+  consiglia); 2) **il referente** (dose, braccio, popolazione, esito, analisi); 3) **la
+  distinzione**, quando la fonte tiene separate due categorie; 4) **il termine statistico**
+  in originale. Due dei quattro errori del 27/12/2026 erano qui
+  («si consiglia» reso «deve», studio su donne sane non detto).
+- La traduzione non è un passo: si copia l'originale, la resa italiana sta nel testo.
+- Le note stanno solo tra parentesi quadre. Fatto: alla prova sul PDF di Mounjaro
+  (207 pagine) i due soli ASSENTE su 30 erano annotazioni scritte fuori dalle quadre.
+- La versione del documento fa parte del passo: `data_documento` è quella del file, non
+  quella in cui è stato consultato.
+- La barra verticale non si usa dentro il campo: è il separatore del registro.
+
+**Posizione dei campi nuovi: in coda.** Un campo aggiunto in coda non sposta la
 posizione dei campi esistenti, quindi non rompe una lettura posizionale già
 scritta. Le righe preesistenti sono state completate a mano, non lasciate corte:
 un CSV con righe di lunghezza diversa è un CSV che si romperà più avanti, in
@@ -408,7 +432,7 @@ Aggiungo le voci nuove a `claude/fonti.csv` nel progetto, con gli ID in
 continuità, e dico in una riga quali sono. All'autore non chiedo di caricarlo.
 
 **Assegnazione degli ID**
-Leggo l'ultimo `id` presente e proseguo. Mai ripartire da `F001`. Mai riusare un
+Leggo l'ultimo `id` presente e proseguo. Mai ripartire da `F001`, salvo in un progetto nuovo che non ha ancora un registro. Mai riusare un
 id di una riga rimossa.
 
 Nel registro del progetto Utifar mancano gli ID F021-F066: sono le voci della

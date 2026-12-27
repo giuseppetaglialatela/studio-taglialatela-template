@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 18/12/2026 (router per fase con carica.py; caricamenti a mano in sezione 9) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
+Studio Taglialatela · Ultima modifica: 27/12/2026 (percorso articolo, registro per la rivista, apertura libera, formato 6). 18/12/2026 (router per fase con carica.py; caricamenti a mano in sezione 9) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
 
 Questo file resta SEMPRE attivo (la sezione 9 solo in manutenzione). Il resto
 si carica per fase dal router (sezione 4).
@@ -196,6 +196,9 @@ Base raw:
 | — | `conta.py` | Strumento: contatore canonico del corpo (governato da MD) | MD |
 | — | `estrai_frasi.py` | Strumento: estrae le frasi da verificare sulle fonti (governato da ME, B11) | ME |
 | — | `controlla_tipografia.py` | Strumento: richiami attaccati a cifre, autori senza nota, cifre senza richiamo (governato da ME, B13) | ME |
+| — | `controlla_passi.py` | Strumento: confronta i passi trascritti nel registro con il PDF della fonte (governato da ME, B11) | MB, ME |
+| — | `controlla_ricalco.py` | Strumento: brani identici fra un testo, le sue fonti in italiano e gli altri testi dell'autore (governato da ME, B14) | ME |
+| — | `controlla_cifre.py` | Strumento: cifre diverse in frasi simili, dentro un testo e fra i testi di una serie (governato da ME, B12) | ME |
 | — | `carica.py` | Strumento: stampa le sole sezioni dei moduli che servono alla fase (governato da MA sezione 4) | — |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
@@ -222,17 +225,18 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 68.400 |
-| B | PASSI 6-7: buchi e stesura | 57.700 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 83.000 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 53.400 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 121.000 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 73.700 |
+| B | PASSI 6-7: buchi e stesura | 65.300 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 98.700 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 56.400 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
 
 Prima, con il routing per compito, ogni chat di un articolo caricava MA, MB, MC e
 MD interi (100.300 byte), più ME alla consegna (117.900).
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
-di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa):
+di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o
+monografia):
 ```
 rm -rf /tmp/ed && git clone --depth 1 -q https://github.com/giuseppetaglialatela/studio-taglialatela-template /tmp/ed && cd /tmp/ed/editoria && python3 carica.py A --formato 2
 ```
@@ -265,6 +269,9 @@ giudizio professionale. Tutto il resto si decide e si motiva in una riga.
 3. Decisioni cliniche esposte: dove la letteratura è discorde, quale posizione
    tenere
 4. Approvazione del pacchetto prima della consegna al committente
+
+Per gli articoli (FORMATO 2) i punti 1 e 2 si approvano insieme, col saggio di prosa: vedi
+PERCORSO ARTICOLO in MC *(27/12/2026)*.
 
 Sul punto 1: approvare gli obiettivi significa approvare la forma che il testo
 prenderà. Un obiettivo strumentale in più è una sezione di contesto in più, e la
@@ -386,6 +393,9 @@ Esempio della forma, non del contenuto:
 > prudenziale mia, non una prescrizione: se emergesse che la finestra stretta
 > non produce fallimenti reali, la ridurrei.»
 
+Su una rivista professionale le stesse tre mosse si scrivono in forma impersonale («a
+giudizio di chi scrive»): decide il registro della testata (MC 7.2).
+
 Tre proprietà che questa forma ha e la prosa impersonale non ha:
 
 - **non è assoluta** — il giudizio è marcato come giudizio, quindi non pretende
@@ -397,7 +407,7 @@ Tre proprietà che questa forma ha e la prosa impersonale non ha:
 - **è verificabile** — la condizione di revoca dice al lettore che cosa
   osservare.
 
-### 8.2 Gli altri quattro segni distintivi
+### 8.2 Gli altri tre segni distintivi
 
 Confermati dal campione, perché nessuno degli otto pezzi li usa:
 
@@ -408,8 +418,10 @@ Confermati dal campione, perché nessuno degli otto pezzi li usa:
    per cui il committente paga comunque.
 3. **Conflitto della fonte in nota** (MB sezione 5.4), non dentro il periodo: si
    dice al lettore chi ha pagato lo studio, senza spezzare la frase.
-4. **Attacco dal banco**, non dal mercato né dal meccanismo. Due pezzi su otto
-   lo fanno: è la mossa meno rara delle cinque, ma resta minoritaria.
+
+*L'attacco dal banco non è più un segno distintivo (27/12/2026, decisione
+dell'autore): è una delle aperture possibili, non un obbligo. Fatto: cinque dossier
+su sei aprono su un dato, uno studio o il meccanismo.*
 
 ### 8.3 L'irregolarità non si fabbrica, si controlla
 

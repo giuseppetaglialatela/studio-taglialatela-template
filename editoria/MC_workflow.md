@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 18/12/2026 (PASSO 4 esteso alle affermazioni portanti; testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (PASSO 4 esteso alle affermazioni portanti; testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -9,6 +9,41 @@ Ultima modifica: 18/12/2026 (PASSO 4 esteso alle affermazioni portanti; testo mo
 Nove passi. Non si salta un passo perché sembra ovvio, e non si anticipa la
 stesura perché il tema è familiare. I due gate di approvazione sono ai passi 1
 e 5: tra un gate e l'altro il lavoro procede senza chiedere conferma.
+
+---
+
+## PERCORSO ARTICOLO — il motore scrive, l'autore rilegge
+
+*Aggiunto il 27/12/2026, decisione dell'autore. Vale per il FORMATO 2; gli altri
+formati tengono i due gate.* I passi restano nove e i controlli gli stessi: cambiano
+i punti in cui ci si ferma.
+
+| Giro | Chi | Che cosa |
+|---|---|---|
+| 0 | Autore | Tema, testata, PDF delle fonti portanti: un solo messaggio |
+| 1 | Motore | PASSI 0-5. Consegna in un solo messaggio obiettivi, scaletta e **saggio di prosa** |
+| 2 | Autore | Approva il saggio o dice che cosa non va. Bastano due minuti, ma senza il sì non si scrive |
+| 3 | Motore | PASSI 6-8 senza fermarsi. Consegna bozza e punti dubbi |
+| 4 | Autore | Prima rilettura: registro, esperienza propria, giudizi |
+| 5 | Revisore | B11 frase-fonte. Il motore corregge gli errori e li elenca, prima e dopo |
+| 6 | Autore | Rilegge le correzioni, poi il testo intero una volta ad alta voce; poi invio |
+
+- **Prima i PDF, poi la scrittura.** Il giro 3 non parte senza il testo integrale delle
+  fonti portanti, cioè quelle da cui dipende un consiglio pratico. Le altre possono
+  restare in abstract, dichiarate. Fatto (27/12/2026): l'articolo su tirzepatide e
+  semaglutide, scritto su estratti, conteneva quattro errori che il PDF ha smentito.
+- Per il resto il motore si ferma solo se una scelta clinica non ha un'opzione prudente
+  evidente.
+- **Se il tempo non basta** si sacrifica la forma (uniformità delle note, rifiniture),
+  mai il riscontro sulla fonte: un'inesattezza scritta bene non si vede più.
+- **Il saggio non si salta** *(27/12/2026)*. Era stato tolto da questo percorso per
+  risparmiare un passaggio: l'articolo sulla levotiroxina è stato scritto per intero nel
+  registro sbagliato e rifatto da capo. Se alla prima rilettura il registro non va, si
+  torna al saggio, non si corregge frase per frase.
+- Il motore non inventa esperienza dell'autore: dove serve, lascia «[da te: …]».
+- **Non si scrive il secondo articolo senza un committente** a cui il primo sia stato
+  proposto. Per ogni articolo si annotano i minuti dell'autore e il compenso: il
+  compenso orario decide se il formato si ripete.
 
 ---
 
@@ -252,7 +287,7 @@ Cinque controlli obbligatori prima di chiudere il passo:
   bersaglio di 10.400 su 10.450 è finito a 10.880).
 
 **Ordine interno delle sezioni.** Ogni sezione apre sull'associazione o sul
-caso, non sul meccanismo. Il meccanismo segue e serve a generalizzare. Il
+caso. Apre sul meccanismo solo se è l'argomento della sezione (7.2). Il
 contesto normativo, se serve, **chiude** il pezzo spiegando perché quel problema
 sfugge — non lo apre chiedendo pazienza al lettore.
 
@@ -260,7 +295,8 @@ sfugge — non lo apre chiedendo pazienza al lettore.
 capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Se la
 scheda di testata indica un testo modello di tono, si scrivono dopo averlo riletto.
 Il modello è uno per committente e non è mai un testo di Claude: imitarlo
-rinforzerebbe la voce di Claude invece di correggerla. Si approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
+rinforzerebbe la voce di Claude invece di correggerla. Se manca, vale il riferimento
+indicato in 7.2. Si approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
 in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
 L'autore l'ha visto alla quarta versione: nella riscrittura sono rimaste uguali 3
 frasi su 89, e i due giri del revisore (B11) già fatti non valevano più.
@@ -340,7 +376,8 @@ quale sia ammissibile.
 - **Il passo si salva insieme alla frase** *(R43, 17/12/2026)*. Per ogni frase con
   un numero o un consiglio pratico si copia subito in `passi_fonte.md`, nella
   cartella della commessa, la riga dell'elenco B11: frase, fonte, pagina, studio,
-  passo letterale. Se il passo non c'è, la frase non si scrive. *Il fatto che lo
+  passo letterale. Il passo va anche nel registro, campo `riscontro_verbatim` (MB
+  sezione 3), così serve ai lavori successivi. Se il passo non c'è, la frase non si scrive. *Il fatto che lo
   produce*: al collaudo del 17/12/2026 i passi raccolti a testo finito erano
   incompleti in 5 segnalazioni su 7. All'autore arrivano solo gli errori che
   cambiano un consiglio pratico e i casi che la fonte non risolve
@@ -350,7 +387,8 @@ quale sia ammissibile.
   casistica di B1: i marcatori si perdono nei raccordi e nelle aperture di
   sezione, cioè esattamente dove il contesto è più largo e le fonti disponibili
   più numerose di quelle pertinenti
-- Ogni sezione apre sull'associazione o sul caso, non sul meccanismo
+- Ogni sezione apre su ciò che serve al lettore per capire il resto: di norma
+  l'associazione o il dato; il meccanismo solo se è l'argomento della sezione
 - Dove la fonte ha un grading, si riporta citandolo
 - Dove non ce l'ha e la questione è discussa, si usa la scala propria
   (`consolidato` / `ragionevole ma discusso` / `preliminare`), dichiarata come
@@ -373,6 +411,36 @@ quale sia ammissibile.
 **Registro linguistico**: professionale, diretto, senza divulgazione
 semplificata. Il lettore è un farmacista laureato. Non si spiega cosa sia un
 principio attivo.
+
+**Per la rivista professionale il registro è scritto e impersonale** *(27/12/2026)*.
+Quello che si direbbe a un collega al banco non è quello che si firma su una rivista.
+
+| Bocciato | Approvato |
+|---|---|
+| «il calcio e il ferro da banco li consegniamo noi» | «il paziente può acquistare calcio e ferro senza ricetta» |
+| «al paziente darei una regola sola» | «un unico intervallo risulta più semplice da spiegare» |
+| «al banco ne consiglio almeno 4» | «a giudizio di chi scrive è prudente consigliarne almeno 4» |
+| «il caffè però non lo nomina» | «non riporta indicazioni specifiche sul caffè» |
+
+- **Niente** «noi», condizionali in prima persona («darei», «non ci farei affidamento»),
+  colloquialismi. La firma in tre mosse (MA 8.1) resta, con «a giudizio di chi scrive».
+- **Un ragionamento per capoverso**: situazione, fonti, conseguenza. I legami reggono la
+  logica (mentre, tuttavia, poiché, pertanto); «inoltre» solo se aggiunge davvero.
+- **Un periodo può essere lungo** se il legame lo richiede. Non si spezza per l'indice.
+- **Niente frasi a effetto**: massime in chiusura, «non è X: è Y», due punti di attesa.
+- **Il difetto opposto è il burocratese**: due nomi astratti di fila, «procedere a»,
+  «risulta essere», tre passivi di seguito.
+- Se la testata o il formato vogliono un altro tono, lo decide il saggio di prosa.
+- **Riferimento**: un testo il cui registro è stato approvato dall'autore per lo stesso
+  genere. Se lo ha scritto Claude, vale per il registro e non come modello di stile. Il
+  campione di voce dell'autore serve per l'ordine del discorso, non per il lessico.
+- **Dopo una riscrittura** si confrontano i numeri con la versione precedente. Leggibilità
+  e Q10 segnalano, non decidono.
+
+*Il fatto che lo produce*: la regola precedente chiedeva «la voce dell'autore» e ricavava
+il tono da un campione di quattro frasi. La prima bozza sulla levotiroxina, scritta così,
+è stata bocciata per intero; aveva un indice di leggibilità più alto (Gulpease 59)
+dell'articolo precedente (55). La riscrittura impersonale è stata approvata.
 
 **Applicabilità**: ogni sezione tecnica si chiude con l'implicazione operativa
 al banco. Agenas chiede competenze aderenti alle situazioni lavorative reali —

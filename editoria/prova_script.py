@@ -171,6 +171,166 @@ def frasi_rimando():
     assert "con rimando 2" in out, out
 
 
+@caso("Articolo tirzepatide-semaglutide, 27/12/2026: 7.006 battute su un minimo di 8.000, e Q5 diceva «rientra»")
+def conta_minimo():
+    p = scrivi("c9.md", FRASE_IPP + " [F070].\n")
+    _, out = esegui("conta.py", "--battute", "--minimo", "8000", "--tetto", "11000", p)
+    assert "NON RAGGIUNTO" in out, out
+
+
+@caso("Stessa bozza, 27/12/2026: «vengono spesso confuse», senza fonte né esperienza dell'autore")
+def tipografia_frequenza():
+    p = scrivi("t9.md", "Le due regole vengono spesso confuse dai pazienti.\n\nLa nausea compare spesso [F001].\n")
+    _, out = esegui("controlla_tipografia.py", p)
+    assert "senza richiamo, da valutare: 1\n    «spesso»" in out, out
+
+
+@caso("Collaudo dell'articolo di prova, 27/12/2026: la sezione «Fonti» contata come testo e messa fra le frasi")
+def fonti_escluse():
+    p = scrivi("k1.md", "Una frase sola [F001].\n\n## Fonti\n\n- F001: EMA, scheda del prodotto\n")
+    _, out = esegui("conta.py", p)
+    assert out.split()[0] == "3", out
+    _, out = esegui("estrai_frasi.py", p)
+    assert "1 frasi elencate" in out, out
+
+
+@caso("Stesso collaudo: «dolore intenso» giudicato errore perché la sede era due frasi prima")
+def frasi_contesto():
+    _, out = esegui("estrai_frasi.py", scrivi("k2.md", "Il primo è il dolore addominale. Se si sospetta una "
+                    "pancreatite il farmaco si interrompe [F001]. Un paziente con un dolore intenso va dal medico.\n"))
+    assert "| Il primo è il dolore addominale. Se si sospetta una pancreatite il farmaco si interrompe [F001]. | Un paziente" in out, out
+
+
+@caso("Stesso collaudo: «non» di «non arteritica» nel titoletto preso per una negazione")
+def passi_non_tecnico():
+    base = "Neuropatia ottica ischemica anteriore non arteritica (NAION)\n"
+    passo = "I dati di studi epidemiologici suggeriscono un aumento del rischio"
+    reg = scrivi("k3.csv", "id|stato|esito_sintetico|riscontro_verbatim\nF002|verificata|x|" + passo + "\n")
+    altro = " Testo di riempimento della scheda." * 10
+    cod, out = esegui("controlla_passi.py", reg, "--id", "F002", scrivi("k3.txt", base + passo + "." + altro))
+    assert cod == 0 and "tagliato 0" in out, out
+    cod, out = esegui("controlla_passi.py", reg, "--id", "F002", scrivi("k4.txt", "Non è vero che " + passo + "." + altro))
+    assert cod == 1 and "tagliato 1" in out, out
+
+
+@caso("Stesso collaudo: --termini spezzava «2,5 mg» in «2» e «5 mg»")
+def cifre_termini_decimali():
+    p = scrivi("k5.md", "La dose iniziale di tirzepatide è di 2,5 mg alla settimana [F001].\n")
+    _, out = esegui("controlla_cifre.py", p, "--termini", "2,5 mg,tirzepatide")
+    assert "2,5 mg: 1 frasi" in out and "tirzepatide: 1 frasi" in out, out
+
+
+@caso("Prova sotto sforzo, 27/12/2026: «quasi tutti», «è un errore comune» sfuggivano; con la fonte non si segnalano")
+def tipografia_frequenza_estesa():
+    for f in ("Quasi tutti saltano una dose.", "Nella maggioranza dei casi basta bere.", "È un errore comune."):
+        _, out = esegui("controlla_tipografia.py", scrivi("f1.md", f + "\n"))
+        assert "senza richiamo, da valutare: 1" in out, f + out
+    _, out = esegui("controlla_tipografia.py", scrivi("f2.md", "La nausea è un effetto molto comune. Quasi tutti la riferiscono [F001].\n"))
+    assert "T4 affermazioni di frequenza senza richiamo, da valutare: 0" in out, out
+
+
+@caso("Levotiroxina v1, 27/12/2026: bocciata per il registro, e nessuno strumento lo segnalava")
+def tipografia_parlato():
+    _, out = esegui("controlla_tipografia.py", scrivi("p1.md", "Al paziente darei una regola sola. Con risultati "
+                    "così diversi non ci farei affidamento. Li consegniamo noi.\n"))
+    assert "(MC 7.2): 3" in out, out
+    _, out = esegui("controlla_tipografia.py", scrivi("p2.md", "Un unico intervallo risulta più semplice da spiegare. "
+                    "A giudizio di chi scrive è prudente consigliarne almeno 4. I pazienti interi e i periodi sono diversi.\n"))
+    assert "(MC 7.2): 0" in out, out
+
+
+@caso("Stessa prova: file Word o vuoto fermava gli strumenti con un errore illeggibile")
+def file_non_adatti():
+    p = docx("w1.docx", [("Una frase.", False)])
+    for s in (["conta.py", p], ["controlla_tipografia.py", p], ["controlla_cifre.py", p]):
+        cod, out = esegui(*s)
+        assert cod != 0 and "non Word o PDF" in out, str(s) + out
+    cod, out = esegui("conta.py", "--battute", scrivi("w2.md", "# Solo titolo\n"))
+    assert "Nessun testo di corpo" in out, out
+
+
+@caso("Stesso collaudo: la fase C richiamava MC 1.1 e 7.2 senza caricarle")
+def carica_sottosezioni():
+    _, out = esegui("carica.py", "C", "--formato", "2")
+    assert "### 1.1 " in out and "### 7.2 " in out, out[-400:]
+
+
+@caso("Dossier 3, 27/12/2026: 18 parole identiche alla scheda di Mounjaro sull'aspirazione in anestesia")
+def ricalco():
+    brano = ("casi di aspirazione polmonare in pazienti trattati con agonisti del recettore GLP-1 sottoposti ad "
+             "anestesia generale")
+    a = scrivi("r1.md", f"L'RCP segnala {brano}, da riferire all'anestesista.\n")
+    b = scrivi("r2.txt", f"Sono stati segnalati {brano} o sedazione profonda.\n")
+    c = scrivi("r3.txt", "La nausea è più frequente durante l'aumento della dose e poi diminuisce nel tempo.\n")
+    cod, out = esegui("controlla_ricalco.py", a, b)
+    assert cod == 1 and "1 brani" in out, out
+    cod, out = esegui("controlla_ricalco.py", a, c)
+    assert cod == 0, out
+
+
+# --------------------------------------------------------- controlla_passi.py
+
+FONTE_RCP = ("La concentrazione massima di tirzepatide viene raggiunta da 8 a 72 ore dopo la somministrazione "
+             "della dose.\nI pazienti che ricevono tirzepatide in associazione con insulina possono avere un "
+             "rischio aumentato di ipoglicemia.\nNon è richiesto alcun aggiustamento della dose per i pazienti con "
+             "compromissione renale.\nLa biodisponibilità assoluta di tirze-\npatide è dell’80 %.\n")
+
+
+def passi_esito(*passi):
+    r = scrivi("reg.csv", "id|stato|esito_sintetico|riscontro_verbatim\nF012|verificata|x|" + " ~~ ".join(passi) + "\n")
+    return esegui("controlla_passi.py", r, "--id", "F012", scrivi("fonte.txt", FONTE_RCP))
+
+
+@caso("Rilievo dell'autore, 27/12/2026: anche le trascrizioni possono essere errate (cifra, attenuazione, assenza)")
+def passi_errati():
+    cod, out = passi_esito("viene raggiunta da 8 a 27 ore dopo la somministrazione [5.2]",
+                           "in associazione con insulina hanno un rischio aumentato di ipoglicemia [4.4]",
+                           "la nausea scompare in tutti i pazienti entro un mese [4.8]")
+    assert cod == 1 and "diverso 2, assente 1" in out and "CIFRE DIVERSE" in out, out
+
+
+@caso("Stesso rilievo: passo tagliato dopo «non», che ne rovescia il senso")
+def passi_negazione():
+    cod, out = passi_esito("richiesto alcun aggiustamento della dose per i pazienti [4.2]")
+    assert cod == 1 and "tagliato 1" in out, out
+
+
+@caso("Accenti resi con apostrofo e parole spezzate a fine riga (T023, 18/10/2026) non sono errori")
+def passi_grafia():
+    cod, out = passi_esito("La biodisponibilita' assoluta di tirzepatide e' dell'80% [5.2 ~~ letto: pdf]")
+    assert cod == 0 and "trovato 1" in out, out
+
+
+# --------------------------------------------------------- controlla_cifre.py
+
+@caso("Dossier sospensione, 27/12/2026: stesso esito al 13,5% in una sezione e al 16,6% in un'altra")
+def cifre_stesso_esito():
+    p = scrivi("f1.md",
+               "Alla settimana 88, il 93,4% di chi aveva proseguito tirzepatide conservava almeno l'80% del peso "
+               "perso, contro il 13,5% di chi era passato al placebo [2].\n\n"
+               "In media il peso raggiunto non si mantiene senza il farmaco. Chi è passato al placebo ha ripreso in "
+               "un anno il 14,0% del peso, e solo il 16,6% ha conservato almeno l'80% del peso perso [1].\n\n"
+               "La dose iniziale è di 2,5 mg per quattro settimane [2].\n")
+    cod, out = esegui("controlla_cifre.py", p)
+    assert cod == 1 and "13,5 %" in out and "16,6 %" in out, out
+
+
+@caso("Monografia e dossier 3, 27/12/2026: macrogol 7 giorni in un testo, due settimane nell'altro")
+def cifre_termini():
+    a = scrivi("f2.md", "Poi macrogol o lattulosio per cicli brevi (non oltre 7 giorni senza prescrizione).\n")
+    b = scrivi("f3.md", "Per il macrogol la scheda prevede cicli che di norma non superano le due settimane [13].\n")
+    _, out = esegui("controlla_cifre.py", a, b, "--termini", "macrogol")
+    assert "7 giorni" in out and "due settimane" in out and "2 frasi con cifre" in out, out
+
+
+@caso("Dossier e monografia, 27/12/2026: «due-tre litri» e «2-3 litri» non sono una differenza")
+def cifre_intervalli():
+    a = scrivi("f4.md", "L'obiettivo per i liquidi è di oltre due-tre litri al giorno, salvo indicazione del medico.\n")
+    b = scrivi("f5.md", "L'obiettivo per i liquidi è di oltre 2-3 litri al giorno, salvo indicazione del medico.\n")
+    cod, out = esegui("controlla_cifre.py", a, b)
+    assert cod == 0, out
+
+
 def main():
     falliti, attesi = 0, 0
     for nome, origine, attesa, f in CASI:
