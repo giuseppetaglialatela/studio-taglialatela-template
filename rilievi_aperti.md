@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -69,6 +69,41 @@ sull'albero.
 li caricherà solo Claude. Il 18/12/2026 è passata da MA 4 alla nuova MA sezione 9,
 che si carica solo in fase M: le chat di scrittura già non la leggono. **Non prima**: al
 17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
+
+---
+
+### A17 · MD — il formato 6 cita le D&R AIFA 119-120 senza lettura sul PDF
+**Modifica.** Rileggere le D&R 119-120 sul PDF originale dell'AIFA (Domande e
+Risposte, 30/11/2026), poi confermare, correggere o togliere la riga. Fino ad allora
+la riga non si usa per un contratto.
+
+**Fatto (27/12/2026).** Applicando il formato 6 (commit `cd4c727`) è entrata la frase
+«diventa materiale informativo da notificare all'AIFA (D&R 119-120)». Le due voci erano
+state controllate solo su estratti dello strumento web, non sul testo intero.
+
+**Dove.** MD, FORMATO 6, ultimo punto dell'elenco.
+
+---
+
+### A18 · MB — la riga `riscontro_verbatim` è staccata dalla sua tabella
+**Modifica.** Togliere la riga vuota fra `conflitto_dichiarato` e
+`riscontro_verbatim`, e lasciarne una dopo la tabella.
+
+**Fatto (27/12/2026).** Rilettura del commit `cd4c727`: la riga vuota chiude la tabella
+dei campi, quindi il campo nuovo ne resta fuori quando la pagina è impaginata.
+
+**Dove.** MB sezione 3, tabella dei campi.
+
+---
+
+### A19 · controlla_tipografia.py — dichiara quattro controlli, sono cinque
+**Modifica.** Nell'intestazione dello script scrivere «Cinque controlli» e aggiungere
+la voce T5 (prima persona e parlato, elenco da valutare).
+
+**Fatto (27/12/2026).** Rilettura del commit `cd4c727`: lo script stampa T1-T5, ma la
+descrizione iniziale si ferma a T4.
+
+**Dove.** `editoria/controlla_tipografia.py`, descrizione iniziale.
 
 ---
 
