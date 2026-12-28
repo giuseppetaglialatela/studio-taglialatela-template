@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 28/12/2026 (B11, B15) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 28/12/2026 (B9, B11, B15; tolto Q10) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -23,8 +23,7 @@ Il fallimento di uno solo di questi impedisce la consegna.
 **B1 — Tracciabilità**
 Ogni affermazione tecnica porta un `[Fxxx]`.
 *Come si verifica*: rilettura mirata alle frasi di raccordo e alle
-introduzioni di sezione, dove le affermazioni non marcate si annidano. In un
-caso reale il controllo ne ha trovate sette, di cui una priva di qualsiasi fonte.
+introduzioni di sezione, dove le affermazioni non marcate si annidano.
 
 *Registrazione della casistica* — **R16, aggiunto il 15/08/2026.** B1 non si
 chiude con un sì o un no: si scrive nel verdetto **quante** affermazioni non
@@ -48,8 +47,7 @@ stato tratto alcun numero specifico, sottogruppo o dettaglio di metodo — solo 
 conclusione generale.
 *Controllo aggiuntivo sulle citazioni*: autori, rivista e anno di ogni voce di
 bibliografia risultano controllati sulla fonte primaria o su PubMed, **mai su un
-riferimento indiretto o su uno snippet di ricerca**. È già accaduto che una
-review venisse attribuita agli autori sbagliati.
+riferimento indiretto o su uno snippet di ricerca**.
 
 **B3 — Copertura degli obiettivi**
 Ogni `OF` è coperto da almeno una sezione del testo scritto — non solo dallo
@@ -98,9 +96,8 @@ conta come presente, purché il segnaposto sia dichiarato nel verdetto.
 
 **B9 — Fedeltà della traduzione**
 Per ogni affermazione derivata da fonte in inglese, la forza dell'enunciato
-italiano non supera quella dell'originale. Si controllano in particolare:
-- i verbi modali (`may`, `might`, `could`) non resi con l'indicativo
-- `is associated with` non reso con un nesso causale
+italiano non supera quella dell'originale. Verbi modali e nesso causale li giudica il
+revisore (B11). Qui si controllano le due cose che il revisore non vede:
 - `significant` reso come «statisticamente significativo»
 - i limiti dichiarati dagli autori riportati e non omessi
 
@@ -155,22 +152,15 @@ una fonte, anche senza numeri.
    Un **errore** si conferma solo dopo aver riletto la fonte;
 6. le frasi corrette si rigiudicano, solo quelle, finché un giro non produce
    correzioni. Se cambia un consiglio, la sua riga B15 si rifà dalla fonte; se il testo
-   sfora, un contenuto di sicurezza si toglie solo con il sì dell'autore. Fatto (18/12/2026): la seconda passata ha trovato 2 errori nati
-   dalle correzioni della prima.
+   sfora, un contenuto di sicurezza si toglie solo con il sì dell'autore.
 
 Formula nel verdetto: `B11 — 34 frasi controllate (6 raccordi), 3 da rivedere (1
 errore), 2 non coperte: 1 passo completato, 1 difetto; tutte sanate`.
 Se la fonte non è disponibile, la frase risulta **non controllata**, non superata.
 
-*Il fatto che lo produce*: nei dossier tirzepatide, già impaginati per la
-stampa, un totale di partecipanti era attribuito ai soli trattati e un andamento
-era esteso a un parametro che non lo seguiva.
-*Il fatto che produce i passi 1, 3 e 4* (17/12/2026): 5 segnalazioni su 7
-erano passi incompleti; cercando solo cifre e parole assolute l'estrattore ha mancato 5
-frasi su 11: da qui l'elenco completo.
-*Affidabilità misurata* (17/12/2026): due esecuzioni su 29 frasi, 17 difetti su 17 in
-entrambe; su 12 frasi corrette, 1 e 3 segnalate a torto. Almeno 2 difetti reali sfuggiti il
-16/12. Limiti: frasi più nette che in un capoverso; isolamento parziale. Versioni successive da riprovare.
+*Affidabilità misurata* (28/12/2026): due esecuzioni su 35 frasi, 17 difetti su 17 e 0
+segnalazioni a torto su 12 frasi corrette in entrambe. Limiti: frasi più nette che in un
+capoverso; isolamento parziale. Se cambia `verificatore_fonti.md`, la prova si rifà.
 I risultati stanno qui e non nel file del verificatore, che non deve sapere
 quanti difetti aspettarsi.
 *Cosa non copre*: un passo trascritto male o scelto male. Le fonti portanti le
@@ -192,10 +182,6 @@ perché guarda una frase alla volta.
 Lo strumento propone, non giudica: un elenco vuoto non prova che le cifre siano
 giuste.
 
-*Il fatto che lo produce*: un dossier definiva «unica» una scala di apporto
-proteico mentre due testi della stessa serie ne citavano una seconda; un altro
-univa in una frase due percentuali di analisi diverse dello stesso studio.
-Il 27/12/2026, su una serie di testi già collaudati, restavano tre differenze. Il primo passaggio ne trova una, il secondo tutte e tre.
 
 **B13 — Controllo tipografico** · *R47, aggiunto il 17/12/2026*
 `python3 controlla_tipografia.py testo.md --fonti fonti.csv` sul corpo, prima di
@@ -203,9 +189,7 @@ generare il file. Bloccano: un richiamo attaccato a una cifra (T1), che
 nell'impaginato si legge come parte del numero; un autore citato per nome senza
 una nota sua (T2). Gli elenchi T3, cifre senza richiamo nella frase, e T4,
 affermazioni di frequenza («spesso», «quasi sempre») senza richiamo, si valutano:
-non sono errori in sé. Fatto per T4 (27/12/2026): la prima bozza dell'articolo su
-tirzepatide e semaglutide diceva «vengono spesso confuse» senza fonte né esperienza
-dell'autore. Lo strumento non giudica il significato.
+non sono errori in sé. Lo strumento non giudica il significato.
 
 T5 elenca prima persona e parlato: contano solo se il registro approvato è impersonale.
 
@@ -218,8 +202,6 @@ revisore, stampava «Note 1 e 48.3».
    riscrive o si virgoletta con la fonte. Le fonti in inglese lo strumento non le vede;
 2. contro i propri testi già offerti, ceduti o in valutazione, tesi e pubblicati compresi. Se il
    diritto è ceduto, i brani si riscrivono; se il testo è solo in valutazione, si dichiara.
-*Il fatto che lo produce*: più testi dello stesso autore sullo stesso farmaco ripetono
-gli stessi brani, e possono andare a committenti diversi.
 
 **B15 — Omissioni di sicurezza** · *aggiunto il 28/12/2026*
 Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
@@ -238,7 +220,9 @@ Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
    «Chi non può» comprende età, gravidanza e allattamento, malattie, interazioni. Dose e
    durata si compilano se il testo dà una posologia. «Che cosa può andare storto» guarda
    l'effetto del consiglio riuscito: correggere gli orari di assunzione, per esempio, può
-   portare a una dose eccessiva. La colonna sull'autorizzazione vale per i farmaci;
+   portare a una dose eccessiva. La colonna sull'autorizzazione vale per i farmaci; il regime
+   di fornitura non sta nei paragrafi 4.1-4.9: si prende dalla banca dati AIFA, una volta per
+   medicinale, e se manca non blocca;
 4. le caselle si riempiono partendo dalla **fonte** (RCP, nota AIFA o EMA, linea guida),
    non dal testo né a memoria; poi si guarda se il testo lo dice. Le fonti
    arrivano allegate, in PDF o in `fonti_consigli.md`: se mancano ci si ferma e si chiedono,
@@ -246,10 +230,17 @@ Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
    sono «non controllate» e B15 non è superato;
 5. una casella che la fonte riempie e il testo no è un'**omissione**; lo è anche un elenco di
    eccezioni riportato in parte come se fosse intero. «Non pertinente» si
-   scrive e si motiva in poche parole;
-6. si integra ciò che cambia il comportamento del lettore: controindicazioni, limiti di
-   età, dose massima, segni d'allarme. Il resto può rimandare all'RCP. Il testo non deve
-   diventare un foglio illustrativo.
+   scrive e si motiva in poche parole. Al collaudo ogni altra casella dice «nel testo» o
+   «omesso»: `controlla_b15.py --collaudo` le conta, così un'omissione vista non si perde;
+6. le omissioni gravi si sanano tutte. Le altre si elencano, unendo quelle che si correggono
+   con la stessa frase, e l'autore sceglie quelle che cambiano il comportamento del lettore:
+   controindicazioni, limiti di età, dose massima, segni d'allarme. Il resto rimanda all'RCP:
+   il testo non deve diventare un foglio illustrativo.
+
+**È grave** *(28/12/2026, decisione dell'autore)* se il lettore, seguendo il testo alla
+lettera, può causare un danno serio o ritardare una cura urgente. La fonte deve dire in modo
+esplicito che cosa fare o evitare; la serietà del danno la giudica l'autore. Una deduzione
+resta un sospetto.
 
 In stesura la riga la compila chi scrive (MC 7.2). Al collaudo la tabella si rifà da
 capo, in una chat separata: la compila chi non ha scritto il testo.
@@ -263,12 +254,9 @@ omissioni gravi sanate, 2 non pertinenti, 1 sospetto da verificare, 0 non contro
 Senza numeri il controllo risulta non eseguito. Se il testo non dà consigli:
 `B15 — non applicabile, 0 consigli`.
 
-*Il fatto che lo produce*: in un testo ECM di terzi del 2021, 8 rilievi gravi su 11 erano
-omissioni e nessuna regola le cercava. In un articolo del motore, 28/12/2026: 14
-consigli, 5 omissioni, 2 gravi; le frasi presenti corrispondevano alla scheda. Nella
-prova successiva, 21 consigli: tabella compilata dopo il testo, revisione e correzione
-senza PDF, almeno 2 omissioni gravi.
-*Affidabilità*: non misurata. Chi ha fatto la prova ha scritto anche la regola.
+*Affidabilità* (28/12/2026, un solo testo reale, con le fonti): 35 omissioni distinte, 33
+trovate dal revisore separato e 24 da chi lavorava sul testo; le 5 gravi confermate da
+entrambi. È lo stesso modello: ciò che sfugge a tutti e due non si vede. A26 resta aperto.
 
 **Punto cieco del revisore** *(27/12/2026)*. Una frase vera può reggere una conclusione
 che la fonte non trae: frase per frase risulta tutto sostenuto. Lo controlla l'autore
@@ -276,10 +264,7 @@ nella seconda rilettura, solo sui consigli pratici: la fonte arriva fin qui, o c
 arrivo io? Se ci arriva l'autore, lo si scrive in prima persona.
 
 **Nei confronti** si cerca il passo in **tutte** le fonti confrontate. «La scheda di A
-segnala X» fa credere che B non lo segnali: se anche B lo dice, si scrive. *Il fatto che
-lo produce*: nell'articolo su tirzepatide e semaglutide due frasi vere, su retinopatia e
-rene, attribuivano a un solo farmaco un'avvertenza presente in entrambe le schede. Il
-revisore le aveva giudicate sostenute; le ha viste la rilettura sui PDF.
+segnala X» fa credere che B non lo segnali: se anche B lo dice, si scrive.
 
 ---
 
@@ -341,26 +326,6 @@ Va scritta nel verdetto, non solo rilevata.
 Rimedi, in ordine: ridurre gli obiettivi strumentali, riscrivere le aperture di
 sezione perché aprano sul caso e non sul meccanismo, scindere in due pezzi.
 
-**Q10 — Indice di dispersione**
-*Controllo aggiunto il 15/08/2026 (R25). Mai bloccante, per costruzione.*
-
-Misura la piattezza del ritmo. Su un campione di quattro pezzi umani della stessa
-testata, il coefficiente di variazione della lunghezza dei capoversi sta fra
-**0,52 e 0,72**: la regolarità eccessiva è la firma più riconoscibile di un testo
-generato, e nessun altro controllo la intercetta.
-
-I quattro rilievi (CV sotto 0,45, nessun capoverso corto, nessuna frase corta,
-escursione stretta fra le frasi) li stampa `conta.py --battute` nella riga Q10; le
-soglie stanno nello script.
-
-**Perché non diventerà mai bloccante.** Un testo che insegue il CV inserendo frasi
-brevi a comando è peggiore di un testo regolare e sincero, e renderlo bloccante
-produrrebbe esattamente quello.
-
-Quattro rilievi su quattro significano una cosa sola, e va scritta nel verdetto:
-**il testo va riletto ad alta voce da una persona**, che è il controllo che
-questo collaudo dichiara di non poter sostituire.
-
 ---
 
 ## PROCEDURA
@@ -386,10 +351,9 @@ Bloccanti (dettaglio): B1 — 7 non marcate (5 raccordi, 2 aperture),
                        B12 — 18 cifre ripetute confrontate, 1 corretta
                        B15 — adulti, dichiarato; 14 consigli, 14 righe, 3 omissioni
                             gravi sanate, 0 non controllate
-Qualità: 7/10 — rilievi su Q3 (sezione 2.2 senza implicazione operativa),
+Qualità: 6/9 — rilievi su Q3 (sezione 2.2 senza implicazione operativa),
                 Q5 (margine di formato nullo),
                 Q9 (scostamento +19 punti dalla stima del GATE 1)
-Q10: CV capoversi 0,58 — nessun rilievo
 ESITO: consegnabile con rilievi
 ```
 

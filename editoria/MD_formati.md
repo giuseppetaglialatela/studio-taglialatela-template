@@ -39,7 +39,7 @@ e 10.581 parole, quasi due punti percentuali — su un formato in cui il limite
 operativo distava poco più di cento parole dal totale. Il contatore canonico è
 `editoria/conta.py`. **Si scarica e si esegue; non si riscrive a memoria, non si
 sostituisce con un conteggio a occhio o con lo strumento di un editor.** Senza
-opzioni conta le parole; con `--battute` dà le misure di ME (B10, Q5, Q10). Se per
+opzioni conta le parole; con `--battute` dà le misure di ME (B10, Q5). Se per
 qualunque ragione si usa un contatore diverso, il numero si dichiara insieme allo
 strumento che l'ha prodotto, e i due numeri non si confrontano fra loro.
 Corollario già noto: il contatore **non si applica a file concatenati** — le

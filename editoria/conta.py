@@ -3,7 +3,7 @@
 
 Uso: python3 conta.py testo.md [altro.md ...]              parole di corpo
      python3 conta.py --battute [--minimo 8000] [--tetto 11000]
-                      [--strumentale "titolo sezione"] testo.md   misure per ME (B10, Q5, Q9, Q10)
+                      [--strumentale "titolo sezione"] testo.md   misure per ME (B10, Q5, Q9)
      --strumentale nessuna    se il testo non ha sezioni strumentali
 
 Esclusi: titoli, linee separatrici, marcatori anche multipli [F001, F002],
@@ -11,7 +11,6 @@ marcatura Markdown, sezioni «Fonti», «Bibliografia», «Riferimenti». Le bat
 """
 import argparse
 import re
-import statistics as st
 
 MARCATORI = re.compile(r"\s*\[F\d+(?:\s*,\s*F?\d+)*\]")
 
@@ -52,7 +51,6 @@ def misure(testo, tetto, strumentali, minimo=None):
     tot = sum(lung)
     if not tot:
         raise SystemExit("Nessun testo di corpo da contare.")
-    frasi = [len(f.split()) for c in cap for f in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«])", c)]
     for t, cc in sez:
         segno = " [strumentale]" if t in strumentali else ""
         print(f"{sum(map(len, cc)):>7}  {t}{segno}")
@@ -70,13 +68,6 @@ def misure(testo, tetto, strumentali, minimo=None):
     if tetto:
         lim = tetto * 0.95
         print(f"Q5   limite operativo {lim:.0f}: {'rientra' if tot <= lim else 'SUPERATO'}")
-    cv = st.pstdev(lung) / st.mean(lung)
-    rilievi = [n for n, vero in [
-        (f"CV capoversi {cv:.2f} sotto 0,45", cv < 0.45),
-        ("nessun capoverso sotto 120 battute", min(lung) >= 120),
-        ("nessuna frase sotto 8 parole", min(frasi) >= 8),
-        ("escursione fra frasi sotto 5 volte", max(frasi) / min(frasi) < 5)] if vero]
-    print(f"Q10  CV {cv:.2f}; " + ("; ".join(rilievi) if rilievi else "nessun rilievo"))
 
 
 if __name__ == "__main__":

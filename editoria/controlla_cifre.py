@@ -4,8 +4,8 @@
 Uso: python3 controlla_cifre.py testo1.md [testo2.md ...] [--max 40] [--soglia 0.4]
      python3 controlla_cifre.py testo1.md [testo2.md ...] --termini "macrogol,70 kg"
 
-Con --termini elenca tutte le frasi con cifre che contengono quel termine, in tutti
-i testi: è il controllo da fare su farmaci, studi e grandezze chiave della serie.
+Con --termini elenca tutte le frasi con cifre che contengono una parola che comincia con
+quel termine («aga» non trova «pentagastrina»), in tutti i testi: è il controllo da fare su farmaci, studi e grandezze chiave della serie.
 
 Senza --termini cerca frasi che parlano della stessa cosa (parole in comune, pesate per rarità)
 ma danno cifre diverse nella stessa unità, e le stampa a coppie, dalla più simile.
@@ -63,6 +63,7 @@ def pulisci(t):
             break
         righe.append(r)
     t = "\n".join(righe)
+    t = re.sub(r"(?m)^#+\s*(.*)$", "\n\0\\1\0\n", t)   # un titolo chiude la frase che precede
     t = re.sub(r"(\d)-\n\s*(\d)", r"\1-\2", t)
     t = re.sub(r"([a-zà-ÿ])-\n\s*([a-zà-ÿ])", r"\1\2", t)
     return re.sub(r"\s+", " ", t)
@@ -119,16 +120,17 @@ def main(argv):
     frasi = []
     for p in file:
         testo = pulisci(Path(p).read_text(encoding="utf-8"))
-        for f in re.split(r"(?<=[.!?;])(?:\s*\[[^\]]*\])*\s+(?=[«\"(]?[A-ZÀ-Ýa-z])", testo):
+        for f in (x for s in testo.split("\0") for x in re.split(r"(?<=[.!?;])(?:\s*\[[^\]]*\])*\s+(?=[«\"(]?[A-ZÀ-Ýa-z])", s)):
             c = cifre(f)
             if c and 25 < len(f) < 1500:
                 frasi.append((Path(p).stem, f.strip(), c, tratti(f)))
     if termini:
         for t in termini:
-            righe = [(q, f, c) for q, f, c, _ in frasi if t in f.lower()]
+            dove = re.compile(r"(?<!\w)(?<!\d[.,])" + re.escape(t))
+            righe = [(q, f, c) for q, f, c, _ in frasi if dove.search(f.lower())]
             print(f"\n{t}: {len(righe)} frasi con cifre")
             for q, f, c in righe:
-                p = max(0, f.lower().find(t) - 110)
+                p = max(0, dove.search(f.lower()).start() - 110)
                 print(f"   [{q}] {', '.join(sorted(x[3] for x in c))}\n      {'…' if p else ''}{f[p:p + 260]}")
         return 0
     df = Counter(w for *_, t in frasi for w in t)

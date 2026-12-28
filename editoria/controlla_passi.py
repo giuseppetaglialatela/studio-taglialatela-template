@@ -10,6 +10,8 @@ quadre in coda (paragrafo, uso) e «- capX-notaY» non fanno parte del passo; «
 segna un taglio. Esiti:
   TROVATO   il passo è nella fonte, a meno di spazi, accenti, virgolette e trattini
   DIVERSO   c'è un passo molto simile ma non uguale: si stampa quello della fonte
+  SIMBOLO   parole e cifre uguali, cambia un segno (≥, <, =) che il PDF può rendere male:
+            si guarda la pagina
   TAGLIATO  il passo è nella fonte, ma subito prima c'è una negazione rimasta fuori,
             oppure in fondo o subito dopo c'è un'eccezione («unless», «salvo»)
   ASSENTE   nessun passo simile: trascrizione sbagliata, traduzione o altra versione
@@ -41,7 +43,14 @@ def norma(t):
     t = re.sub(r"\s*-\s*", "-", t)
     t = re.sub(r"(?<=[a-z])-(?=[a-z])", "", t)   # sillabazione a fine riga e parole composte
     t = re.sub(r"(\d)\s+%", r"\1%", t)
+    t = re.sub(r"\s*/\s*", "/", t)
     return t.strip()
+
+
+def spoglia(t):
+    """Solo parole e cifre; il separatore decimale resta, perché 1.5 non è 15."""
+    t = re.sub(r"(?<=\d)([.,])(?=\d)", lambda m: "_p_" if m.group(1) == "." else "_v_", t)
+    return " " + " ".join(re.findall(r"\w+", t)) + " "
 
 
 def passi(campo, corti=None):
@@ -157,7 +166,8 @@ def main(argv):
     if len(fonte) < 200:
         print("La fonte non contiene testo leggibile (scansione?): controllo NON eseguito.")
         return 2
-    conti = {"TROVATO": 0, "TAGLIATO": 0, "DIVERSO": 0, "ASSENTE": 0}
+    conti = {"TROVATO": 0, "TAGLIATO": 0, "SIMBOLO": 0, "DIVERSO": 0, "ASSENTE": 0}
+    nuda = spoglia(fonte)
     corti = []
     elenco = passi(riga["riscontro_verbatim"], corti)
     for s in corti:
@@ -178,10 +188,10 @@ def main(argv):
                     print(f"TAGLIATO  registro: «{n}»\n         prima, nella fonte: «{neg}»")
                 continue
             r, f = simile(n, fonte)
-            esito = "DIVERSO" if r >= 0.75 else "ASSENTE"
+            esito = "SIMBOLO" if spoglia(n) in nuda else "DIVERSO" if r >= 0.75 else "ASSENTE"
             conti[esito] += 1
             print(f"{esito}  registro: «{n}»")
-            if esito == "DIVERSO":
+            if esito != "ASSENTE":
                 print(f"         fonte:    «{f}»")
                 a, b = re.findall(r"\d+(?:[.,]\d+)?", n), re.findall(r"\d+(?:[.,]\d+)?", f)
                 if a != b:

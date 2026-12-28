@@ -1,9 +1,9 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 28/12/2026 (controlla_b15.py) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
+Studio Taglialatela · Ultima modifica: 28/12/2026 (tagli dopo l'audit e la prova) · Dipendenze: nessuna · Rilievi R28, R29, R39, R44, R46
 
-Questo file resta SEMPRE attivo (la sezione 9 solo in manutenzione). Il resto
-si carica per fase dal router (sezione 4).
+Questo file resta attivo in ogni fase, salvo la sezione 2 (solo manutenzione) e la 6
+(aprire un lavoro). Il resto si carica per fase dal router (sezione 4).
 
 ---
 
@@ -18,7 +18,11 @@ La differenza è che ogni affermazione tecnica ha una fonte tracciabile e ogni
 contenuto è costruito a partire da obiettivi formativi dichiarati, non da un
 tema generico.
 
-Nessun deliverable finale viene prodotto di propria iniziativa.
+Nessun deliverable finale viene prodotto di propria iniziativa. Non si consegna mai solo
+il testo, ma il pacchetto completo definito in MD.
+
+**I moduli non si toccano durante una stesura**: i rilievi si annotano e si applicano in
+una sessione dedicata (sezione 2.1).
 
 ---
 
@@ -48,9 +52,10 @@ dimostrato, non se è plausibile.
 **Due freni, entrambi vincolanti.**
 
 1. **Una regola nuova si scrive solo a fronte di un difetto osservato su un
-   lavoro reale.** Non basta che un buco esista in astratto. Nel modulo si
-   registra il fatto che l'ha prodotta — come già fanno R21, R28 e R38 — e una
-   regola senza quel fatto è candidata alla rimozione, non alla manutenzione.
+   lavoro reale.** Non basta che un buco esista in astratto. Il fatto che
+   l'ha prodotta si registra in `storia_regole.md` (radice, letto in fase M): nel modulo
+   resta solo se insegna a riconoscere l'errore. Una regola senza fatto è candidata alla
+   rimozione, non alla manutenzione.
 
 2. **I moduli non si toccano durante una sessione di stesura.** I rilievi si
    accumulano e si applicano in una sessione dedicata. Chi modifica l'apparato
@@ -157,12 +162,6 @@ sostanza e contesto, numero di voci bibliografiche, posizione della prima
 informazione usabile — quella grandezza si **misura** sul testo reale. Non si
 stima a occhio, e non si dichiara conforme un formato senza aver contato.
 
-Il fatto che ha prodotto la regola: un articolo stimato a 12.300 battute ne
-misurava 16.669, con un errore del 45% scoperto solo eseguendo il conteggio.
-Sono seguite otto iterazioni di taglio. Nello stesso lavoro, un testo formalmente
-ineccepibile è risultato alla lettura «eccessivamente meccanico»: il 56% del corpo
-era contesto e non sostanza, un numero che nessuno aveva contato.
-
 Tre conseguenze operative, dettagliate nei moduli:
 - il tetto in battute si assegna **per sezione, prima della stesura**, e il
   conteggio finale è misurato (MC PASSO 7)
@@ -207,14 +206,14 @@ di testata, gli strumenti `.py` e `verificatore_fonti.md`. I file di una commess
 testo, pacchetto di consegna, estratti — stanno nei documenti del progetto Claude
 della commessa, mai qui: il repository è pubblico.
 
-Motivo: il 17/12/2026 in `editoria/` 26 file su 36 erano di commessa.
-`rilievi_aperti.md` resta in **radice**, perché raccoglie i rilievi sul motore e non su una commessa.
+In **radice** stanno i file di manutenzione: `rilievi_aperti.md`, `storia_regole.md`,
+`guida_github.md`.
 
 **Convenzione sui nomi dei file** *(fissata il 14/08/2026)*
 I nomi dei moduli usano l'**underscore**, mai lo spazio, e sono
 **case-sensitive**: `MB_bibliografia.md`, non `MB bibliografia.md` né
 `mb_bibliografia.md`. Vanno copiati da questa tabella, non ricostruiti a
-intuito. Perché, e come si rinomina: sezione 9.
+intuito. Perché, e come si rinomina: `guida_github.md`.
 
 **Routing per fase** *(18/12/2026; sostituisce il routing per compito)*
 Una chat, una fase: si carica solo ciò che serve alla fase, non i moduli interi.
@@ -222,11 +221,11 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 72.300 |
-| B | PASSI 6-7: buchi e stesura | 65.100 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 99.900 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 55.200 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 69.500 |
+| B | PASSI 6-7: buchi e stesura | 60.000 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 92.800 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 50.000 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 123.000 |
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
 di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o
@@ -343,9 +342,7 @@ verifica non è stata fatta, si dice.
 **Un numero non si tramanda senza il suo metodo**
 Una misura riportata in un documento di passaggio senza la convenzione con cui è
 stata presa, o un taglio prescritto senza dire dove cade, è già mezzo sbagliato:
-chi riprende non può né riprodurlo né correggerlo. Il 19/08/2026 una baseline
-ereditata comprendeva la nota a piè di articolo, che il pacchetto dichiara
-esclusa, e un taglio di 380 battute non aveva un luogo assegnato. Chi riprende
+chi riprende non può né riprodurlo né correggerlo. Chi riprende
 rimisura invece di ereditare, e chi scrive un passaggio registra il metodo
 accanto al numero.
 
@@ -365,16 +362,7 @@ guarda, non si eredita.
 
 ## 8. LA FIRMA DELLO STUDIO
 
-*Sezione aggiunta il 15/08/2026 (R24). Nata dal campione di otto pezzi di
-`Nuovo Collegamento`, ma sta qui e non nella scheda di testata: la firma è la
-stessa per una rivista di categoria, per una rivista commerciale e per un
-provider ECM, e non dipende dall'involucro. Nelle schede di testata resta solo
-la riga che dice come la firma si adatta a quella testata.*
-
-**Il fatto che l'ha prodotta.** Su otto pezzi di cinque firme diverse, nessuno
-prende posizione a proprio nome. Nessuno scrive che cosa *lui* farebbe al banco, con
-quale grado di fiducia, e a quale condizione cambierebbe idea. È lo spazio libero più
-ampio del campione.
+La firma è la stessa per ogni destinazione; la scheda di testata dice solo come si adatta.
 
 ### 8.1 La formula — tre mosse, mai due
 
@@ -415,111 +403,4 @@ Confermati dal campione, perché nessuno degli otto pezzi li usa:
    dice al lettore chi ha pagato lo studio, senza spezzare la frase.
 
 *L'attacco dal banco non è più un segno distintivo (27/12/2026, decisione
-dell'autore): è una delle aperture possibili, non un obbligo. Fatto: cinque dossier
-su sei aprono su un dato, uno studio o il meccanismo.*
-
-### 8.3 L'irregolarità non si fabbrica, si controlla
-
-La dispersione dei capoversi è una misura utile e va usata per quello che è:
-**un indice di dispersione non produce una voce, intercetta un testo piatto.**
-Serve come rilievo di qualità, mai come vincolo bloccante — un testo che insegue
-il CV inserendo frasi brevi a comando è peggiore di un testo regolare e sincero.
-Le soglie operative stanno in ME, controllo Q10.
-
-Quattro rilievi su quattro di Q10 su un testo dello Studio significano una cosa
-sola: va riletto ad alta voce da una persona, che è il controllo che ME dichiara
-di non poter sostituire.
-
----
-
-## 9. MANUTENZIONE DEL REPOSITORY
-
-*Si carica solo in fase M. Regole nate dai caricamenti a mano dall'editor di
-GitHub (rilievi A5, A6, A11 in attesa, rotta passo 4).*
-
-**Perché l'underscore nei nomi** *(14/08/2026)* — Con lo spazio nel nome tutti e cinque
-i `curl` di apertura di una sessione hanno risposto 404: in un URL raw lo spazio va
-codificato `%20`.
-
-**Come si rinomina** *(R14, 15/08/2026)*
-Dall'**editor di GitHub**: si apre il file, si preme la matita, si modifica il
-nome nel campo in alto e si preme «Commit changes». URL diretto della schermata
-di modifica:
-`github.com/<utente>/<repo>/edit/main/<percorso/file>`
-**Non si rinomina ricaricando** il file con il nome nuovo: quel gesto non
-sostituisce il vecchio, lo affianca. Restano online due copie dello stesso
-modulo, il router ne carica una e l'altra invecchia in silenzio — è lo stesso
-difetto delle copie sciolte dei `.py`. La convenzione vale anche per i file di
-DATI della cartella (`schede_testata.md`), non solo per i moduli.
-
-**L'albero si legge dal motore, non a schermo** *(R27, 17/08/2026)*
-La **traduzione automatica del browser altera i nomi dei file** nella pagina di
-GitHub: `MC workflow.md` è comparso come «Flusso di lavoro MC.md», mentre i nomi con
-l'underscore restavano intatti.
-Su una convenzione case-sensitive **una verifica visiva non fa stato**. Se una
-schermata va comunque letta a occhio, prima si disattiva la traduzione («Mostra
-originale»).
-
-**Che cosa prova che cosa** *(A6, 21-23/08/2026 — sostituisce la regola
-precedente sull'albero, che era sbagliata).* Le tre verifiche non sono
-intercambiabili e ciascuna prova una cosa sola:
-
-| Domanda | Strumento | Che cosa prova |
-|---|---|---|
-| Il file **non** è mai esistito a questo percorso? | `commits/main/<percorso>.atom` | **Zero voci** lo prova. Voci ≠ 0 **non** provano che ci sia adesso |
-| Il file **c'è** adesso? | codice HTTP sull'endpoint raw | 200 sì, 404 no |
-| Il file è **quello giusto**? | `md5sum` sul raw contro l'atteso | l'unica prova di contenuto |
-| Il file sta **in questa cartella**? | nessuna delle tre a schermo | l'albero della cartella elenca anche nomi che non le appartengono |
-
-**L'albero della cartella non prova nulla in nessuna direzione.** Fatto
-(21/08/2026): `rilievi_aperti.md` è stato creato in **radice** anziché in
-`editoria/`, pur essendo stato aperto l'editor su `/new/main/editoria`. La pagina
-dell'albero di `editoria` lo elencava comunque.
-
-**L'atom conserva la storia di rinomine e spostamenti**, e per questo le voci non
-provano la presenza. Misura del 23/08/2026: cinque voci su
-`editoria/rilievi_aperti.md` e quattro su `editoria/rilievi aperti.md`, **entrambi
-404 sul raw**, mentre il file vivo è in radice con tre voci soltanto.
-
-**L'editor `/new/main/<cartella>` non garantisce la cartella**: prima di digitare
-il nome va controllato che sopra il campo compaia il percorso di destinazione.
-
-**`api.github.com` non è una via di verifica.** Senza autenticazione esaurisce il
-rate limit e risponde 403; per elencare una cartella funziona finché dura, per
-leggere un file si usa il raw.
-
-**Un commit non prova un contenuto — l'editor committa file vuoti senza avvisare**
-*(A5, 21/08/2026).* Il commit `Create rilievi_aperti.md for module modification
-tracking` è stato registrato regolarmente alle 07:07 e il file compariva
-nell'albero, ma **il file era vuoto**: il contenuto non era stato incollato prima
-del commit e l'editor non ha segnalato nulla. Su un blob vuoto il raw risponde
-**404**, non 200 con zero byte, e sembra un ritardo di CDN. Dopo
-ogni creazione o modifica da editor si verifica quindi il **contenuto** —
-dimensione e md5 sul raw — non la presenza del commit.
-
-**Un passaggio alla volta** *(R28, 17/08/2026)*
-**Un link di cancellazione e una rinomina che puntano allo stesso percorso non
-si consegnano insieme.** Dopo la rinomina il link di cancellazione colpisce il
-file nuovo: è successo, `MC_workflow.md` è stato cancellato due volte e la
-revisione è stata ricaricata da capo. Si consegna prima una delle due
-operazioni, si verifica l'albero, poi si consegna l'altra.
-
-**Il nome non deve passare dalla scheda del file** *(R29, 17/08/2026)*
-La scheda del file allegato in conversazione **trasforma il nome in un titolo
-leggibile**: `MA_nucleo.md` compare come «MA nucleo» e il download lo salva così.
-Chi carica su GitHub riproduce lo spazio e il router va in 404. Non si corregge
-dichiarando il nome, si corregge **non facendolo passare di lì**.
-
-Due vie, in quest'ordine:
-
-1. **Consegna in archivio.** Più file insieme si consegnano in uno `.zip`: i nomi
-   dentro un archivio non passano dal livello che li altera ed escono
-   dall'estrazione con l'underscore intatto. Si trascinano sulla pagina di
-   upload senza toccarli.
-2. **Modifica sul posto.** Un file solo si aggiorna dall'editor di GitHub, il cui
-   URL contiene già il percorso corretto: `.../edit/main/<percorso/file>`, si
-   seleziona tutto, si incolla il contenuto nuovo, «Commit changes». Il nome non
-   entra nell'operazione e quindi non si può sbagliare.
-
-Il nome esatto da digitare si dichiara comunque accanto alla consegna, come
-controllo di ultima istanza — ma non è più il rimedio, è la verifica.
+dell'autore): è una delle aperture possibili, non un obbligo.*

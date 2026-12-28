@@ -30,6 +30,7 @@ LETTERE = re.compile(
     r"sette|otto|nove|dieci|dodici|quindici|venti|trenta|cento|mille|metà|doppi[oa]|tripl[oa]|"
     r"raddoppi\w*|dimezz\w*|(?:un|due)\s+terz[oi]|(?:un|tre)\s+quart[oi]|un\s+quinto|"
     r"(?:una|la)\s+maggioranza|maggior\s+parte)\b", re.I)
+SIGLA = re.compile(r"\b[A-Za-z]+\d\w*")   # H2, B12, CYP2C19: il numero fa parte del nome
 ASSOLUTE = re.compile(
     r"\b(?:unic[oaie]|unicamente|nessun[oa]?|tutt[ie]|sempre|mai|soltanto|solo|sol[aie]|"
     r"esclusivamente|ogni|qualsiasi)\b", re.I)
@@ -108,7 +109,7 @@ def frasi(t):
 
 def motivo(f):
     pulita = NOTE.sub(" ", f)
-    if re.search(r"\d", pulita):
+    if re.search(r"\d", SIGLA.sub(" ", pulita)):
         return "cifra"
     if LETTERE.search(pulita):
         return "quantità"

@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (audit esterno: A35 precisato, aggiunti B8-B13). 28/12/2026 (aggiunti A35-A37 dalla prova del 28/12; A26 precisato; A27-A34 della proposta applicati o scartati, mai entrati qui). 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (applicati e tolti A5, A6, A11, A35, B8-B13; A26 e A36 aggiornati; aggiunti A38, A39) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -23,54 +23,6 @@ qui: si scarta.
 ---
 
 ## A. MODIFICHE AI MODULI — da applicare in sessione dedicata
-
-### A5 · MA — l'editor «Create new file» committa file vuoti senza avvisare
-**Modifica.** Aggiungere alle regole GitHub di MA: dopo aver creato un file
-dall'editor, verificarne il contenuto sull'albero o sulla pagina blob, non solo
-la presenza. La presenza del commit non dimostra la presenza del contenuto.
-
-**Fatto (21/08/2026).** Il commit `Create rilievi_aperti.md for module
-modification tracking` è stato registrato regolarmente alle 07:07, il file
-compare nell'albero, ma il file è **vuoto**: il contenuto non era stato incollato
-prima del commit e l'editor non ha segnalato nulla. L'endpoint raw rispondeva
-404, che a prima lettura sembrava ritardo di CDN.
-
-**Dove.** MA sezione 9 (regole GitHub, solo fase M), accanto alla regola che distingue
-albero e endpoint raw.
-
----
-
-### A6 · MA — l'albero di una cartella non prova l'appartenenza alla cartella
-**Modifica.** Correggere la regola di lettura del repository. Oggi MA prescrive di
-leggere l'albero (`/tree/main/...`) invece dell'endpoint raw per accertare
-presenza o assenza di un file. Non basta: la pagina dell'albero di una cartella
-elenca anche nomi che **non appartengono a quella cartella**. La verifica valida
-è la **cronologia del percorso**, `commits/main/<percorso>.atom`, che restituisce
-zero voci se il file a quel percorso non esiste.
-
-Aggiungere inoltre: l'editor `/new/main/<cartella>` **non garantisce la
-cartella**. Prima di digitare il nome va controllato che sopra il campo compaia
-il percorso di destinazione.
-
-**Fatto (21/08/2026).** `rilievi_aperti.md` è stato creato in **radice** anziché
-in `editoria/`, pur essendo stato aperto l'editor su `/new/main/editoria`. La
-pagina dell'albero di `editoria` lo elencava comunque, e su quella lettura errata
-sono stati costruiti tre tentativi falliti di modifica e cancellazione. Il difetto
-è stato smontato dalla cronologia del percorso: un commit su
-`editoria/scheletro.md.atom`, zero su `editoria/rilievi_aperti.md.atom`.
-
-**Dove.** MA sezione 9 (regole GitHub, solo fase M), a sostituzione della regola vigente
-sull'albero.
-
----
-
-### A11 · MA — istruzioni per i caricamenti a mano
-**Modifica.** Archiviare la parte su rinomine, editor e caricamenti quando i file
-li caricherà solo Claude. Il 18/12/2026 è passata da MA 4 alla nuova MA sezione 9,
-che si carica solo in fase M: le chat di scrittura già non la leggono. **Non prima**: al
-17/12/2026 139 commit su 143 in `editoria/` risultano fatti a mano dal sito.
-
----
 
 ### A17 · MD — il formato 6 cita le D&R AIFA 119-120 senza lettura sul PDF
 **Modifica.** Rileggere le D&R 119-120 sul PDF originale dell'AIFA (Domande e
@@ -97,6 +49,11 @@ in una chiave a parte; tre esecuzioni in chat separate; soglia 9 su 10 e tutte q
 gravi. In più un testo già corretto, per contare i falsi allarmi. I due testi già usati
 non valgono: la regola nasce da quegli errori.
 
+**Prova parziale (28/12/2026).** Un articolo già approvato, 17-19 consigli, fonti allegate:
+35 omissioni distinte, 5 gravi. Il revisore separato ne ha viste 33, chi lavorava sul testo
+24. Non chiude il rilievo: mancava una chiave scritta prima, e il ricontrollo l'ha fatto la
+stessa chat di una delle due tabelle.
+
 **In più, sui lavori reali.** Dopo due articoli con il 5b eseguito sulle fonti si guarda
 quante omissioni gravi su quanti consigli. Se ce n'è una: casella vuota o generica, ha
 fallito l'applicazione; casella piena, ha fallito la regola. Un solo articolo non decide.
@@ -105,29 +62,13 @@ fallito l'applicazione; casella piena, ha fallito la regola. Un solo articolo no
 
 ---
 
-### A35 · MC, carica.py — il giro 3 comprende il PASSO 8, la fase B non lo carica
-**Modifica.** Decidere: o il giro 3 finisce al PASSO 7 e il PASSO 8 passa al 5c, o la fase
-B carica anche il PASSO 8.
-
-**Fatto (28/12/2026).** Visto rileggendo il motore dopo una prova: il percorso articolo dice
-«PASSI 6-8», `carica.py` in fase B carica i PASSI 6 e 7.
-
-**Decisione (28/12/2026), da applicare dopo il primo articolo proposto a una testata.** Il
-giro 3 finisce al PASSO 7. La verifica di validità corrente diventa una sottosezione del
-PASSO 8, caricata anche in fase A con `EXTRA`, e si fa prima del giro 3: al 5c i revisori
-avrebbero già lavorato su una scheda superata. Gli altri controlli del PASSO 8 al 5c. Il
-quinto, struttura del formato, resta per intero: B8 non lo copre (A8).
-
-**Dove.** MC, PERCORSO ARTICOLO, giro 3; `carica.py`, tabella delle fasi.
-
----
-
 ### A36 · controlla_passi.py — parole che attenuano, perse nella frase
 **Modifica.** Rinviata. Si riprende se il prossimo giro 5a trova almeno 3 attenuazioni perse
 nonostante la riga di MB 9.
 
 **Fatto (28/12/2026).** Un prototipo che confronta frase e passo su un elenco di coppie ha
-trovato 1 difetto su 14 nell'elenco fisso e segnalato a torto 6 frasi corrette su 6.
+trovato 1 difetto su 14 nell'elenco fisso. Su 13 frasi inventate, a parte, ha segnalato a
+torto 6 frasi corrette su 6.
 
 **Dove.** `controlla_passi.py`; MB, sezione 9.
 
@@ -141,6 +82,28 @@ in un secondo testo.
 frase. L'elenco provato mancava «alcuni medicinali» e segnalava «alcuni farmaci (A, B)».
 
 **Dove.** `controlla_tipografia.py`.
+
+---
+
+### A38 · controlla_passi.py — un passo a cavallo di due pagine risulta DIVERSO
+**Modifica.** Togliere dal testo della fonte numeri di pagina e intestazioni ripetute, se il
+caso torna.
+
+**Fatto (28/12/2026).** Su 85 passi, 5 falsi DIVERSO: 3 per un simbolo e 1 per una barra a fine
+riga, corretti lo stesso giorno; 1 per il cambio di pagina, aperto.
+
+**Dove.** `controlla_passi.py`, `testo_fonte`.
+
+---
+
+### A39 · ME B1 — una frase su un'urgenza senza codice di fonte
+**Modifica.** Nessuna finché non torna in un secondo testo.
+
+**Fatto (28/12/2026).** In un articolo già approvato la frase su due sintomi da valutare con
+urgenza non aveva fonte. Né il revisore frase-fonte né gli strumenti l'avevano segnalata:
+l'ha vista il 5b.
+
+**Dove.** ME, B1 e B11.
 
 ---
 
@@ -172,22 +135,6 @@ Nessuno diventa regola senza un difetto osservato su un lavoro reale.
   lavoro reale.
 - **B7 · Formato 1.** I provider usano anche webcast, caso clinico a bivi e rassegna in
   PDF. Si aggiungono solo su richiesta.
-
-*B8-B13: tagli decisi il 28/12/2026 dopo un audit esterno. Si applicano insieme, dopo il
-primo articolo proposto a una testata, mai con un articolo in stesura.*
-
-- **B8 · Racconti fuori dai moduli**, in `storia_regole.md`: in radice (R46) e letto in
-  fase M, altrimenti chi fa manutenzione vede regole senza il loro fatto (MA 2.1).
-- **B9 · MA 9 in `guida_github.md`**, in radice. Con lo stesso commit: i due rimandi in MA,
-  la voce «9.» di `carica.py`, A5, A6 e A11.
-- **B10 · Togliere Q10** con MA 8.3, i rimandi in MC, MD e scheda di testata, la riga di
-  `conta.py`; nel modello di verdetto di ME la riga Q10 e «7/10», che diventa su 9.
-- **B11 · B9 di ME più corto.** Via i verbi modali e il nesso causale, già nel revisore.
-  Restano «significant», che nel revisore non c'è, e i limiti degli autori.
-- **B12 · Caricare meno.** MA 2 solo in M, spostando in MA 1 «i moduli non si toccano durante
-  una stesura». MA 6 esce da B e F, non da C, che serve anche a rivedere testi esistenti.
-- **B13 · Un solo file per revisore.** Provato per il 5a. Per il 5b il revisore dichiara
-  l'ultima pagina letta di ogni fonte; se non arriva in fondo, righe «non controllate».
 
 ---
 

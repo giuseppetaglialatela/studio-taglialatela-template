@@ -164,8 +164,7 @@ Ne segue che la differenziazione va cercata dove era già stata ipotizzata — s
 > **R24 chiuso il 15/08/2026.** La firma dello Studio — la formula in tre mosse e
 > i quattro segni distintivi — è stata trasferita in **MA sezione 8**, dove
 > appartiene: non dipende dall'involucro ed è la stessa per una rivista di
-> categoria, per una commerciale e per un provider ECM. Le soglie dell'indice di
-> dispersione stanno in **ME, controllo Q10**. Qui resta solo ciò che è proprio
+> categoria, per una commerciale e per un provider ECM. Qui resta solo ciò che è proprio
 > di questa testata.
 
 **Quanto spazio c'è.** Il campione mostra che la testata non impone un registro:

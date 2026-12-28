@@ -41,9 +41,8 @@ TUTTE = "ABCFM"
 # 'FMT' = sezione di formato: si carica solo il formato scelto con --formato.
 MAPPA = {
     "MA": {
-        "1.": TUTTE, "2.": TUTTE, "3.": TUTTE, "4.": TUTTE, "5.": TUTTE,
-        "6.": TUTTE, "7.": TUTTE, "8.": TUTTE,
-        "9.": "M",
+        "1.": TUTTE, "2.": "M", "3.": TUTTE, "4.": TUTTE, "5.": TUTTE,
+        "6.": "ACM", "7.": TUTTE, "8.": TUTTE,
     },
     "MB": {
         "1.": "AFM", "2.": "ACFM", "3.": "ABCFM", "4.": "AFM", "5.": TUTTE,
@@ -71,7 +70,7 @@ FASI_CON_FORMATO = "ABC"
 CARTELLA = "/tmp/editoria_fase"
 LIMITE = 25000  # byte per parte
 # sottosezioni che servono anche a fasi in cui il passo intero non si carica
-EXTRA = {"C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
+EXTRA = {"A": [("MC", "### 8.1")], "C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
 
 
 def sezioni(testo):
@@ -245,6 +244,8 @@ def main(argv):
         print("Sezioni non caricate: " + ", ".join(omesse) + ".")
         print("Se un testo caricato rimanda a una di queste: "
               "python3 carica.py --sezione <modulo> <chiave>, es. --sezione MB 10.")
+    if fase == "M":
+        print("In manutenzione si leggono anche, in radice: rilievi_aperti.md, storia_regole.md, guida_github.md.")
     if "--stampa" not in argv:
         print(f"Leggi TUTTE le parti prima di cominciare e dichiara quante ne hai lette ({len(parti)}).")
     return 0

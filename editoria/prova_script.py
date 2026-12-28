@@ -545,6 +545,78 @@ def fonti_poi_testo():
         assert cod == 1, out
 
 
+# ------------------------- prova su un articolo reale, 28/12/2026 (frasi inventate)
+
+@caso("Prova 28/12/2026: l'ultima frase di una sezione si fondeva con la prima della successiva")
+def cifre_titolo():
+    p = scrivi("ct.md", "# T\n\nLa dose abituale della sostanza A negli adulti è di 10 mg\n\n## Seconda parte\n\n"
+               "La dose abituale della sostanza A negli adulti è di 20 mg.\n")
+    cod, out = esegui("controlla_cifre.py", p)
+    assert cod == 1 and "Frasi con cifre: 2. Coppie da valutare: 1" in out, out
+
+
+@caso("Prova 28/12/2026: --termini trovava una sigla dentro un'altra parola")
+def cifre_termini_parola():
+    p = scrivi("cp.md", "La pentagastrina è stata usata in 9 pazienti per 5 giorni.\n\nL'AGA indica 8 settimane di terapia per tutti.\n\n"
+               "Con l'esomeprazolo la durata era di 4 settimane.\n\nCon 12,5 mg al giorno il valore cala molto.\n\nIl macrogol 3350 si prende per 7 giorni.\n")
+    _, out = esegui("controlla_cifre.py", p, "--termini", "aga,omeprazolo,2,5 mg,macrogol")
+    for atteso in ("aga: 1 frasi", "omeprazolo: 0 frasi", "2,5 mg: 0 frasi", "macrogol: 1 frasi"):
+        assert atteso in out, atteso + out
+
+
+@caso("Prova 28/12/2026: le sigle H2 e B12 erano contate come cifre")
+def estrai_sigle():
+    p = scrivi("si.md", "Gli antagonisti dei recettori H2 agiscono in modo diverso. La vitamina B12 si controlla.\n\n"
+               "La dose di 5 mg si prende con la vitamina B12.\n")
+    _, out = esegui("estrai_frasi.py", p)
+    assert "cifra 1" in out and "da valutare 2" in out, out
+
+
+@caso("Prova 28/12/2026: un segno reso male dal PDF dava DIVERSO; ora è SIMBOLO e si guarda la pagina")
+def passi_simbolo():
+    riemp = " Testo di riempimento." * 15
+    r = _registro("simb.csv", "F001|verificata|nota|pazienti con indice \u2265 30 e almeno una complicanza")
+    cod, out = esegui("controlla_passi.py", r, "--id", "F001", scrivi("s1.txt", "Pazienti con indice $ 30 e almeno una complicanza." + riemp))
+    assert cod == 1 and "simbolo 1" in out and "diverso 0" in out, out
+    cod, out = esegui("controlla_passi.py", r, "--id", "F001", scrivi("s2.txt", "Pazienti con indice \u2265 35 e almeno una complicanza." + riemp))
+    assert cod == 1 and "simbolo 0" in out and "CIFRE DIVERSE" in out, out
+    v = _registro("simv.csv", "F001|verificata|nota|la variazione media del peso era di 1.5 punti")
+    cod, out = esegui("controlla_passi.py", v, "--id", "F001", scrivi("s3.txt", "La variazione media del peso era di 15 punti." + riemp))
+    assert cod == 1 and "simbolo 0" in out, out
+
+
+@caso("Prova 28/12/2026: una barra a fine riga dava DIVERSO")
+def passi_barra_riga():
+    r = _registro("br.csv", "F001|verificata|nota|la dose massima è di 40 mg/die per otto settimane")
+    cod, out = esegui("controlla_passi.py", r, "--id", "F001", scrivi("b1.txt", "La dose massima è di 40 mg/\ndie per otto settimane." + " Testo di riempimento." * 15))
+    assert cod == 0 and "trovato 1" in out, out
+
+
+_B15 = ("| Consiglio | Chi non può | Dose e durata massima | Che cosa può andare storto | Quando inviare | Autorizzato | Fonte |\n"
+        "|---|---|---|---|---|---|---|\n")
+
+
+@caso("Prova 28/12/2026: sei omissioni scritte in una casella e mai riportate nell'elenco")
+def b15_collaudo():
+    riga = "| Prendere A | Gravidanza: {} | 4 settimane: nel testo | Capogiri: omesso | Febbre, subito: nel testo | Non pertinente: non è un farmaco | linea guida p. 3 |\n"
+    cod, out = esegui("controlla_b15.py", scrivi("bc1.md", _B15 + riga.format("omesso")), "--collaudo")
+    assert cod == 0 and "2 caselle con omissioni" in out, out
+    cod, out = esegui("controlla_b15.py", scrivi("bc2.md", _B15 + riga.format("da valutare")), "--collaudo")
+    assert cod == 1 and "«nel testo» o «omesso»" in out, out
+    cod, out = esegui("controlla_b15.py", scrivi("bc2.md", _B15 + riga.format("da valutare")))
+    assert cod == 0, out
+
+
+@caso("Prova 28/12/2026: sulla tabella del revisore separato dava 20 allarmi inutili")
+def b15_revisore():
+    r = ("| Prendere A | NP: vale per tutti | NP: nessuna posologia | Capogiri (O2) | Subito (O3) | NP: non è un farmaco | linea guida p. 3 |\n"
+         "| Ridurre A | Come 1 | NC | Capogiri (O2) | Subito | NP: non è un farmaco | linea guida p. 4 |\n")
+    cod, out = esegui("controlla_b15.py", scrivi("br1.md", _B15 + r))
+    assert cod == 0 and "1 non controllate" in out, out
+    cod, out = esegui("controlla_b15.py", scrivi("br2.md", _B15 + r.replace("NP: vale per tutti", "NP")))
+    assert cod == 1 and "senza motivo" in out, out
+
+
 def main():
     falliti, attesi = 0, 0
     for nome, origine, attesa, f in CASI:

@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 28/12/2026 (giri 5a-5c) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 28/12/2026 (tagli, PASSO 8.1, un file per revisore) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -21,30 +21,32 @@ i punti in cui ci si ferma.
 | Giro | Chi | Che cosa |
 |---|---|---|
 | 0 | Autore | Tema, testata, PDF delle fonti portanti: un solo messaggio |
-| 1 | Motore | PASSI 0-5. Consegna in un solo messaggio obiettivi, scaletta, **saggio di prosa** e tabella B15 dei consigli previsti, con l'esito di `controlla_b15.py` |
+| 1 | Motore | PASSI 0-5. Consegna in un solo messaggio obiettivi, scaletta, **saggio di prosa** e tabella B15 dei consigli previsti, con l'esito di `controlla_b15.py` e le verifiche di validità da fare a mano (PASSO 8.1) |
 | 2 | Autore | Approva il saggio o dice che cosa non va. Bastano due minuti, ma senza il sì non si scrive |
-| 3 | Motore | PASSI 6-8 senza fermarsi. Consegna bozza e punti dubbi |
+| 3 | Motore | PASSI 6-7 senza fermarsi, con le verifiche di validità già rientrate. Consegna bozza e punti dubbi |
 | 4 | Autore | Prima rilettura: registro, esperienza propria, giudizi |
-| 5 | Revisori, poi motore | **5a** B11, frase-fonte. **5b** B15, omissioni. **5c** il motore corregge ed elenca, prima e dopo. Tre chat: 5a e 5b fuori dal progetto |
+| 5 | Revisori, poi motore | **5a** B11, frase-fonte. **5b** B15, omissioni. **5c** il motore fa il PASSO 8, corregge ed elenca, prima e dopo. Tre chat: 5a e 5b in incognito, fuori dal progetto |
 | 6 | Autore | Rilegge le correzioni, poi il testo intero una volta ad alta voce; poi invio |
 
 - **Prima i PDF, poi la scrittura.** Il giro 3 non parte senza il testo integrale delle
   fonti portanti, cioè quelle da cui dipende un consiglio pratico, né finché
   `controlla_b15.py` ferma la tabella. Le altre possono
-  restare in abstract, dichiarate. Fatto (27/12/2026): l'articolo su tirzepatide e
-  semaglutide, scritto su estratti, conteneva quattro errori che il PDF ha smentito.
+  restare in abstract, dichiarate.
 - **Senza fonti non c'è verdetto.** Al giro 3 il motore prepara `fonti_consigli.md`: testo
   estratto dai PDF, con le pagine; per i medicinali i paragrafi 4.1-4.9 interi, per le
   linee guida le raccomandazioni intere; in testa, i documenti e le parti escluse. Lo salva
-  nel progetto, mai nel repository, e lo consegna all'autore, che lo allega al 5b. Il 5c lo
-  apre per prima cosa: se manca si ferma e lo chiede.
+  nel progetto, mai nel repository. Il 5c lo apre per prima cosa: se manca si ferma.
+- **Un solo file per revisore** *(28/12/2026)*. Il motore ne prepara uno per il 5a
+  (`verificatore_fonti.md` ed elenco) e uno per il 5b (ME B15 senza affidabilità, testo e
+  `fonti_consigli.md`). L'autore lo allega e riporta la risposta. Nel file non c'è la
+  tabella già compilata né quanti difetti ci si aspetta. Il 5b dichiara l'ultima pagina letta
+  di ogni fonte: ciò che non ha letto è «non controllato». Le due tabelle B15 si confrontano
+  e ogni differenza si risolve sul PDF.
 - Per il resto il motore si ferma solo se una scelta clinica non ha un'opzione prudente
   evidente.
 - **Se il tempo non basta** si sacrifica la forma (uniformità delle note, rifiniture),
   mai il riscontro sulla fonte: un'inesattezza scritta bene non si vede più.
-- **Il saggio non si salta** *(27/12/2026)*. Era stato tolto da questo percorso per
-  risparmiare un passaggio: l'articolo sulla levotiroxina è stato scritto per intero nel
-  registro sbagliato e rifatto da capo. Se alla prima rilettura il registro non va, si
+- **Il saggio non si salta.** Se alla prima rilettura il registro non va, si
   torna al saggio, non si corregge frase per frase.
 - Il motore non inventa esperienza dell'autore: dove serve, lascia «[da te: …]».
 - **Non si scrive il secondo articolo senza un committente** a cui il primo sia stato
@@ -203,9 +205,7 @@ già aperta.
 Le fonti che reggono affermazioni portanti (PASSO 8: quelle su cui poggia un
 comportamento consigliato al lettore, raccomandazioni graduate comprese) si
 chiedono in PDF adesso, non in stesura: lo strumento di lettura web ne restituisce
-le righe parafrasate (MB 2.3). Nell'articolo sulla fidelizzazione del cronico
-(18/12/2026) ha perso il p = 0,16 di una tabella, e un consiglio pratico è finito
-su un confronto non significativo.
+le righe parafrasate (MB 2.3).
 
 Misura attesa a fine passo, per formato: **50-70 fonti candidate per FORMATO 5**
 (dispensa universitaria, bibliografia finale di 40-60 voci), 25-40 per un modulo
@@ -258,15 +258,12 @@ Cinque controlli obbligatori prima di chiudere il passo:
 
 - **Copertura**: ogni obiettivo `OF` compare accanto ad almeno una sezione. Un
   obiettivo scoperto è un obiettivo da togliere o una sezione da aggiungere. Il
-  confronto si fa con il testo approvato degli obiettivi, non con lo scheletro:
-  in una dispensa per un provider lo scheletro aveva sostituito i flussi nominati in OF4
-  e il controllo non l'ha visto (A7, 21/08/2026).
+  confronto si fa con il testo approvato degli obiettivi, non con lo scheletro.
 - **Giustificazione**: ogni sezione ha un `OF`. Una sezione senza obiettivo è
   materiale interessante che non serve: si toglie.
 - **Stato delle fonti**: nessuna sezione si approva con fonti in stato diverso da
   `verificata` o `abstract_verificato`, salvo una fonte di riserva già verificata
-  dichiarata accanto. In una dispensa per un provider due sezioni approvate su fonti
-  `da_verificare` si sono dovute rifare in stesura (A1, 21/08/2026).
+  dichiarata accanto.
 - **Bilancio di destinazione**: sommando i tetti delle sezioni che servono
   obiettivi di sostanza, la quota deve stare sopra il 65% stimato al GATE 1. Qui
   la stima diventa un numero verificabile, prima che una riga sia scritta.
@@ -276,8 +273,7 @@ Cinque controlli obbligatori prima di chiudere il passo:
   dichiarato (PASSO 7.1b), non al limite superiore: un bersaglio non dichiarato
   qui diventa, di fatto, la lunghezza che il testo ha preso da solo. Il bersaglio
   sta dal 3 al 5% sotto il limite operativo (MA, «Sforare per difetto»): la
-  riserva serve anche alle correzioni di B11, che allungano il testo (A15: un
-  bersaglio di 10.400 su 10.450 è finito a 10.880).
+  riserva serve anche alle correzioni di B11, che allungano il testo.
 
 **Ordine interno delle sezioni.** Ogni sezione apre sull'associazione o sul
 caso. Apre sul meccanismo solo se è l'argomento della sezione (7.2). Il
@@ -289,9 +285,7 @@ capoverso di apertura e uno del corpo con un elenco o un confronto, circa 800 ba
 scheda di testata indica un testo modello di tono, si scrivono dopo averlo riletto.
 Il modello è uno per committente e non è mai un testo di Claude: imitarlo
 rinforzerebbe la voce di Claude invece di correggerla. Se manca, vale il riferimento
-indicato in 7.2. Si approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
-in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
-L'autore l'ha visto alla quarta versione, dopo due giri del revisore (B11).
+indicato in 7.2. Si approvano insieme.
 
 **Questo passo si chiude con l'approvazione dell'autore**, che riguarda scheletro
 e saggio insieme.
@@ -430,11 +424,8 @@ Quello che si direbbe a un collega al banco non è quello che si firma su una ri
   genere. Se lo ha scritto Claude, vale per il registro e non come modello di stile. Il
   campione di voce dell'autore serve per l'ordine del discorso, non per il lessico.
 - **Dopo una riscrittura** si confrontano i numeri e si riscontrano sulla fonte le frasi
-  cambiate, raccordi compresi (`estrai_frasi.py --prima vecchio.md`). Leggibilità
-  e Q10 segnalano, non decidono.
-
-*Il fatto che lo produce*: la prima bozza di un articolo, scritta con «la voce
-dell'autore», è stata bocciata per intero pur avendo un indice di leggibilità più alto. La riscrittura impersonale è stata approvata.
+  cambiate, raccordi compresi (`estrai_frasi.py --prima vecchio.md`). Gli indici di
+  leggibilità segnalano, non decidono.
 
 **Applicabilità**: ogni sezione tecnica si chiude con l'implicazione operativa
 al banco. Agenas chiede competenze aderenti alle situazioni lavorative reali —
@@ -445,31 +436,18 @@ sostanzialmente debole.
 
 ## PASSO 8 — Verifica incrociata
 
-Rilettura mirata a cercare le affermazioni prive di `[Fxxx]`, soprattutto nelle frasi
-di raccordo (ME B1).
+1. Affermazioni senza `[Fxxx]`, stato delle fonti e citazioni: ME B1 e B2.
+2. Ogni `OF` è coperto dal testo, confrontato con il testo approvato degli obiettivi
+   (PASSO 1), non con lo scheletro: ME B3.
+3. **Struttura del formato.** Il testo rispetta le prescrizioni del suo formato in MD (per
+   FORMATO 5, l'esempio clinico in ogni unità). L'elenco si legge da MD, non si ricopia qui.
+   Gli altri controlli guardano l'apparato e questo difetto non lo vedono.
 
-Secondo controllo: ogni `OF` è effettivamente coperto dal testo scritto,
-confrontato con il testo approvato degli obiettivi (PASSO 1), non con lo scheletro.
+### 8.1 Verifica di validità corrente (R37)
 
-Terzo controllo: ogni fonte citata ha stato `verificata` o
-`abstract_verificato`. Le `da_verificare` vanno aperte adesso o rimosse.
-
-Quarto controllo: le citazioni in bibliografia — autori, rivista, anno — sono
-state controllate sulla fonte primaria o su PubMed, non su un riferimento
-indiretto.
-
-Quinto controllo: il testo rispetta le prescrizioni di struttura del suo formato
-in MD (per FORMATO 5, ad esempio, l'esempio clinico in ogni unità). L'elenco si
-legge da MD, non si ricopia qui. I quattro controlli precedenti guardano
-l'apparato: in una dispensa per un provider sono passati puliti su due unità prive di
-esempi clinici, trovate solo alla lettura dell'autore (A8, 22-23/08/2026).
-
-**VERIFICA DI VALIDITÀ CORRENTE** *(R37, 19/08/2026)*
-R35 controlla **quando** una fonte è stata scritta. Non controlla se è ancora
-valida. Sono due difetti diversi: una fonte del 2024 può essere stata ritirata,
-un RCP del 2025 può essere stato revisionato, un principio attivo può aver
-ricevuto una Nota Informativa Importante dopo la consultazione. Nessun passo
-intercettava questo.
+Una fonte recente può essere stata ritirata, un RCP revisionato, un principio attivo può
+aver ricevuto una Nota Informativa Importante dopo la consultazione. Nel percorso articolo
+si fa **prima del giro 3**: dopo, i revisori lavorerebbero su una scheda superata.
 
 **Ambito ristretto.** Il controllo si esegue solo sulle fonti che reggono
 **affermazioni portanti** — quelle su cui poggia un comportamento consigliato al
@@ -494,8 +472,7 @@ dati AIFA è un'applicazione lato client e `salute.gov.it` blocca il fetch
 automatico: il motore non può eseguire queste due verifiche da solo. Il PASSO 8
 produce quindi l'**elenco puntuale di cosa va guardato** — quali fonti, quali
 prodotti, quali principi attivi — e il lavoro non si chiude finché l'esito non
-rientra. Una regola scritta come se la verifica fosse automatica fallirebbe in
-silenzio, che è il modo di rompersi peggiore.
+rientra.
 
 L'esito si registra aggiornando `data_consultazione` sulle fonti ricontrollate:
 il campo diventa così la prova che il controllo è stato fatto, e non una data di
