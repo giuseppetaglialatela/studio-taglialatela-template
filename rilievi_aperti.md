@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A20-A25 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A20-A25 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -85,28 +85,6 @@ state controllate solo su estratti dello strumento web, non sul testo intero.
 
 ---
 
-### A18 · MB — la riga `riscontro_verbatim` è staccata dalla sua tabella
-**Modifica.** Togliere la riga vuota fra `conflitto_dichiarato` e
-`riscontro_verbatim`, e lasciarne una dopo la tabella.
-
-**Fatto (27/12/2026).** Rilettura del commit `cd4c727`: la riga vuota chiude la tabella
-dei campi, quindi il campo nuovo ne resta fuori quando la pagina è impaginata.
-
-**Dove.** MB sezione 3, tabella dei campi.
-
----
-
-### A19 · controlla_tipografia.py — dichiara quattro controlli, sono cinque
-**Modifica.** Nell'intestazione dello script scrivere «Cinque controlli» e aggiungere
-la voce T5 (prima persona e parlato, elenco da valutare).
-
-**Fatto (27/12/2026).** Rilettura del commit `cd4c727`: lo script stampa T1-T5, ma la
-descrizione iniziale si ferma a T4.
-
-**Dove.** `editoria/controlla_tipografia.py`, descrizione iniziale.
-
----
-
 ### A20-A25 · Ordine di lavoro del 28/12/2026
 Testo integrale, con decisioni, prove richieste e compensazione dei byte: progetto
 Claude del motore, `claude/modifiche-motore-editoria-20261228.md`. Qui il fatto e i
@@ -135,32 +113,6 @@ corretto per i falsi allarmi. I testi della prova del 28/12 non valgono.
 
 **Da sciogliere.** Il comando `--sezione ME CONTROLLI BLOCCANTI` funziona, ma carica
 14.007 byte in fase B (65.142) per una sola tabella: valutare le voci scritte nella riga.
-
-### A23 · conta.py — B10 senza `--strumentale`
-**Modifica.** Stampare «ripartizione non misurata: indicare le sezioni con --strumentale».
-
-**Fatto (28/12/2026).** Eseguito senza l'opzione, stampa «sostanza 100% / strumentale 0%»,
-che sembra una misura.
-
-**Da sciogliere.** Un testo che davvero non ha sezioni strumentali non avrebbe modo di
-dichiararlo e non passerebbe B10: serve un valore esplicito, per esempio «nessuna».
-
-### A24 · controlla_tipografia.py — testo senza richiami
-**Modifica.** T1 e T2 dicono «non applicabile: nessun richiamo nel testo», non `0`.
-
-**Fatto (28/12/2026).** Su un testo senza richiami stampa T1 0 e T2 0, come se fosse pulito.
-
-**Da sciogliere.** Su un testo senza richiami che cita un autore per nome, oggi T2 segnala
-1 ed esce con codice 1. Con la modifica alla lettera direbbe «non applicabile» uscendo 1,
-e l'autore senza nota sparirebbe dall'elenco. Proposta: «non applicabile» per T2 solo
-quando non trova nulla. Da fare insieme ad A19, stesso file.
-
-### A25 · Moduli — nome di un committente
-**Modifica.** Sostituirlo con «una dispensa per un provider»; restano le testate nelle schede.
-
-**Fatto (28/12/2026).** Cinque occorrenze nei moduli: MB riga 439, MC righe 269, 275 e
-472, MD riga 475. Altre in questo file (intestazione e sezione C) e una nell'addendum
-delle schede. La cronologia pubblica le conserva comunque.
 
 ---
 
@@ -211,5 +163,5 @@ possibili acquirenti; nessun progetto in corso con queste testate. Si innesta in
 I cinque `F0xx estratti.md` e `moduli editoria 20260817.zip` citati prima qui sono
 usciti con R46 (commit `d91709c`, archiviati dall'autore) e restano nella cronologia.
 
-C2, C3, C5, C6 (pendenti della dispensa Mediserve) spostati il 18/12/2026 nel progetto
-Mediserve, file `PendenzeDispensaMediserve.md` (R46).
+C2, C3, C5, C6 (pendenti di una dispensa per un provider) spostati il 18/12/2026 nel
+progetto del committente (R46).

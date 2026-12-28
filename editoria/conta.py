@@ -4,6 +4,7 @@
 Uso: python3 conta.py testo.md [altro.md ...]              parole di corpo
      python3 conta.py --battute [--minimo 8000] [--tetto 11000]
                       [--strumentale "titolo sezione"] testo.md   misure per ME (B10, Q5, Q9, Q10)
+     --strumentale nessuna    se il testo non ha sezioni strumentali
 
 Esclusi: titoli, linee separatrici, marcatori anche multipli [F001, F002],
 marcatura Markdown, sezioni «Fonti», «Bibliografia», «Riferimenti». Le battute comprendono gli spazi e non gli a capo.
@@ -42,6 +43,9 @@ def conta(testo):
 
 
 def misure(testo, tetto, strumentali, minimo=None):
+    misurata = bool(strumentali)
+    if strumentali == ["nessuna"]:
+        strumentali = []
     sez = sezioni(testo)
     cap = [c for _, cc in sez for c in cc]
     lung = [len(c) for c in cap]
@@ -57,7 +61,10 @@ def misure(testo, tetto, strumentali, minimo=None):
         raise SystemExit(f"Sezione strumentale non trovata: {ignote}")
     strum = sum(len(c) for t, cc in sez if t in strumentali for c in cc)
     print(f"{tot:>7}  CORPO, battute spazi inclusi")
-    print(f"B10  sostanza {100 * (tot - strum) / tot:.0f}% / strumentale {100 * strum / tot:.0f}%")
+    if misurata:
+        print(f"B10  sostanza {100 * (tot - strum) / tot:.0f}% / strumentale {100 * strum / tot:.0f}%")
+    else:
+        print("B10  ripartizione non misurata: indicare le sezioni con --strumentale")
     if minimo:
         print(f"Q5   minimo di formato {minimo}: {'raggiunto' if tot >= minimo else 'NON RAGGIUNTO'}")
     if tetto:

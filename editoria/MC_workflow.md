@@ -266,13 +266,13 @@ Cinque controlli obbligatori prima di chiudere il passo:
 - **Copertura**: ogni obiettivo `OF` compare accanto ad almeno una sezione. Un
   obiettivo scoperto è un obiettivo da togliere o una sezione da aggiungere. Il
   confronto si fa con il testo approvato degli obiettivi, non con lo scheletro:
-  nella dispensa Mediserve lo scheletro aveva sostituito i flussi nominati in OF4
+  in una dispensa per un provider lo scheletro aveva sostituito i flussi nominati in OF4
   e il controllo non l'ha visto (A7, 21/08/2026).
 - **Giustificazione**: ogni sezione ha un `OF`. Una sezione senza obiettivo è
   materiale interessante che non serve: si toglie.
 - **Stato delle fonti**: nessuna sezione si approva con fonti in stato diverso da
   `verificata` o `abstract_verificato`, salvo una fonte di riserva già verificata
-  dichiarata accanto. Nella dispensa Mediserve due sezioni approvate su fonti
+  dichiarata accanto. In una dispensa per un provider due sezioni approvate su fonti
   `da_verificare` si sono dovute rifare in stesura (A1, 21/08/2026).
 - **Bilancio di destinazione**: sommando i tetti delle sezioni che servono
   obiettivi di sostanza, la quota deve stare sopra il 65% stimato al GATE 1. Qui
@@ -469,7 +469,7 @@ indiretto.
 Quinto controllo: il testo rispetta le prescrizioni di struttura del suo formato
 in MD (per FORMATO 5, ad esempio, l'esempio clinico in ogni unità). L'elenco si
 legge da MD, non si ricopia qui. I quattro controlli precedenti guardano
-l'apparato: nella dispensa Mediserve sono passati puliti su due unità prive di
+l'apparato: in una dispensa per un provider sono passati puliti su due unità prive di
 esempi clinici, trovate solo alla lettura dell'autore (A8, 22-23/08/2026).
 
 **VERIFICA DI VALIDITÀ CORRENTE** *(R37, 19/08/2026)*

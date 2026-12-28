@@ -118,7 +118,7 @@ quelle che, se sbagliate, cambierebbero il comportamento del lettore al banco.
 Bloccante è **il fatto di aver misurato**, non il valore che ne esce. Tre
 grandezze, tutte calcolate sul testo finito e nessuna stimata:
 lunghezza del corpo e ripartizione sostanza/strumentale con `conta.py --battute
---strumentale "titolo"` (classificazione delle sezioni di MC PASSO 1.1, convenzione
+--strumentale "titolo"` («nessuna» se non ce ne sono; classificazione delle sezioni di MC PASSO 1.1, convenzione
 di MD dichiarata accanto); posizione della prima informazione usabile come battute
 dall'inizio ÷ totale.
 

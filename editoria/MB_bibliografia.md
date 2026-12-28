@@ -133,7 +133,6 @@ mai in una citazione biomedica.
 | `esito_sintetico` | Cosa dice, in una riga | Il campo più importante |
 | `stato` | `verificata`, `abstract_verificato`, `da_verificare`, `da_reperire`, `inesistente`, `superata` | Vedi sezione 6 |
 | `conflitto_dichiarato` | `na`, `no`, `non_dichiarato`, `si_neutro`, `si_concorde` | **Campo aggiunto il 14/08/2026.** Vedi sezione 5.4 |
-
 | `riscontro_verbatim` | I passi della fonte, copiati alla lettera e separati da `~~`: `passo [paragrafo o pagina ~~ letto: pdf \| web \| immagine ~~ controllato AAAA-MM-GG]` | **Campo aggiunto il 27/12/2026.** Vedi sotto |
 
 **Il passo sta nel registro, e il passo stesso si controlla** *(27/12/2026)*
@@ -435,8 +434,8 @@ continuità, e dico in una riga quali sono. All'autore non chiedo di caricarlo.
 Leggo l'ultimo `id` presente e proseguo. Mai ripartire da `F001`, salvo in un progetto nuovo che non ha ancora un registro. Mai riusare un
 id di una riga rimossa.
 
-Nel registro del progetto Utifar mancano gli ID F021-F066: sono le voci della
-dispensa Mediserve, archiviate con quella commessa. Non si riusano.
+Nel registro del progetto Utifar mancano gli ID F021-F066: sono le voci di una
+dispensa per un provider, archiviate con quella commessa. Non si riusano.
 
 ---
 

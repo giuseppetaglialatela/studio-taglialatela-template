@@ -472,7 +472,7 @@ testata. Il difetto è stato trovato prima dell'invio, ma era già a pacchetto.
 
 **Nome file**
 `[Tema]_[Formato]_[Committente]_v[N].docx`
-Esempio: `Interazioni_FAD_Mediserve_v1.docx`
+Esempio: `Interazioni_FAD_Committente_v1.docx`
 Il versionamento è nel nome, non nella data di modifica.
 
 **Formato di consegna**

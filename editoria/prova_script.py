@@ -138,6 +138,18 @@ def tipo_t2_fonti():
     assert rc == 0 and "T2 autore senza nota propria: 0" in out, out
 
 
+@caso("28/12/2026: su un testo senza richiami T1 e T2 stampavano 0, come se fosse pulito")
+def tipo_senza_richiami():
+    NA = "non applicabile: nessun richiamo nel testo"
+    rc, out = esegui("controlla_tipografia.py", scrivi("n1.md",
+                     "La dose vale 3 g al giorno. L'indice si esprime in kg/m².\n"))
+    assert rc == 0 and out.count(NA) == 2, out
+    assert "T3 cifre senza richiamo nella frase, da valutare: 1" in out, out
+    # un autore citato senza nota resta segnalato e blocca, come prima
+    rc, out = esegui("controlla_tipografia.py", scrivi("n2.md", "Secondo Rossi et al. il rischio aumenta.\n"))
+    assert rc == 1 and out.count(NA) == 1 and "T2 autore senza nota propria: 1" in out, out
+
+
 # ------------------------------------------------------------ estrai_frasi.py
 
 @caso("IPP in .docx: l'apice dopo «48» non deve fondersi con la cifra né spezzare la frase")
@@ -293,6 +305,17 @@ def carica_taglio():
     except ValueError:
         return
     raise AssertionError("una tabella più lunga del limite va segnalata, non spezzata")
+
+
+@caso("28/12/2026: conta.py senza --strumentale stampava «sostanza 100%», che sembra una misura")
+def conta_non_misurata():
+    p = scrivi("b10.md", "# Uno\nPrimo capoverso di prova.\n\n# Due\nSecondo capoverso di prova.\n")
+    _, out = esegui("conta.py", "--battute", p)
+    assert "B10  ripartizione non misurata: indicare le sezioni con --strumentale" in out and "100%" not in out, out
+    _, out = esegui("conta.py", "--battute", "--strumentale", "Due", p)
+    assert "B10  sostanza 48% / strumentale 52%" in out, out
+    cod, out = esegui("conta.py", "--battute", "--strumentale", "nessuna", p)
+    assert cod == 0 and "B10  sostanza 100% / strumentale 0%" in out, out
 
 
 @caso("Dossier 3, 27/12/2026: 18 parole identiche alla scheda di Mounjaro sull'aspirazione in anestesia")

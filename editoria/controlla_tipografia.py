@@ -3,7 +3,7 @@
 
 Uso: python3 controlla_tipografia.py testo.md [--fonti fonti.csv]
 
-Quattro controlli, nessun giudizio sul significato:
+Cinque controlli, nessun giudizio sul significato:
   T1  richiamo attaccato a una cifra: dopo l'impaginazione l'apice si legge come
       parte del numero («26²», «1:16»). Conta anche una cifra seguita solo da
       punteggiatura prima del richiamo.
@@ -14,6 +14,9 @@ Quattro controlli, nessun giudizio sul significato:
   T4  affermazione di frequenza («spesso», «di solito», «quasi sempre») senza
       richiamo: o ha una fonte, o si dichiara esperienza propria, o si toglie.
       Elenco da valutare.
+  T5  prima persona e parlato («noi», «darei»). Elenco da valutare: conta solo se il
+      registro approvato è impersonale (MC 7.2).
+Se il testo non ha alcun richiamo T1 è «non applicabile», e lo è T2 se non trova autori.
 Richiami riconosciuti: [F012], [F012, F014], [3], [3,4], apici ¹²³.
 Salta titoli, sezioni di servizio e bibliografia. Esce 1 se trova T1 o T2.
 """
@@ -100,10 +103,13 @@ def main(argv):
                     t2.append(f"{nome}: nessun richiamo nella frase — «{f[:90]}…»")
                 elif autori is not None and rich and not any(autori.get(r, "") == nome.lower() for r in rich):
                     t2.append(f"{nome}: il richiamo punta a {', '.join(rich)}, primo autore diverso — «{f[:90]}…»")
-    print(f"T1 richiamo attaccato a una cifra: {len(t1)}")
+    # l'esponente di un'unità (m², cm³) non è un richiamo
+    con_richiami = any(re.search(RICH, re.sub(r"(?<=m)[²³]", "", c)) for c in capoversi(testo))
+    na = "non applicabile: nessun richiamo nel testo"
+    print(f"T1 richiamo attaccato a una cifra: {len(t1) if con_richiami or t1 else na}")
     for x in t1:
         print("   ", x)
-    print(f"T2 autore senza nota propria: {len(t2)}" + ("" if autori is not None else " (senza --fonti: solo frasi senza richiamo)"))
+    print(f"T2 autore senza nota propria: {len(t2) if con_richiami or t2 else na}" + ("" if autori is not None else " (senza --fonti: solo frasi senza richiamo)"))
     for x in t2:
         print("   ", x)
     print(f"T3 cifre senza richiamo nella frase, da valutare: {len(t3)}")
