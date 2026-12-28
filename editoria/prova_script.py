@@ -394,6 +394,85 @@ def cifre_intervalli():
     assert cod == 0, out
 
 
+
+# ------------------------------------- prova del 28/12/2026 (frasi inventate)
+
+def _passo(nome, passo, fonte):
+    reg = scrivi(nome + ".csv", "id|stato|esito_sintetico|riscontro_verbatim\nF001|verificata||" + passo + "\n")
+    return esegui("controlla_passi.py", reg, "--id", "F001", scrivi(nome + ".txt", fonte + " Testo di riempimento." * 15))
+
+
+@caso("Prova del 28/12/2026: un passo finiva prima dell'eccezione introdotta da «unless»")
+def passo_eccezione_tagliata():
+    for i, (p, f) in enumerate([
+            ("Treatment A should be continued", "Treatment A should be continued unless symptoms worsen."),
+            ("Treatment A should be continued unless", "Treatment A should be continued unless symptoms worsen."),
+            ("Il prodotto A si prende la sera", "Il prodotto A si prende la sera, salvo diversa indicazione."),
+            ("Il prodotto A è adatto agli adulti", "Il prodotto A è adatto agli adulti ad eccezione dei casi elencati.")]):
+        cod, out = _passo(f"ecc{i}", p, f)
+        assert cod == 1 and "tagliato 1" in out, out
+
+
+@caso("Prova del 28/12/2026: un'eccezione riportata intera, o in un'altra frase, non è un taglio")
+def passo_eccezione_intera():
+    for i, (p, f) in enumerate([
+            ("Treatment A should be continued unless symptoms worsen", "Treatment A should be continued unless symptoms worsen."),
+            ("Il prodotto A si prende la sera", "Il prodotto A si prende la sera. Il prodotto B no, salvo eccezioni.")]):
+        cod, out = _passo(f"int{i}", p, f)
+        assert cod == 0, out
+
+
+@caso("Prova del 28/12/2026: frasi cambiate nella riscrittura dello stile e non riscontrate")
+def frasi_cambiate():
+    v = scrivi("vecchio.md", "# Uno\n\nLa sostanza A può ridurre B [F001]. La sostanza C resta uguale [F002]. Il dato D è noto [F001].\n")
+    n = scrivi("nuovo.md", "# Uno\n\nLa sostanza A riduce B [F001]. La sostanza C resta uguale [F002]. Il dato D è noto [F003].\n")
+    cod, out = esegui("estrai_frasi.py", "--prima", v, n)
+    assert cod == 0 and "2 frasi nuove o cambiate" in out, out
+    assert "A riduce B" in out and "[F003]" in out and "| C resta uguale" not in out, out
+
+
+TESTA_B15 = ("| Consiglio | Chi non può | Dose e durata massima | Che cosa può andare storto | Quando inviare al medico | "
+             "Autorizzato in Italia | Fonte |\n|---|---|---|---|---|---|---|\n")
+BUONA_B15 = ["Prendere A", "sotto i 12 anni, in gravidanza, malattia X", "2 al giorno per 5 giorni", "somma con un altro prodotto con A",
+             "febbre oltre 3 giorni: entro 24 ore", "sì, senza ricetta", "F001, RCP 4.2, 4.3, 4.4"]
+
+
+def _b15(nome, **cambi):
+    c = list(BUONA_B15)
+    for k, v in cambi.items():
+        c[int(k[1:])] = v
+    return esegui("controlla_b15.py", scrivi(nome, TESTA_B15 + "| " + " | ".join(c) + " |\n"))
+
+
+@caso("Prova del 28/12/2026: la casella «se non tollerata o controindicata» nascondeva un'omissione grave")
+def b15_generica():
+    for i, t in enumerate(["se controindicato", "vedi scheda", "se non tollerata o controindicata", "controindicazioni",
+                           "vedi RCP 4.3", "controindicazioni note", "sì", "nessuno", "", "…", "non pertinente"]):
+        cod, out = _b15(f"g{i}.md", c1=t)
+        assert cod == 1, f"{t!r}: {out}"
+    cod, out = _b15("g_f.md", c6="F001")
+    assert cod == 1 and "4.3" in out, out
+    cod, out = esegui("controlla_b15.py", scrivi("g_v.md", "Nessuna tabella.\n"))
+    assert cod == 1, out
+
+
+@caso("Prova del 28/12/2026: una casella specifica che rimanda anche alla scheda è valida")
+def b15_specifica():
+    for i, c in enumerate([{}, {"c1": "malattia X, sotto i 12 anni; vedi scheda 4.3 per l'elenco"},
+                           {"c2": "non pertinente: il testo non dà una posologia"},
+                           {"c5": "non pertinente: è un alimento", "c6": "F002, p. 4"},
+                           {"c1": "non controllata: manca la scheda"}]):
+        cod, out = _b15(f"s{i}.md", **c)
+        assert cod == 0, out
+    assert "1 non controllate" in out, out
+
+
+@caso("Prova del 28/12/2026: la fase A non carica le colonne di B15, le stampa lo strumento")
+def b15_modello():
+    cod, out = esegui("controlla_b15.py", "--modello")
+    assert cod == 0 and "| Consiglio | Chi non può |" in out, out
+
+
 def main():
     falliti, attesi = 0, 0
     for nome, origine, attesa, f in CASI:

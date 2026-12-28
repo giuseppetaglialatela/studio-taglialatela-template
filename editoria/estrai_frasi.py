@@ -2,13 +2,16 @@
 """Prepara l'elenco per verificatore_fonti.md (ME, B11).
 
 Uso: python3 estrai_frasi.py testo.md [altro.docx ...] > elenco.md
+     python3 estrai_frasi.py --prima vecchio.md testo.md    solo le frasi nuove o cambiate
 Elenca TUTTE le frasi, saltando bibliografia e sezioni di servizio. La colonna
 Motivo segnala cifre, quantita' in lettere e parole assolute; «da valutare» vuol
-dire che chi prepara l'elenco decide se la frase dipende da una fonte, e toglie
-la riga solo se non ne dipende. Una frase che apre con un rimando («ne», «ciò»,
+dire che chi prepara l'elenco cerca il passo; se la frase non dipende da una fonte la
+riga resta, senza passo, e la classifica il revisore. Una frase che apre con un rimando («ne», «ciò»,
 «questi pazienti», «l'altro») porta davanti la precedente tra parentesi quadre (A13).
 La colonna Contesto riporta fino a due frasi precedenti dello stesso capoverso: non si
-giudicano. I titoli hanno motivo «titolo»: si tolgono se non affermano nulla.
+giudicano. I titoli hanno motivo «titolo»: sono le sole righe che si tolgono.
+Con --prima il confronto tiene i marcatori di fonte: cambia anche la frase che passa da
+[F001] a [F003]. I numeri di riga restano quelli del testo intero.
 Non legge note a pie' di pagina, figure e caselle di testo dei .docx.
 """
 import re
@@ -114,7 +117,22 @@ def motivo(f):
     return "da valutare"
 
 
+def frasi_di(percorso):
+    """Le frasi di un testo, marcatori compresi, a meno degli spazi."""
+    fuori = set()
+    for tipo, t in (blocchi_docx(percorso) if percorso.lower().endswith(".docx") else blocchi_md(percorso)):
+        fuori.update(" ".join(f.split()) for f in ([t] if tipo != "testo" else frasi(t)))
+    return fuori
+
+
 def main(percorsi):
+    vecchie = None
+    if "--prima" in percorsi:
+        i = percorsi.index("--prima")
+        if len(percorsi) < i + 3:
+            sys.exit(__doc__)
+        vecchie = frasi_di(percorsi[i + 1])
+        percorsi = percorsi[:i] + percorsi[i + 2:]
     n, conti, righe, saltate = 0, {}, [], []
     for p in percorsi:
         sezione, prec = "-", None
@@ -143,12 +161,16 @@ def main(percorsi):
                 if tipo == "testo":
                     prec = f
                     capoverso.append(f)
+                if vecchie is not None and " ".join(f.split()) in vecchie:
+                    continue
                 righe.append(f"| {n} | {m} | {sezione.replace('|', '/')} | {contesto} | {testo_riga.replace('|', '/')} | | | | |")
     print("| N. | Motivo | Sezione | Contesto | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |")
     print("|---|---|---|---|---|---|---|---|---|")
     print("\n".join(righe))
     print(f"{n} frasi elencate: " + ", ".join(f"{k} {v}" for k, v in sorted(conti.items())),
           file=sys.stderr)
+    if vecchie is not None:
+        print(f"{len(righe)} frasi nuove o cambiate", file=sys.stderr)
     if saltate:
         print("Sezioni saltate: " + "; ".join(saltate), file=sys.stderr)
 

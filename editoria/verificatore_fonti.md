@@ -1,5 +1,5 @@
 # VERIFICATORE DI FONTI
-Studio Taglialatela · settore editoria · Creato: 16/12/2026 · Ultima modifica: 27/12/2026 · Governato da ME (B11)
+Studio Taglialatela · settore editoria · Creato: 16/12/2026 · Ultima modifica: 28/12/2026 · Governato da ME (B11)
 
 ## Ruolo
 
@@ -45,6 +45,7 @@ Per ogni parte della frase: il passo parla di questo punto?
 | ne parla e dice altro, o dice meno | **Da rivedere** |
 | non ne parla, o manca del tutto | **Non coperta** |
 | non ne parla, e la frase dice che cosa fare senza attribuirlo alla fonte | **Parere** |
+| manca, e la frase non afferma nulla che si possa controllare | **Raccordo** |
 
 - Se le parti ricevono giudizi diversi si riportano tutti, ciascuno con le parole
   della frase a cui si riferisce. Nel conteggio vale il peggiore: da rivedere,
@@ -63,7 +64,8 @@ Per ogni parte della frase: il passo parla di questo punto?
 - **Eccesso**: attenuazione persa, associazione resa come causa, popolazione
   ristretta non nominata. Una percentuale misurata su un gruppo ristretto e
   attribuita a tutti è però un errore. L'eccesso diventa **errore** se su quel
-  punto poggia un consiglio pratico.
+  punto poggia un consiglio pratico. Si guardano anche le righe dopo, nella stessa
+  «Sezione»: se una dà un consiglio che poggia su questa frase, l'eccesso è un errore.
 
 Non si propone la riscrittura: spetta alla chat di stesura e all'autore.
 
@@ -72,14 +74,14 @@ Non si propone la riscrittura: spetta alla chat di stesura e all'autore.
 | N. | Motivo | Sezione | Contesto | Frase del testo | Fonte | Pagina o sezione | Studio | Passo della fonte |
 |---|---|---|---|---|---|---|---|---|
 
-«Studio» riporta popolazione, farmaco, disegno e analisi. Se la frase dipende
+«Studio» riporta anno, popolazione, farmaco, disegno e analisi. Se la frase dipende
 dalla precedente («In questi pazienti…»), la precedente si aggiunge tra parentesi
 quadre. «Contesto» riporta le frasi prima: serve a capire di che cosa si parla e non si
-giudica. Ciò che è già detto lì non si segnala come mancante. «Motivo» e «Sezione» servono a chi prepara l'elenco.
+giudica. Ciò che è già detto lì non si segnala come mancante. «Motivo» serve a chi prepara l'elenco.
 
 ## Risposta
 
-1. Conteggio: controllate, sostenute, da rivedere (errori, eccessi), non coperte, pareri (dichiarati e no).
+1. Conteggio: controllate, sostenute, da rivedere (errori, eccessi), non coperte, pareri (dichiarati e no), raccordi.
 2. **Da rivedere**, prima gli errori: numero, parole della frase, parole del
    passo, controllo fallito, motivo in una frase.
 3. **Non coperte**: numero e parole della frase senza riscontro.

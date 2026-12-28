@@ -1,6 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 28/12/2026 (tabella dei campi) · Dipendenze: nessuna · Rilievo R34
+Ultima modifica: 28/12/2026 (sezione 9) · Dipendenze: nessuna · Rilievo R34
 
 ---
 
@@ -452,7 +452,8 @@ La maggior parte delle fonti di livello 3 e 4 è in inglese; il contenuto è in
 italiano. La traduzione è il punto in cui una fonte corretta diventa
 un'affermazione falsa, e nessun controllo formale lo intercetta.
 
-**La forza dell'affermazione non si aumenta mai in traduzione.**
+**La forza dell'affermazione non si aumenta mai in traduzione**, né riscrivendo una fonte
+italiana: «spesso», «può», «dovrebbe», «a digiuno» restano nella frase.
 
 | Inglese | Resa corretta | Resa VIETATA |
 |---|---|---|
@@ -488,8 +489,7 @@ fonte sono diventati «probabilità» e un OR di 1,003 un «aumento di 1,003». 
 trovati solo B11.
 
 **Quando la resa è incerta**, si riporta anche il termine originale tra
-parentesi. Appesantisce, ma è preferibile a un'affermazione più forte
-dell'originale.
+parentesi.
 
 ---
 

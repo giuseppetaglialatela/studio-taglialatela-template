@@ -10,8 +10,10 @@ quadre in coda (paragrafo, uso) e «- capX-notaY» non fanno parte del passo; «
 segna un taglio. Esiti:
   TROVATO   il passo è nella fonte, a meno di spazi, accenti, virgolette e trattini
   DIVERSO   c'è un passo molto simile ma non uguale: si stampa quello della fonte
-  TAGLIATO  il passo è nella fonte, ma subito prima c'è una negazione rimasta fuori
+  TAGLIATO  il passo è nella fonte, ma subito prima c'è una negazione rimasta fuori,
+            oppure in fondo o subito dopo c'è un'eccezione («unless», «salvo»)
   ASSENTE   nessun passo simile: trascrizione sbagliata, traduzione o altra versione
+Non vede l'eccezione che sta più avanti o nella frase dopo.
 Non giudica il significato: un passo TROVATO può essere fuori contesto. Le tabelle e le
 colonne del PDF possono dare un DIVERSO o un ASSENTE falso: si guarda la pagina.
 Esce 1 se c'è un esito diverso da TROVATO.
@@ -99,6 +101,20 @@ def negazione(passo, fonte):
     return " ".join(prima) if set(prima) & {"non", "not", "no", "nessun", "nessuna", "never", "without", "senza"} else ""
 
 
+ECCEZIONE = (r"(?:unless|except(?: for| in| when)?|salvo|tranne|eccetto|a meno che|a meno di|fatta eccezione|"
+             r"ad eccezione d\w+|ad esclusione d\w+|con l ?eccezione d\w+)")
+
+
+def eccezione(passo, fonte):
+    """L'eccezione con cui il passo finisce, o che lo segue subito, rimasta fuori."""
+    m = re.search(r"\b" + ECCEZIONE + r"$", passo)
+    if m:
+        return m.group(0)
+    dopo = fonte[fonte.index(passo) + len(passo):][:120]
+    m = re.match(r"[\s,;(]*(" + ECCEZIONE + r"\b[^.;]*)", dopo)
+    return " ".join(m.group(1).split()[:8]) if m else ""
+
+
 def main(argv):
     if not argv:
         print(__doc__)
@@ -135,7 +151,10 @@ def main(argv):
             n = norma(p)
             if n in fonte:
                 neg = negazione(n, fonte)
-                conti["TAGLIATO" if neg else "TROVATO"] += 1
+                ecc = eccezione(n, fonte)
+                conti["TAGLIATO" if neg or ecc else "TROVATO"] += 1
+                if ecc:
+                    print(f"TAGLIATO  registro: «{n}»\n         eccezione, nella fonte: «{ecc}»")
                 if neg:
                     print(f"TAGLIATO  registro: «{n}»\n         prima, nella fonte: «{neg}»")
                 continue

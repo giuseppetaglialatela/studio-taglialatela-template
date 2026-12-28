@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A35-A37 dalla prova del 28/12; A26 precisato; A27-A34 della proposta applicati o scartati, mai entrati qui). 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -97,7 +97,44 @@ in una chiave a parte; tre esecuzioni in chat separate; soglia 9 su 10 e tutte q
 gravi. In più un testo già corretto, per contare i falsi allarmi. I due testi già usati
 non valgono: la regola nasce da quegli errori.
 
+**In più, sui lavori reali.** Dopo due articoli con il 5b eseguito sulle fonti si guarda
+quante omissioni gravi su quanti consigli. Se ce n'è una: casella vuota o generica, ha
+fallito l'applicazione; casella piena, ha fallito la regola. Un solo articolo non decide.
+
 **Dove.** ME, B15, riga «Affidabilità».
+
+---
+
+### A35 · MC, carica.py — il giro 3 comprende il PASSO 8, la fase B non lo carica
+**Modifica.** Decidere: o il giro 3 finisce al PASSO 7 e il PASSO 8 passa al 5c, o la fase
+B carica anche il PASSO 8.
+
+**Fatto (28/12/2026).** Visto rileggendo il motore dopo una prova: il percorso articolo dice
+«PASSI 6-8», `carica.py` in fase B carica i PASSI 6 e 7.
+
+**Dove.** MC, PERCORSO ARTICOLO, giro 3; `carica.py`, tabella delle fasi.
+
+---
+
+### A36 · controlla_passi.py — parole che attenuano, perse nella frase
+**Modifica.** Rinviata. Si riprende se il prossimo giro 5a trova almeno 3 attenuazioni perse
+nonostante la riga di MB 9.
+
+**Fatto (28/12/2026).** Un prototipo che confronta frase e passo su un elenco di coppie ha
+trovato 1 difetto su 14 nell'elenco fisso e segnalato a torto 6 frasi corrette su 6.
+
+**Dove.** `controlla_passi.py`; MB, sezione 9.
+
+---
+
+### A37 · controlla_tipografia.py — parole vaghe e formule ripetute
+**Modifica.** Rinviata. Si riprende se una formula vaga («alcuni farmaci», senza nomi) torna
+in un secondo testo.
+
+**Fatto (28/12/2026).** In un solo testo l'autore ha contestato tre espressioni vaghe in una
+frase. L'elenco provato mancava «alcuni medicinali» e segnalava «alcuni farmaci (A, B)».
+
+**Dove.** `controlla_tipografia.py`.
 
 ---
 

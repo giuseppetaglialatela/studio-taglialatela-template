@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 28/12/2026 (uscita a parti di carica.py) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
+Studio Taglialatela · Ultima modifica: 28/12/2026 (controlla_b15.py) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
 
 Questo file resta SEMPRE attivo (la sezione 9 solo in manutenzione). Il resto
 si carica per fase dal router (sezione 4).
@@ -196,6 +196,7 @@ Base raw:
 | — | `controlla_passi.py` | Strumento: confronta i passi trascritti nel registro con il PDF della fonte (governato da ME, B11) | MB, ME |
 | — | `controlla_ricalco.py` | Strumento: brani identici fra un testo, le sue fonti in italiano e gli altri testi dell'autore (governato da ME, B14) | ME |
 | — | `controlla_cifre.py` | Strumento: cifre diverse in frasi simili, dentro un testo e fra i testi di una serie (governato da ME, B12) | ME |
+| — | `controlla_b15.py` | Strumento: ferma una tabella B15 incompleta o generica (governato da ME, B15) | ME |
 | — | `carica.py` | Strumento: salva in parti le sole sezioni dei moduli che servono alla fase (governato da MA sezione 4) | — |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
@@ -221,10 +222,10 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 71.800 |
-| B | PASSI 6-7: buchi e stesura | 64.300 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 99.600 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 55.100 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 72.300 |
+| B | PASSI 6-7: buchi e stesura | 65.100 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 99.900 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 55.200 |
 | M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello

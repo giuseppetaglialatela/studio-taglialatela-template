@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 28/12/2026 (B15) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 28/12/2026 (B11, B15) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -134,9 +134,8 @@ una fonte, anche senza numeri.
 *Come si esegue*:
 1. `estrai_frasi.py` elenca tutte le frasi del testo finito e segnala quelle con
    cifre, quantità o parole assolute; alle frasi che aprono con un rimando («ne»,
-   «ciò», «questi pazienti») antepone la precedente tra parentesi quadre. Una riga si toglie solo se non afferma
-   nulla che dipenda da una fonte (scene, giudizi dichiarati come propri,
-   raccordi), e si dichiara quante se ne sono tolte;
+   «ciò», «questi pazienti») antepone la precedente tra parentesi quadre. Si tolgono solo i
+   titoli: raccordi e giudizi restano, senza passo, e li classifica il revisore;
 2. si compilano fonte, pagina, studio e passo. Il passo si prende riaprendo la
    fonte, mai dal testo da controllare, e deve coprire **ogni** parte della
    frase, compresi dose, gruppo e grandezza misurata. Se la stesura ha seguito
@@ -155,29 +154,23 @@ una fonte, anche senza numeri.
 5. ogni difetto si corregge, oppure l'autore conferma la frase e scrive perché.
    Un **errore** si conferma solo dopo aver riletto la fonte;
 6. le frasi corrette si rigiudicano, solo quelle, finché un giro non produce
-   correzioni. Fatto (18/12/2026): la seconda passata ha trovato 2 errori nati
+   correzioni. Se cambia un consiglio, la sua riga B15 si rifà dalla fonte; se il testo
+   sfora, un contenuto di sicurezza si toglie solo con il sì dell'autore. Fatto (18/12/2026): la seconda passata ha trovato 2 errori nati
    dalle correzioni della prima.
 
-Formula nel verdetto: `B11 — 34 frasi controllate (6 tolte), 3 da rivedere (1
+Formula nel verdetto: `B11 — 34 frasi controllate (6 raccordi), 3 da rivedere (1
 errore), 2 non coperte: 1 passo completato, 1 difetto; tutte sanate`.
 Se la fonte non è disponibile, la frase risulta **non controllata**, non superata.
 
 *Il fatto che lo produce*: nei dossier tirzepatide, già impaginati per la
 stampa, un totale di partecipanti era attribuito ai soli trattati e un andamento
 era esteso a un parametro che non lo seguiva.
-*Il fatto che produce i passi 1, 3 e 4* (17/12/2026): alla prima prova su un
-testo reale 5 segnalazioni su 7 erano passi incompleti, non difetti del testo, e
-la scelta delle frasi era discrezionale. Nella seconda prova dello stesso giorno
-l'estrattore cercava solo cifre e parole assolute e ha mancato 5 frasi su 11, di
-cui 3 delle 4 poi contestate: da qui l'elenco completo.
-*Affidabilità misurata*: 17 difetti inseriti su 17 (16/12/2026) e 4 su 4
-(17/12/2026, versione del 16/12, una esecuzione), con almeno 2 difetti reali
-sfuggiti. Versione del 17/12, due esecuzioni su 29 frasi: trovati in entrambe
-tutti i 14 errori reali presi dal registro, 1 inserito e 2 passi tagliati;
-giudizio uguale in 27 frasi su 29; su 12 frasi corrette, 1 segnalata nella prima e
-3 nella seconda. Limiti: frasi riscritte una per una a partire dal registro,
-quindi più nette che in un capoverso; isolamento parziale. I ritocchi successivi
-(gravità, studio nominato) non sono stati riprovati.
+*Il fatto che produce i passi 1, 3 e 4* (17/12/2026): 5 segnalazioni su 7
+erano passi incompleti; cercando solo cifre e parole assolute l'estrattore ha mancato 5
+frasi su 11: da qui l'elenco completo.
+*Affidabilità misurata* (17/12/2026): due esecuzioni su 29 frasi, 17 difetti su 17 in
+entrambe; su 12 frasi corrette, 1 e 3 segnalate a torto. Almeno 2 difetti reali sfuggiti il
+16/12. Limiti: frasi più nette che in un capoverso; isolamento parziale. Versioni successive da riprovare.
 I risultati stanno qui e non nel file del verificatore, che non deve sapere
 quanti difetti aspettarsi.
 *Cosa non copre*: un passo trascritto male o scelto male. Le fonti portanti le
@@ -202,9 +195,7 @@ giuste.
 *Il fatto che lo produce*: un dossier definiva «unica» una scala di apporto
 proteico mentre due testi della stessa serie ne citavano una seconda; un altro
 univa in una frase due percentuali di analisi diverse dello stesso studio.
-Il 27/12/2026, su una serie di testi già collaudati, restavano tre differenze: 13,5% e
-16,6% per lo stesso esito, 7 e 14 giorni per lo stesso lassativo, 95 e 97 g per la
-stessa giornata. Il primo passaggio ne trova una, il secondo tutte e tre.
+Il 27/12/2026, su una serie di testi già collaudati, restavano tre differenze. Il primo passaggio ne trova una, il secondo tutte e tre.
 
 **B13 — Controllo tipografico** · *R47, aggiunto il 17/12/2026*
 `python3 controlla_tipografia.py testo.md --fonti fonti.csv` sul corpo, prima di
@@ -219,9 +210,7 @@ dell'autore. Lo strumento non giudica il significato.
 T5 elenca prima persona e parlato: contano solo se il registro approvato è impersonale.
 
 *Il fatto che lo produce*: l'articolo sugli IPP, già approvato e passato dal
-revisore, stampava «Note 1 e 48.3». Sui cinque articoli scritti fino al
-17/12/2026 lo strumento ha trovato 5 richiami attaccati a una cifra; su un testo
-con 5 difetti inseriti li ha trovati tutti, senza falsi allarmi.
+revisore, stampava «Note 1 e 48.3».
 
 **B14 — Ricalco** · *aggiunto il 27/12/2026, decisione dell'autore*
 `python3 controlla_ricalco.py testo.md …`, in due passate:
@@ -251,9 +240,12 @@ Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
    l'effetto del consiglio riuscito: correggere gli orari di assunzione, per esempio, può
    portare a una dose eccessiva. La colonna sull'autorizzazione vale per i farmaci;
 4. le caselle si riempiono partendo dalla **fonte** (RCP, nota AIFA o EMA, linea guida),
-   non dal testo né a memoria; poi si guarda se il testo lo dice. La scheda tecnica (RCP)
-   in PDF la fornisce l'autore: se manca, la casella è «non controllata», mai «superata»;
-5. una casella che la fonte riempie e il testo no è un'**omissione**. «Non pertinente» si
+   non dal testo né a memoria; poi si guarda se il testo lo dice. Le fonti
+   arrivano allegate, in PDF o in `fonti_consigli.md`: se mancano ci si ferma e si chiedono,
+   senza sostituirle con il web o con copie di terzi. Se si prosegue, le righe senza fonte
+   sono «non controllate» e B15 non è superato;
+5. una casella che la fonte riempie e il testo no è un'**omissione**; lo è anche un elenco di
+   eccezioni riportato in parte come se fosse intero. «Non pertinente» si
    scrive e si motiva in poche parole;
 6. si integra ciò che cambia il comportamento del lettore: controindicazioni, limiti di
    età, dose massima, segni d'allarme. Il resto può rimandare all'RCP. Il testo non deve
@@ -273,8 +265,9 @@ Senza numeri il controllo risulta non eseguito. Se il testo non dà consigli:
 
 *Il fatto che lo produce*: in un testo ECM di terzi del 2021, 8 rilievi gravi su 11 erano
 omissioni e nessuna regola le cercava. In un articolo del motore, 28/12/2026: 14
-consigli, 5 omissioni, 2 gravi; le frasi presenti corrispondevano alla scheda. Le
-domande su popolazione e su che cosa può andare storto nascono da lì.
+consigli, 5 omissioni, 2 gravi; le frasi presenti corrispondevano alla scheda. Nella
+prova successiva, 21 consigli: tabella compilata dopo il testo, revisione e correzione
+senza PDF, almeno 2 omissioni gravi.
 *Affidabilità*: non misurata. Chi ha fatto la prova ha scritto anche la regola.
 
 **Punto cieco del revisore** *(27/12/2026)*. Una frase vera può reggere una conclusione
@@ -360,11 +353,9 @@ I quattro rilievi (CV sotto 0,45, nessun capoverso corto, nessuna frase corta,
 escursione stretta fra le frasi) li stampa `conta.py --battute` nella riga Q10; le
 soglie stanno nello script.
 
-**Perché non diventerà mai bloccante.** Un indice di dispersione non produce una
-voce: intercetta un testo piatto. Un testo che insegue il CV inserendo frasi
+**Perché non diventerà mai bloccante.** Un testo che insegue il CV inserendo frasi
 brevi a comando è peggiore di un testo regolare e sincero, e renderlo bloccante
-produrrebbe esattamente quello. L'irregolarità non si fabbrica, si controlla
-(MA sezione 8.3).
+produrrebbe esattamente quello.
 
 Quattro rilievi su quattro significano una cosa sola, e va scritta nel verdetto:
 **il testo va riletto ad alta voce da una persona**, che è il controllo che

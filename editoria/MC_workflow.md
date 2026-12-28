@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 28/12/2026 (B15 in 7.2) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 28/12/2026 (giri 5a-5c) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -21,17 +21,23 @@ i punti in cui ci si ferma.
 | Giro | Chi | Che cosa |
 |---|---|---|
 | 0 | Autore | Tema, testata, PDF delle fonti portanti: un solo messaggio |
-| 1 | Motore | PASSI 0-5. Consegna in un solo messaggio obiettivi, scaletta e **saggio di prosa** |
+| 1 | Motore | PASSI 0-5. Consegna in un solo messaggio obiettivi, scaletta, **saggio di prosa** e tabella B15 dei consigli previsti, con l'esito di `controlla_b15.py` |
 | 2 | Autore | Approva il saggio o dice che cosa non va. Bastano due minuti, ma senza il sì non si scrive |
 | 3 | Motore | PASSI 6-8 senza fermarsi. Consegna bozza e punti dubbi |
 | 4 | Autore | Prima rilettura: registro, esperienza propria, giudizi |
-| 5 | Revisore | B11 frase-fonte. Il motore corregge gli errori e li elenca, prima e dopo |
+| 5 | Revisori, poi motore | **5a** B11, frase-fonte. **5b** B15, omissioni. **5c** il motore corregge ed elenca, prima e dopo. Tre chat: 5a e 5b fuori dal progetto |
 | 6 | Autore | Rilegge le correzioni, poi il testo intero una volta ad alta voce; poi invio |
 
 - **Prima i PDF, poi la scrittura.** Il giro 3 non parte senza il testo integrale delle
-  fonti portanti, cioè quelle da cui dipende un consiglio pratico. Le altre possono
+  fonti portanti, cioè quelle da cui dipende un consiglio pratico, né finché
+  `controlla_b15.py` ferma la tabella. Le altre possono
   restare in abstract, dichiarate. Fatto (27/12/2026): l'articolo su tirzepatide e
   semaglutide, scritto su estratti, conteneva quattro errori che il PDF ha smentito.
+- **Senza fonti non c'è verdetto.** Al giro 3 il motore prepara `fonti_consigli.md`: testo
+  estratto dai PDF, con le pagine; per i medicinali i paragrafi 4.1-4.9 interi, per le
+  linee guida le raccomandazioni intere; in testa, i documenti e le parti escluse. Lo salva
+  nel progetto, mai nel repository, e lo consegna all'autore, che lo allega al 5b. Il 5c lo
+  apre per prima cosa: se manca si ferma e lo chiede.
 - Per il resto il motore si ferma solo se una scelta clinica non ha un'opzione prudente
   evidente.
 - **Se il tempo non basta** si sacrifica la forma (uniformità delle note, rifiniture),
@@ -108,13 +114,8 @@ Sotto quella soglia ci sono due rimedi, in quest'ordine:
 1. ridurre il numero di obiettivi strumentali
 2. **scindere in due pezzi**, portando il materiale strumentale nel secondo
 
-La scissione è la soluzione adottata nel caso reale: la sostanza è passata dal 44%
-all'81%.
-
 **Prova del lettore.** La prima informazione concreta e usabile compare **entro
-il primo 15% del testo**. Nella versione difettosa la prima associazione
-specifica arrivava al 16%, dopo due sezioni di inquadramento; nella versione
-corretta alla terza riga. È il controllo più veloce da fare e il più vicino a
+il primo 15% del testo**. È il controllo più veloce da fare e il più vicino a
 come il testo verrà letto davvero.
 
 **Questo passo si chiude con l'approvazione dell'autore**, che riguarda gli
@@ -284,14 +285,13 @@ contesto normativo, se serve, **chiude** il pezzo spiegando perché quel problem
 sfugge — non lo apre chiedendo pazienza al lettore.
 
 **Saggio di prosa** *(R44, 17/12/2026)*. Con lo scheletro si presentano un
-capoverso di apertura e uno tecnico, circa 800 battute, nel tono definitivo. Se la
+capoverso di apertura e uno del corpo con un elenco o un confronto, circa 800 battute, nel tono definitivo. Se la
 scheda di testata indica un testo modello di tono, si scrivono dopo averlo riletto.
 Il modello è uno per committente e non è mai un testo di Claude: imitarlo
 rinforzerebbe la voce di Claude invece di correggerla. Se manca, vale il riferimento
 indicato in 7.2. Si approvano insieme. *Il fatto che lo produce*: l'articolo sul PDRN è stato scritto
 in tono divulgativo, contro il registro di 7.2, e nessun controllo l'ha fermato.
-L'autore l'ha visto alla quarta versione: nella riscrittura sono rimaste uguali 3
-frasi su 89, e i due giri del revisore (B11) già fatti non valevano più.
+L'autore l'ha visto alla quarta versione, dopo due giri del revisore (B11).
 
 **Questo passo si chiude con l'approvazione dell'autore**, che riguarda scheletro
 e saggio insieme.
@@ -350,14 +350,9 @@ la grandezza che il bilancio di destinazione misura (PASSO 1.1, ME Q9).
 biografica, occhiello, sommario, didascalia, abstract — che ha un limite proprio
 in MD.
 
-Il fatto che ha prodotto la regola: il 17/08 tre varianti di nota biografica sono
-state scritte prima di rileggere il limite in MD FORMATO 2. **Tutte e tre sforavano.**
-
 Ordine obbligatorio, in tre mosse: si apre MD e si legge il limite operativo
 dell'elemento → si scrivono le alternative dentro quel numero → si misura. Una
-variante fuori vincolo non è una variante: è lavoro da rifare, e presentata
-insieme alle altre sposta il giudizio su quale sia la migliore invece che su
-quale sia ammissibile.
+variante fuori vincolo è lavoro da rifare (17/08: tre note biografiche su tre).
 
 ### 7.2 Regole di stesura
 
@@ -366,9 +361,7 @@ quale sia ammissibile.
   un numero o un consiglio pratico si copia subito in `passi_fonte.md`, nella
   cartella della commessa, la riga dell'elenco B11: frase, fonte, pagina, studio,
   passo letterale. Il passo va anche nel registro, campo `riscontro_verbatim` (MB
-  sezione 3), così serve ai lavori successivi. Se il passo non c'è, la frase non si scrive. *Il fatto che lo
-  produce*: al collaudo del 17/12/2026 i passi raccolti a testo finito erano
-  incompleti in 5 segnalazioni su 7. All'autore arrivano solo gli errori che
+  sezione 3), così serve ai lavori successivi. Se il passo non c'è, la frase non si scrive. All'autore arrivano solo gli errori che
   cambiano un consiglio pratico e i casi che la fonte non risolve
 - **Prima di scrivere un consiglio si compila la sua riga di B15** *(28/12/2026)*: chi non
   può (età, gravidanza e allattamento, malattie, interazioni); dose e durata massima; che
@@ -377,6 +370,11 @@ quale sia ammissibile.
   fonte. Controindicazioni, limiti e invio al medico entrano nella prima stesura, non
   nella correzione. Il testo dichiara a chi si rivolge. Senza la scheda tecnica in PDF,
   che fornisce l'autore, la casella è «non controllata»
+- **La delimitazione toglie un argomento, mai l'eccezione a un consiglio dato**: chi scrive
+  «non sospendere» scrive anche quando va sospeso. Un elenco di controindicazioni o
+  eccezioni si riporta intero, o si scrive «per esempio». Se un sintomo compare con due
+  urgenze si dice come distinguere; se non si può, vale la più alta. Una dose citata per un
+  danno si accompagna a quella indicata
 - **La stesura procede una sezione alla volta**, avendo davanti le sole fonti
   mappate su quella sezione al PASSO 5 e il loro `conflitto_dichiarato`. Non si
   genera il corpo intero in un blocco unico. Il motivo è documentato dalla
@@ -419,7 +417,8 @@ Quello che si direbbe a un collega al banco non è quello che si firma su una ri
 | «il caffè però non lo nomina» | «non riporta indicazioni specifiche sul caffè» |
 
 - **Niente** «noi», condizionali in prima persona («darei», «non ci farei affidamento»),
-  colloquialismi. La firma in tre mosse (MA 8.1) resta, con «a giudizio di chi scrive».
+  colloquialismi. La firma in tre mosse (MA 8.1) resta, con «a giudizio di chi
+  scrive» al massimo due volte.
 - **Un ragionamento per capoverso**: situazione, fonti, conseguenza. I legami reggono la
   logica (mentre, tuttavia, poiché, pertanto); «inoltre» solo se aggiunge davvero.
 - **Un periodo può essere lungo** se il legame lo richiede. Non si spezza per l'indice.
@@ -430,12 +429,12 @@ Quello che si direbbe a un collega al banco non è quello che si firma su una ri
 - **Riferimento**: un testo il cui registro è stato approvato dall'autore per lo stesso
   genere. Se lo ha scritto Claude, vale per il registro e non come modello di stile. Il
   campione di voce dell'autore serve per l'ordine del discorso, non per il lessico.
-- **Dopo una riscrittura** si confrontano i numeri con la versione precedente. Leggibilità
+- **Dopo una riscrittura** si confrontano i numeri e si riscontrano sulla fonte le frasi
+  cambiate, raccordi compresi (`estrai_frasi.py --prima vecchio.md`). Leggibilità
   e Q10 segnalano, non decidono.
 
 *Il fatto che lo produce*: la prima bozza di un articolo, scritta con «la voce
-dell'autore», è stata bocciata per intero pur avendo un indice di leggibilità più alto
-(Gulpease 59 contro 55). La riscrittura impersonale è stata approvata.
+dell'autore», è stata bocciata per intero pur avendo un indice di leggibilità più alto. La riscrittura impersonale è stata approvata.
 
 **Applicabilità**: ogni sezione tecnica si chiude con l'implicazione operativa
 al banco. Agenas chiede competenze aderenti alle situazioni lavorative reali —
