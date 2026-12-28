@@ -251,8 +251,48 @@ def file_non_adatti():
 
 @caso("Stesso collaudo: la fase C richiamava MC 1.1 e 7.2 senza caricarle")
 def carica_sottosezioni():
-    _, out = esegui("carica.py", "C", "--formato", "2")
+    _, out = esegui("carica.py", "C", "--formato", "2", "--stampa")
     assert "### 1.1 " in out and "### 7.2 " in out, out[-400:]
+
+
+@caso("28/12/2026: carica.py C stampava 98.440 byte e lo schermo li troncava: uscita a parti")
+def carica_parti():
+    cart = os.path.join(TMP, "parti")
+    os.makedirs(cart)
+    vecchia = os.path.join(cart, "fase_X_9.md")
+    open(vecchia, "w").close()
+    for fase in "ABCFM":
+        cod, intero = esegui("carica.py", fase, "--formato", "1", "--stampa")
+        assert cod == 0, intero[-300:]
+        corpo = intero[:intero.rindex("\n" + "=" * 70)]
+        cod, out = esegui("carica.py", fase, "--formato", "1", "--cartella", cart)
+        assert cod == 0 and "Leggi TUTTE le parti prima di cominciare e dichiara quante ne hai lette" in out, out
+        assert len(out.encode()) < 5000, f"fase {fase}: uscita a schermo di {len(out.encode())} byte"
+        assert not os.path.exists(vecchia), "parti di un caricamento precedente non tolte"
+        nomi = sorted(os.listdir(cart), key=lambda n: int(n[:-3].rsplit("_", 1)[1]))
+        assert all(n.startswith(f"fase_{fase}_") and n in out for n in nomi), nomi
+        parti = [open(os.path.join(cart, n), "rb").read() for n in nomi]
+        assert b"".join(parti) == corpo.encode(), f"fase {fase}: le parti non ricompongono il testo"
+        assert max(map(len, parti)) <= 25000, f"fase {fase}: parte oltre 25.000 byte"
+
+
+@caso("28/12/2026: il taglio di una sezione troppo lunga non cade dentro una tabella o un blocco di codice")
+def carica_taglio():
+    sys.path.insert(0, QUI)
+    sys.dont_write_bytecode = True
+    from carica import dividi
+    tab = "| a | b |\n|---|---|\n" + "| x | y |\n" * 40
+    cod = "```\nuno\n\ndue\n```\n"
+    testo = "## S\n\n" + ("Capoverso di prova.\n\n" * 10 + tab + "\n" + cod + "\n") * 3
+    parti = dividi([("S", testo)], 700)
+    assert len(parti) > 1 and "".join(x for _, x in parti) == testo
+    assert all(len(x.encode()) <= 700 and x.count("```") % 2 == 0 for _, x in parti)
+    assert sum(tab in x for _, x in parti) == 3, "tabella spezzata"
+    try:
+        dividi([("S", tab)], 100)
+    except ValueError:
+        return
+    raise AssertionError("una tabella più lunga del limite va segnalata, non spezzata")
 
 
 @caso("Dossier 3, 27/12/2026: 18 parole identiche alla scheda di Mounjaro sull'aspirazione in anestesia")

@@ -199,7 +199,7 @@ Base raw:
 | — | `controlla_passi.py` | Strumento: confronta i passi trascritti nel registro con il PDF della fonte (governato da ME, B11) | MB, ME |
 | — | `controlla_ricalco.py` | Strumento: brani identici fra un testo, le sue fonti in italiano e gli altri testi dell'autore (governato da ME, B14) | ME |
 | — | `controlla_cifre.py` | Strumento: cifre diverse in frasi simili, dentro un testo e fra i testi di una serie (governato da ME, B12) | ME |
-| — | `carica.py` | Strumento: stampa le sole sezioni dei moduli che servono alla fase (governato da MA sezione 4) | — |
+| — | `carica.py` | Strumento: salva in parti le sole sezioni dei moduli che servono alla fase (governato da MA sezione 4) | — |
 | — | `verificatore_fonti.md` | Istruzioni per il giudizio isolato frase-fonte (governato da ME, B11) | ME |
 
 **Nel repository sta solo il motore** *(R46, 17/12/2026; sostituisce la regola del
@@ -231,19 +231,19 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 | F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 56.400 |
 | M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
 
-Prima, con il routing per compito, ogni chat di un articolo caricava MA, MB, MC e
-MD interi (100.300 byte), più ME alla consegna (117.900).
-
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
 di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o
 monografia):
 ```
 rm -rf /tmp/ed && git clone --depth 1 -q https://github.com/giuseppetaglialatela/studio-taglialatela-template /tmp/ed && cd /tmp/ed/editoria && python3 carica.py A --formato 2
 ```
+Il testo va in parti da massimo 25.000 byte in `/tmp/editoria_fase/`; a schermo esce
+solo l'elenco *(28/12/2026: stampato intero veniva troncato)*. **Si leggono tutte, una
+per volta, prima di cominciare, e si dichiara quante se ne sono lette.**
 La copia resta in `/tmp/ed/editoria` con gli strumenti (`conta.py` e gli altri).
 Se il comando fallisce, o `carica.py` si ferma perché la mappa non corrisponde ai
 moduli, si dichiara e ci si ferma: non si procede a memoria su un modulo non
-letto. In fondo l'output elenca le sezioni non caricate: se un testo caricato
+letto. L'elenco riporta anche le sezioni non caricate: se un testo caricato
 rimanda a una di queste, la si carica da sola (`python3 carica.py --sezione MB 10`)
 invece di dedurne il contenuto. Se la piattaforma blocca il comando, si chiede
 all'autore l'autorizzazione esplicita: il blocco non si aggira con altri comandi

@@ -116,18 +116,6 @@ punti da sciogliere prima di applicare. **Non applicati.** Base: commit `2a38d36
 pagine, 293 frasi, nessuna con fonte): 11 rilievi clinici gravi, 8 dei quali omissioni;
 uno solo trovato da uno strumento.
 
-### A20 · carica.py — uscita a parti
-**Modifica.** Salvare il testo in parti da massimo 25.000 byte in `/tmp/editoria_fase/`,
-a schermo solo l'elenco; `--stampa` conserva il comportamento attuale. Aggiornare MA 4.
-
-**Fatto (28/12/2026).** `carica.py C --formato 1` stampa 98.440 byte e lo schermo li
-tronca. Misurate anche le altre fasi (formato 1): A 73.499, B 65.142, F 57.041, M 133.489.
-Nella stessa sessione un'uscita di 29,9 KB è stata troncata: il difetto riguarda tutte
-le fasi, non solo la C.
-
-**Da sciogliere.** La prova «identico byte per byte» va fatta sul corpo: `--stampa`
-aggiunge in coda la riga dei byte e delle sezioni omesse.
-
 ### A21 · ME — B15, omissioni di sicurezza
 **Modifica.** Nuovo controllo bloccante dopo B14; esempio di verdetto a 15/15.
 

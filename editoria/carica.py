@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""carica.py - stampa le sole sezioni dei moduli che servono a una fase.
+"""carica.py - prepara le sole sezioni dei moduli che servono a una fase.
+
+Le salva in parti da massimo 25.000 byte in /tmp/editoria_fase/ (fase_C_1.md, ...):
+a schermo un testo intero viene troncato e le regole possono non essere lette.
 
 Uso (dalla cartella editoria/):
     python3 carica.py A --formato 2      fase A, articolo per rivista
     python3 carica.py C --formato 5      fase C, dispensa
     python3 carica.py M                  manutenzione: tutto
+    python3 carica.py C --formato 5 --stampa     tutto a schermo, senza parti
+    python3 carica.py C --cartella DIR   parti in un'altra cartella (prove)
     python3 carica.py --sezione MB 10    una sezione sola, quando un testo caricato
                                          rimanda a una sezione non caricata
 
@@ -63,6 +68,8 @@ MAPPA = {
     },
 }
 FASI_CON_FORMATO = "ABC"
+CARTELLA = "/tmp/editoria_fase"
+LIMITE = 25000  # byte per parte
 # sottosezioni che servono anche a fasi in cui il passo intero non si carica
 EXTRA = {"C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
 
@@ -112,8 +119,52 @@ def controlla(cartella):
     return testi, errori
 
 
+def blocchi(testo):
+    """Capoversi con le righe vuote che li seguono; un blocco ``` resta intero."""
+    out, corrente, codice, vuota = [], "", False, False
+    for riga in testo.splitlines(keepends=True):
+        if vuota and riga.strip() and not codice:
+            out.append(corrente)
+            corrente = ""
+        if riga.lstrip().startswith("```"):
+            codice = not codice
+        corrente += riga
+        vuota = not riga.strip()
+    return out + [corrente] if corrente else out
+
+
+def dividi(pezzi, limite=LIMITE):
+    """[(etichetta, testo)] -> [([etichette], testo)] entro il limite di byte.
+
+    Taglia fra una sezione e l'altra; solo una sezione oltre il limite si taglia fra
+    capoversi. Una tabella non ha righe vuote, quindi non si spezza mai."""
+    unita = []
+    for nome, testo in pezzi:
+        if len(testo.encode("utf-8")) <= limite:
+            unita.append((nome, testo))
+        else:
+            unita += [(nome, b) for b in blocchi(testo)]
+    parti = []
+    for nome, testo in unita:
+        n = len(testo.encode("utf-8"))
+        if n > limite:
+            raise ValueError(f"{nome}: un blocco di {n} byte supera il limite di {limite}")
+        if not parti or len(parti[-1][1].encode("utf-8")) + n > limite:
+            parti.append(([], ""))
+        nomi, corpo = parti[-1]
+        if nome not in nomi:
+            nomi.append(nome)
+        parti[-1] = (nomi, corpo + testo)
+    return parti
+
+
 def main(argv):
     cartella = Path(__file__).resolve().parent
+    uscita = Path(argv[argv.index("--cartella") + 1] if "--cartella" in argv else CARTELLA)
+    if argv and argv[0].upper() in TUTTE and "--stampa" not in argv:
+        # prima di ogni controllo: se il caricamento si ferma, non restano parti vecchie
+        for f in uscita.glob("fase_*.md"):
+            f.unlink()
     testi, errori = controlla(cartella)
     if errori:
         print("CARICAMENTO FERMATO: la mappa delle fasi non corrisponde ai moduli.")
@@ -150,7 +201,7 @@ def main(argv):
     for mod in MODULI:
         for titolo, testo in testi[mod]:
             if not titolo:
-                stampato.append(testo)
+                stampato.append((f"{mod} intestazione", testo))
                 continue
             k = chiave(mod, titolo)
             fasi = MAPPA[mod][k]
@@ -160,7 +211,7 @@ def main(argv):
             else:
                 dentro = fase in fasi
             if dentro:
-                stampato.append(testo)
+                stampato.append((f"{mod} {k}", testo))
             else:
                 omesse.append(f"{mod} {k}")
     for mod, inizio in EXTRA.get(fase, []):
@@ -169,16 +220,32 @@ def main(argv):
         if m is None:
             print(f"CARICAMENTO FERMATO: {mod} non ha la sottosezione '{inizio}'.")
             return 1
-        stampato.append(m.group(0))
-    corpo = "".join(stampato)
-    print(corpo)
-    print("=" * 70)
-    print(f"Fase {fase}" + (f", formato {formato}" if formato else "")
-          + f": {len(corpo.encode('utf-8'))} byte caricati.")
+        stampato.append((f"{mod} {inizio.lstrip('# ')}", m.group(0)))
+    corpo = "".join(testo for _, testo in stampato)
+    riepilogo = (f"Fase {fase}" + (f", formato {formato}" if formato else "")
+                 + f": {len(corpo.encode('utf-8'))} byte caricati")
+    if "--stampa" in argv:
+        print(corpo)
+        print("=" * 70)
+        print(riepilogo + ".")
+    else:
+        try:
+            parti = dividi(stampato)
+        except ValueError as e:
+            print(f"CARICAMENTO FERMATO: {e}.")
+            return 1
+        uscita.mkdir(parents=True, exist_ok=True)
+        print(f"{riepilogo} in {len(parti)} parti.")
+        for i, (nomi, testo) in enumerate(parti, 1):
+            f = uscita / f"fase_{fase}_{i}.md"
+            f.write_bytes(testo.encode("utf-8"))
+            print(f"{f}  {len(testo.encode('utf-8'))} byte: " + ", ".join(nomi))
     if omesse:
         print("Sezioni non caricate: " + ", ".join(omesse) + ".")
         print("Se un testo caricato rimanda a una di queste: "
               "python3 carica.py --sezione <modulo> <chiave>, es. --sezione MB 10.")
+    if "--stampa" not in argv:
+        print(f"Leggi TUTTE le parti prima di cominciare e dichiara quante ne hai lette ({len(parti)}).")
     return 0
 
 
