@@ -225,7 +225,7 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 | B | PASSI 6-7: buchi e stesura | 64.300 |
 | C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 99.600 |
 | F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 55.100 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.100 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
 di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o
@@ -492,7 +492,7 @@ leggere un file si usa il raw.
 tracking` è stato registrato regolarmente alle 07:07 e il file compariva
 nell'albero, ma **il file era vuoto**: il contenuto non era stato incollato prima
 del commit e l'editor non ha segnalato nulla. Su un blob vuoto il raw risponde
-**404**, non 200 con zero byte, e a prima lettura sembra un ritardo di CDN. Dopo
+**404**, non 200 con zero byte, e sembra un ritardo di CDN. Dopo
 ogni creazione o modifica da editor si verifica quindi il **contenuto** —
 dimensione e md5 sul raw — non la presenza del commit.
 
