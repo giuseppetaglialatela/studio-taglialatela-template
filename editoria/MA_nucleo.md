@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 27/12/2026 (percorso articolo, registro per la rivista, apertura libera, formato 6). 18/12/2026 (router per fase con carica.py; caricamenti a mano in sezione 9) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
+Studio Taglialatela · Ultima modifica: 28/12/2026 (uscita a parti di carica.py) · Dipendenze: nessuna · Rilievi R14, R27, R28, R29, R39, R44, R46, A5, A6
 
 Questo file resta SEMPRE attivo (la sezione 9 solo in manutenzione). Il resto
 si carica per fase dal router (sezione 4).
@@ -159,12 +159,9 @@ stima a occhio, e non si dichiara conforme un formato senza aver contato.
 
 Il fatto che ha prodotto la regola: un articolo stimato a 12.300 battute ne
 misurava 16.669, con un errore del 45% scoperto solo eseguendo il conteggio.
-Sono seguite otto iterazioni di taglio, con perdita di controllo su cosa
-sacrificare. Nello stesso lavoro, un testo formalmente ineccepibile — ogni
-sezione mappata su un obiettivo, ogni affermazione con fonte verificata — è
-risultato alla lettura «eccessivamente meccanico»: la misura ha poi mostrato
-che il 56% del corpo era contesto e non sostanza. Nessun controllo formale
-poteva accorgersene, perché il difetto era un numero che nessuno aveva contato.
+Sono seguite otto iterazioni di taglio. Nello stesso lavoro, un testo formalmente
+ineccepibile è risultato alla lettura «eccessivamente meccanico»: il 56% del corpo
+era contesto e non sostanza, un numero che nessuno aveva contato.
 
 Tre conseguenze operative, dettagliate nei moduli:
 - il tetto in battute si assegna **per sezione, prima della stesura**, e il
@@ -209,9 +206,8 @@ di testata, gli strumenti `.py` e `verificatore_fonti.md`. I file di una commess
 testo, pacchetto di consegna, estratti — stanno nei documenti del progetto Claude
 della commessa, mai qui: il repository è pubblico.
 
-Motivo: il 17/12/2026 in `editoria/` c'erano 36 file, 26 dei quali di commessa,
-compresa una dispensa destinata alla vendita. `rilievi_aperti.md` resta in
-**radice**, perché raccoglie i rilievi sul motore e non su una commessa.
+Motivo: il 17/12/2026 in `editoria/` 26 file su 36 erano di commessa.
+`rilievi_aperti.md` resta in **radice**, perché raccoglie i rilievi sul motore e non su una commessa.
 
 **Convenzione sui nomi dei file** *(fissata il 14/08/2026)*
 I nomi dei moduli usano l'**underscore**, mai lo spazio, e sono
@@ -225,11 +221,11 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 73.700 |
-| B | PASSI 6-7: buchi e stesura | 65.300 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 98.700 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 56.400 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.400 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 71.800 |
+| B | PASSI 6-7: buchi e stesura | 64.300 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 99.600 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 55.100 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 133.100 |
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
 di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o
@@ -375,11 +371,9 @@ provider ECM, e non dipende dall'involucro. Nelle schede di testata resta solo
 la riga che dice come la firma si adatta a quella testata.*
 
 **Il fatto che l'ha prodotta.** Su otto pezzi di cinque firme diverse, nessuno
-prende posizione a proprio nome. Tutti espongono: «gli studi mostrano», «la
-letteratura indica», «è fondamentale comprendere». Nessuno scrive che cosa *lui*
-farebbe al banco, con quale grado di fiducia, e a quale condizione cambierebbe
-idea. È lo spazio libero più ampio del campione, e per un farmacista che scrive
-per farmacisti è anche il più naturale da occupare.
+prende posizione a proprio nome. Nessuno scrive che cosa *lui* farebbe al banco, con
+quale grado di fiducia, e a quale condizione cambierebbe idea. È lo spazio libero più
+ampio del campione.
 
 ### 8.1 La formula — tre mosse, mai due
 
@@ -442,11 +436,9 @@ di non poter sostituire.
 *Si carica solo in fase M. Regole nate dai caricamenti a mano dall'editor di
 GitHub (rilievi A5, A6, A11 in attesa, rotta passo 4).*
 
-**Perché l'underscore nei nomi** *(14/08/2026)* — I file erano stati caricati con lo spazio nel nome, e tutti e cinque i
-`curl` di apertura di una sessione hanno risposto 404 perché lo spazio in un URL
-raw va codificato `%20`. Rinominare i file è stata la correzione scelta rispetto
-ad adeguare i router, perché toglie il problema alla radice invece di
-richiedere una codifica corretta a ogni chiamata futura.
+**Perché l'underscore nei nomi** *(14/08/2026)* — Con lo spazio nel nome tutti e cinque
+i `curl` di apertura di una sessione hanno risposto 404: in un URL raw lo spazio va
+codificato `%20`.
 
 **Come si rinomina** *(R14, 15/08/2026)*
 Dall'**editor di GitHub**: si apre il file, si preme la matita, si modifica il
@@ -461,10 +453,8 @@ DATI della cartella (`schede_testata.md`), non solo per i moduli.
 
 **L'albero si legge dal motore, non a schermo** *(R27, 17/08/2026)*
 La **traduzione automatica del browser altera i nomi dei file** nella pagina di
-GitHub: `MC workflow.md` è comparso come «Flusso di lavoro MC.md» e
-`schede testata.md` come «carte testata.md», mentre i nomi con l'underscore
-restavano intatti perché l'underscore li rende una parola sola. Ne è seguita la
-convinzione, sbagliata, che non esistessero due copie dello stesso modulo.
+GitHub: `MC workflow.md` è comparso come «Flusso di lavoro MC.md», mentre i nomi con
+l'underscore restavano intatti.
 Su una convenzione case-sensitive **una verifica visiva non fa stato**. Se una
 schermata va comunque letta a occhio, prima si disattiva la traduzione («Mostra
 originale»).
@@ -483,8 +473,7 @@ intercambiabili e ciascuna prova una cosa sola:
 **L'albero della cartella non prova nulla in nessuna direzione.** Fatto
 (21/08/2026): `rilievi_aperti.md` è stato creato in **radice** anziché in
 `editoria/`, pur essendo stato aperto l'editor su `/new/main/editoria`. La pagina
-dell'albero di `editoria` lo elencava comunque, e su quella lettura errata sono
-stati costruiti tre tentativi falliti di modifica e cancellazione.
+dell'albero di `editoria` lo elencava comunque.
 
 **L'atom conserva la storia di rinomine e spostamenti**, e per questo le voci non
 provano la presenza. Misura del 23/08/2026: cinque voci su
@@ -517,10 +506,8 @@ operazioni, si verifica l'albero, poi si consegna l'altra.
 **Il nome non deve passare dalla scheda del file** *(R29, 17/08/2026)*
 La scheda del file allegato in conversazione **trasforma il nome in un titolo
 leggibile**: `MA_nucleo.md` compare come «MA nucleo» e il download lo salva così.
-Chi carica su GitHub riproduce lo spazio senza accorgersene, il router va in 404
-alla sessione dopo, e la rinomina di recupero è il passaggio che è già fallito
-più volte. Il difetto è nel canale di consegna, non nella convenzione: non si
-corregge dichiarando il nome, si corregge **non facendolo passare di lì**.
+Chi carica su GitHub riproduce lo spazio e il router va in 404. Non si corregge
+dichiarando il nome, si corregge **non facendolo passare di lì**.
 
 Due vie, in quest'ordine:
 

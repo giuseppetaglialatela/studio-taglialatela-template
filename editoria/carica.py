@@ -235,10 +235,11 @@ def main(argv):
             print(f"CARICAMENTO FERMATO: {e}.")
             return 1
         uscita.mkdir(parents=True, exist_ok=True)
-        print(f"{riepilogo} in {len(parti)} parti.")
-        for i, (nomi, testo) in enumerate(parti, 1):
-            f = uscita / f"fase_{fase}_{i}.md"
+        file = [uscita / f"fase_{fase}_{i}.md" for i in range(1, len(parti) + 1)]
+        for f, (_, testo) in zip(file, parti):
             f.write_bytes(testo.encode("utf-8"))
+        print(f"{riepilogo} in {len(parti)} parti.")
+        for f, (nomi, testo) in zip(file, parti):
             print(f"{f}  {len(testo.encode('utf-8'))} byte: " + ", ".join(nomi))
     if omesse:
         print("Sezioni non caricate: " + ", ".join(omesse) + ".")

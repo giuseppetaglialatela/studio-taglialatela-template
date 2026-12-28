@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (PASSO 4 esteso alle affermazioni portanti; testo modello di tono nel saggio di prosa; regole coperte da conta.py tolte; A12, A15, A16 nei PASSI 4, 5 e 8; A1, A7, A8 nei PASSI 1, 5 e 8) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 28/12/2026 (B15 in 7.2) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -89,16 +89,10 @@ lavoro.
 
 ### 1.1 Bilancio di destinazione — controllo aggiunto il 14/08/2026
 
-*Perché esiste.* Un articolo che rispettava ogni controllo formale — ogni
-sezione mappata su un obiettivo, ogni affermazione con fonte verificata, nessun
-aggregatore — è risultato al destinatario «eccessivamente meccanico, e
-l'interazione si evince poco: si evince il contesto». La misura ha poi mostrato
-che il **56% del corpo era contesto** e solo il 44% sostanza.
-
-La causa non era stilistica. Due obiettivi formativi su quattro chiedevano
-contesto («identificare in una lista», «selezionare la fonte»), e il testo ha
-obbedito. **Il motore ha eseguito correttamente una specifica sbagliata**, e
-nessun controllo a valle poteva accorgersene: il difetto era negli obiettivi.
+*Perché esiste.* Nell'articolo di MA principio 8 il **56% del corpo era contesto**
+perché due obiettivi su quattro chiedevano contesto («identificare in una lista»,
+«selezionare la fonte»): il difetto era negli obiettivi, e nessun controllo a valle
+poteva accorgersene.
 
 Prima di approvarli, quindi, ciascun obiettivo si classifica e se ne stima la
 quota di testo.
@@ -114,10 +108,8 @@ Sotto quella soglia ci sono due rimedi, in quest'ordine:
 1. ridurre il numero di obiettivi strumentali
 2. **scindere in due pezzi**, portando il materiale strumentale nel secondo
 
-La scissione è la soluzione adottata nel caso reale, e ha funzionato: la
-sostanza è passata dal 44% all'81%. Non è un ripiego — un obiettivo strumentale
-tagliato via è materiale che serve comunque a qualcuno, semplicemente non a chi
-sta leggendo questo.
+La scissione è la soluzione adottata nel caso reale: la sostanza è passata dal 44%
+all'81%.
 
 **Prova del lettore.** La prima informazione concreta e usabile compare **entro
 il primo 15% del testo**. Nella versione difettosa la prima associazione
@@ -358,11 +350,8 @@ la grandezza che il bilancio di destinazione misura (PASSO 1.1, ME Q9).
 biografica, occhiello, sommario, didascalia, abstract — che ha un limite proprio
 in MD.
 
-Il fatto che ha prodotto la regola: il 17/08 tre varianti di nota biografica
-sono state scritte e misurate, e solo dopo si è riletto MD FORMATO 2, che fissa
-300 battute con limite operativo 285. **Tutte e tre sforavano.** Il limite era
-scritto correttamente nel modulo: il difetto non è stato di misura né di stima,
-è stato di ordine di esecuzione.
+Il fatto che ha prodotto la regola: il 17/08 tre varianti di nota biografica sono
+state scritte prima di rileggere il limite in MD FORMATO 2. **Tutte e tre sforavano.**
 
 Ordine obbligatorio, in tre mosse: si apre MD e si legge il limite operativo
 dell'elemento → si scrivono le alternative dentro quel numero → si misura. Una
@@ -381,6 +370,13 @@ quale sia ammissibile.
   produce*: al collaudo del 17/12/2026 i passi raccolti a testo finito erano
   incompleti in 5 segnalazioni su 7. All'autore arrivano solo gli errori che
   cambiano un consiglio pratico e i casi che la fonte non risolve
+- **Prima di scrivere un consiglio si compila la sua riga di B15** *(28/12/2026)*: chi non
+  può (età, gravidanza e allattamento, malattie, interazioni); dose e durata massima; che
+  cosa può andare storto se il lettore lo segue; quando inviare al medico e con quale
+  urgenza; per i farmaci, autorizzazione in Italia per quell'uso e regime di fornitura;
+  fonte. Controindicazioni, limiti e invio al medico entrano nella prima stesura, non
+  nella correzione. Il testo dichiara a chi si rivolge. Senza la scheda tecnica in PDF,
+  che fornisce l'autore, la casella è «non controllata»
 - **La stesura procede una sezione alla volta**, avendo davanti le sole fonti
   mappate su quella sezione al PASSO 5 e il loro `conflitto_dichiarato`. Non si
   genera il corpo intero in un blocco unico. Il motivo è documentato dalla
@@ -437,10 +433,9 @@ Quello che si direbbe a un collega al banco non è quello che si firma su una ri
 - **Dopo una riscrittura** si confrontano i numeri con la versione precedente. Leggibilità
   e Q10 segnalano, non decidono.
 
-*Il fatto che lo produce*: la regola precedente chiedeva «la voce dell'autore» e ricavava
-il tono da un campione di quattro frasi. La prima bozza sulla levotiroxina, scritta così,
-è stata bocciata per intero; aveva un indice di leggibilità più alto (Gulpease 59)
-dell'articolo precedente (55). La riscrittura impersonale è stata approvata.
+*Il fatto che lo produce*: la prima bozza di un articolo, scritta con «la voce
+dell'autore», è stata bocciata per intero pur avendo un indice di leggibilità più alto
+(Gulpease 59 contro 55). La riscrittura impersonale è stata approvata.
 
 **Applicabilità**: ogni sezione tecnica si chiude con l'implicazione operativa
 al banco. Agenas chiede competenze aderenti alle situazioni lavorative reali —
@@ -451,10 +446,8 @@ sostanzialmente debole.
 
 ## PASSO 8 — Verifica incrociata
 
-Rilettura mirata a cercare le affermazioni prive di `[Fxxx]`. Sono sempre più di
-quanto sembri: le frasi di raccordo tendono a contenere affermazioni tecniche
-non marcate. In un caso reale il controllo ne ha trovate sette, di cui una priva
-di qualsiasi fonte.
+Rilettura mirata a cercare le affermazioni prive di `[Fxxx]`, soprattutto nelle frasi
+di raccordo (ME B1).
 
 Secondo controllo: ogni `OF` è effettivamente coperto dal testo scritto,
 confrontato con il testo approvato degli obiettivi (PASSO 1), non con lo scheletro.

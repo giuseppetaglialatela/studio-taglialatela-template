@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A20-A25 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -85,34 +85,19 @@ state controllate solo su estratti dello strumento web, non sul testo intero.
 
 ---
 
-### A20-A25 · Ordine di lavoro del 28/12/2026
-Testo integrale, con decisioni, prove richieste e compensazione dei byte: progetto
-Claude del motore, `claude/modifiche-motore-editoria-20261228.md`. Qui il fatto e i
-punti da sciogliere prima di applicare. **Non applicati.** Base: commit `2a38d36`.
+### A26 · ME — accettazione di B15
+**Modifica.** Nessuna finché non c'è l'esito: poi l'affidabilità di B15 passa da «non
+misurata» al valore trovato, o il controllo si corregge.
 
-**Fatto comune (28/12/2026).** Prova alla cieca su un testo ECM di terzi del 2021 (34
-pagine, 293 frasi, nessuna con fonte): 11 rilievi clinici gravi, 8 dei quali omissioni;
-uno solo trovato da uno strumento.
+**Fatto (28/12/2026).** B15 è entrato dopo due prove fatte da chi ha scritto anche la
+regola: un testo ECM di terzi del 2021 e un articolo del motore.
 
-### A21 · ME — B15, omissioni di sicurezza
-**Modifica.** Nuovo controllo bloccante dopo B14; esempio di verdetto a 15/15.
+**Prova da fare.** Un testo nuovo, mai visto, con almeno 10 omissioni note scritte prima
+in una chiave a parte; tre esecuzioni in chat separate; soglia 9 su 10 e tutte quelle
+gravi. In più un testo già corretto, per contare i falsi allarmi. I due testi già usati
+non valgono: la regola nasce da quegli errori.
 
-**Fatto.** Quello comune: nessuna regola cercava ciò che manca.
-
-**Da sciogliere.** (1) Il fatto viene da un testo altrui: non è misurato se i testi
-scritti con il motore hanno lo stesso difetto. (2) Gli RCP dal sito AIFA non si leggono
-in automatico (MC PASSO 8): servono i PDF dall'autore. (3) Allineare «COSA IL COLLAUDO
-NON FA». (4) Accettazione: testo nuovo con almeno 10 omissioni note in una chiave a
-parte, tre esecuzioni in chat separate, soglia 9 su 10 e tutte le gravi; più un testo già
-corretto per i falsi allarmi. I testi della prova del 28/12 non valgono.
-
-### A22 · MC — B15 già in stesura
-**Modifica.** Una riga in PASSO 7: la riga di B15 si compila prima di scrivere un consiglio.
-
-**Fatto.** Quello comune. Dipende da A21.
-
-**Da sciogliere.** Il comando `--sezione ME CONTROLLI BLOCCANTI` funziona, ma carica
-14.007 byte in fase B (65.142) per una sola tabella: valutare le voci scritte nella riga.
+**Dove.** ME, B15, riga «Affidabilità».
 
 ---
 

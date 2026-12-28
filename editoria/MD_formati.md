@@ -1,6 +1,6 @@
 # MD — FORMATI DI CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (regole coperte da conta.py tolte, rinvio allo script) · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
+Ultima modifica: 28/12/2026 (nome file d'esempio) · Dipendenze: nessuna (file di dati collegato: `schede_testata.md`) · Rilievi R26, R30, R38, R40, A2, A9, C4
 
 ---
 

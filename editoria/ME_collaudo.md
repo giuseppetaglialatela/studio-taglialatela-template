@@ -1,6 +1,6 @@
 # ME — COLLAUDO PRE-CONSEGNA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 27/12/2026 (formato 6, controllo cifre fra testi, apertura libera). 18/12/2026 (B11 passo 6: si rigiudicano le frasi corrette; regole coperte da conta.py tolte; A13 in B11) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
+Ultima modifica: 28/12/2026 (B15) · Dipendenze: MB, MD, MA · Rilievi R25, R30, R41, R42, R47
 
 ---
 
@@ -37,11 +37,8 @@ Formula nel verdetto: `B1 — 7 non marcate (5 raccordi, 2 aperture di sezione),
 di cui 1 priva di fonte`. Un `B1 superato` senza numeri non dice se il controllo
 ha trovato zero o non è stato fatto.
 
-Perché si registra: la casistica accumulata su più lavori dice **dove** il
-motore perde i marcatori, e quella è l'unica informazione che permette di
-correggere la stesura invece di ripararla ogni volta in collaudo. Finché i punti
-sono sempre gli stessi — raccordi e aperture — la correzione sta in MC PASSO
-7.2, non qui.
+Perché si registra: la casistica dice **dove** il motore perde i marcatori. Finché
+sono raccordi e aperture, la correzione sta in MC PASSO 7.2, non qui.
 
 **B2 — Fonti verificate**
 Ogni fonte citata ha stato `verificata` o `abstract_verificato`. Nessuna
@@ -52,8 +49,7 @@ conclusione generale.
 *Controllo aggiuntivo sulle citazioni*: autori, rivista e anno di ogni voce di
 bibliografia risultano controllati sulla fonte primaria o su PubMed, **mai su un
 riferimento indiretto o su uno snippet di ricerca**. È già accaduto che una
-review venisse attribuita agli autori sbagliati, presi da una citazione di
-seconda mano: nessuna rilettura del proprio testo rivela quell'errore.
+review venisse attribuita agli autori sbagliati.
 
 **B3 — Copertura degli obiettivi**
 Ogni `OF` è coperto da almeno una sezione del testo scritto — non solo dallo
@@ -127,11 +123,8 @@ calcolata affatto. Un «rientra nel formato» senza numero **non passa B10**.
 
 *Perché è bloccante la misura e non la soglia.* Le tre soglie — 65% di sostanza,
 15% per la prima informazione usabile, 15 punti di scostamento dalla stima del
-GATE 1 — nascono da un caso solo e non sono ancora tarate su una serie. Una
-soglia mal calibrata resa bloccante costringerebbe a riscritture non
-giustificate. La misura, invece, o c'è o non c'è: renderla obbligatoria costa
-tre conteggi e restituisce all'autore un numero su cui decidere. Le soglie
-stanno quindi in Q9, e si valuterà se promuoverle dopo tre o quattro lavori.
+GATE 1 — nascono da un caso solo e non sono tarate su una serie. Stanno quindi in Q9,
+e si valuterà se promuoverle dopo tre o quattro lavori.
 
 **B11 — La fonte sostiene la frase** · *R41, aggiunto il 16/12/2026*
 B1 verifica che la fonte ci sia, B9 che la traduzione non esageri. B11 verifica
@@ -237,8 +230,52 @@ con 5 difetti inseriti li ha trovati tutti, senza falsi allarmi.
 2. contro i propri testi già offerti, ceduti o in valutazione, tesi e pubblicati compresi. Se il
    diritto è ceduto, i brani si riscrivono; se il testo è solo in valutazione, si dichiara.
 *Il fatto che lo produce*: più testi dello stesso autore sullo stesso farmaco ripetono
-facilmente gli stessi brani, e possono andare a committenti diversi.
-Nel motore non c'era alcun controllo.
+gli stessi brani, e possono andare a committenti diversi.
+
+**B15 — Omissioni di sicurezza** · *aggiunto il 28/12/2026*
+Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
+
+*Come si esegue*:
+1. **a chi si rivolge il testo** (adulti, bambini, gravidanza)? È dichiarato? Se no, è
+   un'omissione;
+2. si elencano tutti i consigli: ogni farmaco, integratore, dispositivo o sintomo su cui
+   il lettore è invitato a fare qualcosa. Si dichiara quanti sono. Un prodotto solo
+   nominato non conta;
+3. per ogni consiglio si compila una riga:
+
+| Consiglio | Chi non può | Dose e durata massima | Se il lettore lo segue, che cosa può andare storto | Quando inviare al medico, e con quale urgenza | Autorizzato in Italia per quell'uso, regime di fornitura | Fonte |
+|---|---|---|---|---|---|---|
+
+   «Chi non può» comprende età, gravidanza e allattamento, malattie, interazioni. Dose e
+   durata si compilano se il testo dà una posologia. «Che cosa può andare storto» guarda
+   l'effetto del consiglio riuscito: correggere gli orari di assunzione, per esempio, può
+   portare a una dose eccessiva. La colonna sull'autorizzazione vale per i farmaci;
+4. le caselle si riempiono partendo dalla **fonte** (RCP, nota AIFA o EMA, linea guida),
+   non dal testo né a memoria; poi si guarda se il testo lo dice. La scheda tecnica (RCP)
+   in PDF la fornisce l'autore: se manca, la casella è «non controllata», mai «superata»;
+5. una casella che la fonte riempie e il testo no è un'**omissione**. «Non pertinente» si
+   scrive e si motiva in poche parole;
+6. si integra ciò che cambia il comportamento del lettore: controindicazioni, limiti di
+   età, dose massima, segni d'allarme. Il resto può rimandare all'RCP. Il testo non deve
+   diventare un foglio illustrativo.
+
+In stesura la riga la compila chi scrive (MC 7.2). Al collaudo la tabella si rifà da
+capo, in una chat separata: la compila chi non ha scritto il testo.
+
+*Gravità e fonte*: un rilievo **blocca** solo con una fonte primaria aperta. Con una
+fonte debole, indiretta o non aperta si scrive «sospetto, da verificare»: la frase si
+ferma finché non si apre la fonte, ma non si dichiara l'errore.
+
+Formula nel verdetto: `B15 — adulti, dichiarato; 14 consigli, 14 righe compilate, 3
+omissioni gravi sanate, 2 non pertinenti, 1 sospetto da verificare, 0 non controllate`.
+Senza numeri il controllo risulta non eseguito. Se il testo non dà consigli:
+`B15 — non applicabile, 0 consigli`.
+
+*Il fatto che lo produce*: in un testo ECM di terzi del 2021, 8 rilievi gravi su 11 erano
+omissioni e nessuna regola le cercava. In un articolo del motore, 28/12/2026: 14
+consigli, 5 omissioni, 2 gravi; le frasi presenti corrispondevano alla scheda. Le
+domande su popolazione e su che cosa può andare storto nascono da lì.
+*Affidabilità*: non misurata. Chi ha fatto la prova ha scritto anche la regola.
 
 **Punto cieco del revisore** *(27/12/2026)*. Una frase vera può reggere una conclusione
 che la fonte non trae: frase per frase risulta tutto sostenuto. Lo controlla l'autore
@@ -348,7 +385,7 @@ questo collaudo dichiara di non poter sostituire.
 
 ```
 COLLAUDO — [nome del lavoro]
-Bloccanti: 14/14 superati
+Bloccanti: 15/15 superati
 Misure (B10): corpo 11.240 battute (corpo, spazi inclusi, marcatori esclusi)
               sostanza 81% / strumentale 19%
               prima informazione usabile al 2%
@@ -356,6 +393,8 @@ Bloccanti (dettaglio): B1 — 7 non marcate (5 raccordi, 2 aperture),
                             di cui 1 priva di fonte, tutte sanate
                        B11 — 34 frasi controllate, 3 da rivedere, 2 non coperte, sanate
                        B12 — 18 cifre ripetute confrontate, 1 corretta
+                       B15 — adulti, dichiarato; 14 consigli, 14 righe, 3 omissioni
+                            gravi sanate, 0 non controllate
 Qualità: 7/10 — rilievi su Q3 (sezione 2.2 senza implicazione operativa),
                 Q5 (margine di formato nullo),
                 Q9 (scostamento +19 punti dalla stima del GATE 1)
@@ -364,8 +403,7 @@ ESITO: consegnabile con rilievi
 ```
 
 Le misure di B10 si riportano **sempre nel verdetto**, anche quando tutto passa:
-sono il dato che rende confrontabili i lavori fra loro e che permetterà, fra
-qualche pezzo, di decidere se le soglie di Q9 vanno promosse a bloccanti.
+rendono confrontabili i lavori fra loro.
 
 Non si scrive un verdetto positivo per controlli non eseguiti. Se un controllo
 non è stato possibile, si dichiara come non eseguito, non come superato.
@@ -376,17 +414,17 @@ non è stato possibile, si dichiara come non eseguito, non come superato.
 
 Non verifica la correttezza scientifica dei contenuti: quella dipende dalla
 qualità delle fonti e dal giudizio dell'autore, e nessuna lista di controllo la
-sostituisce.
+sostituisce. B15 copre una parte sola: ciò che manca, rispetto alla scheda tecnica, nei
+consigli che il testo dà. Non dice se il consiglio è quello giusto, e non vede ciò che
+manca anche nella fonte o nella casella «non controllata».
 
 Il collaudo verifica che il contenuto sia **tracciabile, coerente con gli
 obiettivi e formalmente conforme**. Un contenuto che passa il collaudo può
 comunque essere scientificamente debole se le fonti scelte lo sono.
 
-**E non verifica che si legga.** È il limite emerso con più chiarezza: un
-articolo che aveva superato ogni controllo formale è risultato al destinatario
-«eccessivamente meccanico». B10 e Q9 riducono quel divario misurando una
-proprietà che prima nessuno contava, ma non lo chiudono. La lettura di una
-persona resta il controllo che nessun collaudo sostituisce.
+**E non verifica che si legga** (MA principio 8). B10 e Q9 riducono quel divario, ma
+non lo chiudono. La lettura di una persona resta il controllo che nessun collaudo
+sostituisce.
 
 Questa distinzione va tenuta presente: il collaudo protegge dall'errore
-procedurale, non dall'errore di merito.
+procedurale e, con B15, da alcune omissioni; non dall'errore di merito.

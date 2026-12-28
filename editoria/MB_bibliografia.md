@@ -1,7 +1,6 @@
 # MB — REGISTRO BIBLIOGRAFICO
 Modulo operativo del progetto editoriale e formativo — Studio Taglialatela
-Ultima modifica: 27/12/2026 (campo riscontro_verbatim e controllo dei passi). 18/12/2026 (codice tema T9; sezione 9: odds e OR; 2.3 estesa alle affermazioni portanti; A12: lettura web e PDF, sezione 2.3; A3: stato `inesistente`). 17/12/2026 (registro nel progetto Claude, R46). 19/11/2026 (tema T7 e deroga sulle fonti di settore, sezioni 4 e 5.2;
-nome del file allineato al router: `MB_bibliografia.md`) · Dipendenze: nessuna · Rilievo R34
+Ultima modifica: 28/12/2026 (tabella dei campi) · Dipendenze: nessuna · Rilievo R34
 
 ---
 
