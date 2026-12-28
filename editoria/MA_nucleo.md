@@ -138,7 +138,8 @@ aggiornato al 2019 e va detto. Una linea guida datata si può usare — si dichi
 Non si scrive su un medicinale per conto di chi lo produce o lo distribuisce.
 Per i medicinali soggetti a prescrizione questo configura pubblicità ai sensi
 del D.lgs. 219/2006, e il rischio ricade sull'autore, non solo sul committente.
-Le schede prodotto aziendali non sono fonti: sono materiale promozionale.
+Le schede prodotto aziendali non sono fonti: sono materiale promozionale. Etichetta e
+istruzioni di integratori e dispositivi valgono solo per uso, dosi e avvertenze (ME B15).
 Dove esiste un rapporto economico con un'azienda del settore, va dichiarato nel
 conflitto di interessi.
 
@@ -221,11 +222,11 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 69.500 |
-| B | PASSI 6-7: buchi e stesura | 60.000 |
-| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 92.800 |
-| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 50.000 |
-| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 123.000 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 70.400 |
+| B | PASSI 6-7: buchi e stesura | 60.700 |
+| C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 94.200 |
+| F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 50.100 |
+| M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 124.400 |
 
 **Come si carica** — un solo comando, all'inizio della chat; il formato è quello
 di MD (1 FAD, 2 rivista, 3 manuale, 4 white paper, 5 dispensa, 6 dossier o

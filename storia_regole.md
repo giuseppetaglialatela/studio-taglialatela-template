@@ -217,3 +217,17 @@ questo collaudo dichiara di non poter sostituire.
 ## Rilievi aperti, intestazione con la cronologia
 
 Ultima modifica: 28/12/2026 (audit esterno: A35 precisato, aggiunti B8-B13). 28/12/2026 (aggiunti A35-A37 dalla prova del 28/12; A26 precisato; A27-A34 della proposta applicati o scartati, mai entrati qui). 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente)
+
+## ME B15, prodotto presentato come alternativa (28/12/2026)
+
+In un articolo di prova gli alginati comparivano fra i mezzi per controllare i sintomi, senza
+essere raccomandati. La regola diceva «un prodotto solo nominato non conta»: il revisore li ha
+contati lo stesso, motivando la scelta. Una lettura alla lettera li avrebbe esclusi.
+
+## ME B15 e MC 8.1, integratori e dispositivi (28/12/2026)
+
+Il motore non diceva quali fonti usare per un integratore, e la verifica di validità guardava
+solo articoli, schede tecniche e principi attivi. Il 9/12/2026 è uscito in Gazzetta il
+regolamento UE 2026/2677, che vieta le monacoline da riso rosso fermentato dal 29/12/2026: un
+testo di novembre sarebbe risultato valido. Notizia letta sulla stampa di settore, non
+sull'atto. La ricerca ripetuta prima dell'invio viene da uno stress test esterno.

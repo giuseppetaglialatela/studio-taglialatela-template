@@ -1,6 +1,6 @@
 # MC — WORKFLOW DI STESURA
 Motore di scrittura scientifica — settore farmacia
-Ultima modifica: 28/12/2026 (tagli, PASSO 8.1, un file per revisore) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
+Ultima modifica: 28/12/2026 (tagli, PASSO 8.1, un file per revisore, integratori) · Dipendenze: MB, MD · Rilievi R33, R35, R37, R43, R44, R45
 
 ---
 
@@ -26,7 +26,7 @@ i punti in cui ci si ferma.
 | 3 | Motore | PASSI 6-7 senza fermarsi, con le verifiche di validità già rientrate. Consegna bozza e punti dubbi |
 | 4 | Autore | Prima rilettura: registro, esperienza propria, giudizi |
 | 5 | Revisori, poi motore | **5a** B11, frase-fonte. **5b** B15, omissioni. **5c** il motore fa il PASSO 8, corregge ed elenca, prima e dopo. Tre chat: 5a e 5b in incognito, fuori dal progetto |
-| 6 | Autore | Rilegge le correzioni, poi il testo intero una volta ad alta voce; poi invio |
+| 6 | Autore | Rilegge le correzioni, poi il testo intero una volta ad alta voce. Il motore ripete la ricerca di divieti e avvisi (PASSO 8.1, punto 4); poi invio |
 
 - **Prima i PDF, poi la scrittura.** Il giro 3 non parte senza il testo integrale delle
   fonti portanti, cioè quelle da cui dipende un consiglio pratico, né finché
@@ -36,6 +36,10 @@ i punti in cui ci si ferma.
   estratto dai PDF, con le pagine; per i medicinali i paragrafi 4.1-4.9 interi, per le
   linee guida le raccomandazioni intere; in testa, i documenti e le parti escluse. Lo salva
   nel progetto, mai nel repository. Il 5c lo apre per prima cosa: se manca si ferma.
+- **Nella tabella B15 entra** anche il prodotto presentato come utile, sicuro o alternativa a
+  un altro, pure citando uno studio. Per integratori e dispositivi si chiedono in PDF, e si
+  mettono in `fonti_consigli.md`: etichetta o istruzioni (solo uso, dosi e avvertenze), limiti
+  del Ministero, parere EFSA se esiste, fonte indipendente sulle interazioni (ME B15).
 - **Un solo file per revisore** *(28/12/2026)*. Il motore ne prepara uno per il 5a
   (`verificatore_fonti.md` ed elenco) e uno per il 5b (ME B15 senza affidabilità, testo e
   `fonti_consigli.md`). L'autore lo allega e riporta la risposta. Nel file non c'è la
@@ -454,7 +458,7 @@ si fa **prima del giro 3**: dopo, i revisori lavorerebbero su una scheda superat
 lettore — e non su tutto il registro. Sulle altre il costo supererebbe il
 beneficio.
 
-Tre verifiche, per tipo di fonte:
+Quattro verifiche:
 1. **Articoli**: controllo di ritiro o correzione. **Lo esegue il motore** *(R45,
    17/12/2026)*: pagina PubMed della voce, oppure
    `api.crossref.org/works?filter=updates:<DOI>` con lo strumento di lettura web,
@@ -466,6 +470,9 @@ Tre verifiche, per tipo di fonte:
    si riapre.
 3. **Principi attivi citati**: presenza di Note Informative Importanti
    successive alla consultazione.
+4. **Integratori e dispositivi consigliati**: divieti, limiti nuovi e avvisi di sicurezza.
+   La ricerca la fa il motore, con la data, prima della stesura **e di nuovo prima
+   dell'invio**. Un esito trovato solo sulla stampa si conferma sull'atto ufficiale.
 
 **Le verifiche 2 e 3 sono una consegna manuale, e questo fa parte della regola.** La banca
 dati AIFA è un'applicazione lato client e `salute.gov.it` blocca il fetch

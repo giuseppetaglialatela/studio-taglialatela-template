@@ -210,8 +210,9 @@ Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
 1. **a chi si rivolge il testo** (adulti, bambini, gravidanza)? È dichiarato? Se no, è
    un'omissione;
 2. si elencano tutti i consigli: ogni farmaco, integratore, dispositivo o sintomo su cui
-   il lettore è invitato a fare qualcosa. Si dichiara quanti sono. Un prodotto solo
-   nominato non conta;
+   il lettore è invitato a fare qualcosa. Si dichiara quanti sono. Conta
+   anche il prodotto che il testo presenta come utile, sicuro o alternativa a un altro, pure
+   citando uno studio. Non conta se è solo nominato;
 3. per ogni consiglio si compila una riga:
 
 | Consiglio | Chi non può | Dose e durata massima | Se il lettore lo segue, che cosa può andare storto | Quando inviare al medico, e con quale urgenza | Autorizzato in Italia per quell'uso, regime di fornitura | Fonte |
@@ -227,7 +228,12 @@ Gli altri controlli giudicano ciò che è scritto. B15 cerca ciò che manca.
    non dal testo né a memoria; poi si guarda se il testo lo dice. Le fonti
    arrivano allegate, in PDF o in `fonti_consigli.md`: se mancano ci si ferma e si chiedono,
    senza sostituirle con il web o con copie di terzi. Se si prosegue, le righe senza fonte
-   sono «non controllate» e B15 non è superato;
+   sono «non controllate» e B15 non è superato.
+   **Integratori e dispositivi** non hanno scheda tecnica. Etichetta e istruzioni del
+   produttore valgono solo per uso, dosi e avvertenze, mai per l'efficacia. Per gli
+   integratori servono i limiti del Ministero, il parere EFSA se esiste e una fonte
+   indipendente sulle interazioni; se i limiti divergono si riportano entrambi, e si sommano
+   le dosi dei prodotti consigliati insieme. Divieti e avvisi di sicurezza: MC 8.1;
 5. una casella che la fonte riempie e il testo no è un'**omissione**; lo è anche un elenco di
    eccezioni riportato in parte come se fosse intero. «Non pertinente» si
    scrive e si motiva in poche parole. Al collaudo ogni altra casella dice «nel testo» o

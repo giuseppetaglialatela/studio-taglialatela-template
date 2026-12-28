@@ -227,7 +227,7 @@ Regola: mai una raccomandazione operativa basata su un solo studio di livello 4.
 
 ### 5.2 Cosa NON entra nel registro
 
-Riviste di settore, siti divulgativi, schede prodotto aziendali, blog,
+Riviste di settore, siti divulgativi, schede prodotto aziendali (salvo ME B15), blog,
 aggregatori di foglietti illustrativi. Si leggono per orientarsi; poi si risale
 alla fonte che citano e si registra quella. Se un'affermazione esiste solo su
 una rivista di settore e non è tracciabile a monte, non si usa.
