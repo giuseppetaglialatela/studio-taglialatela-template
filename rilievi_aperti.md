@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A35-A37 dalla prova del 28/12; A26 precisato; A27-A34 della proposta applicati o scartati, mai entrati qui). 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (audit esterno: A35 precisato, aggiunti B8-B13). 28/12/2026 (aggiunti A35-A37 dalla prova del 28/12; A26 precisato; A27-A34 della proposta applicati o scartati, mai entrati qui). 28/12/2026 (A18-A25 applicati e tolti; aggiunti A26 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto del committente) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -112,6 +112,12 @@ B carica anche il PASSO 8.
 **Fatto (28/12/2026).** Visto rileggendo il motore dopo una prova: il percorso articolo dice
 «PASSI 6-8», `carica.py` in fase B carica i PASSI 6 e 7.
 
+**Decisione (28/12/2026), da applicare dopo il primo articolo proposto a una testata.** Il
+giro 3 finisce al PASSO 7. La verifica di validità corrente diventa una sottosezione del
+PASSO 8, caricata anche in fase A con `EXTRA`, e si fa prima del giro 3: al 5c i revisori
+avrebbero già lavorato su una scheda superata. Gli altri controlli del PASSO 8 al 5c. Il
+quinto, struttura del formato, resta per intero: B8 non lo copre (A8).
+
 **Dove.** MC, PERCORSO ARTICOLO, giro 3; `carica.py`, tabella delle fasi.
 
 ---
@@ -166,6 +172,22 @@ Nessuno diventa regola senza un difetto osservato su un lavoro reale.
   lavoro reale.
 - **B7 · Formato 1.** I provider usano anche webcast, caso clinico a bivi e rassegna in
   PDF. Si aggiungono solo su richiesta.
+
+*B8-B13: tagli decisi il 28/12/2026 dopo un audit esterno. Si applicano insieme, dopo il
+primo articolo proposto a una testata, mai con un articolo in stesura.*
+
+- **B8 · Racconti fuori dai moduli**, in `storia_regole.md`: in radice (R46) e letto in
+  fase M, altrimenti chi fa manutenzione vede regole senza il loro fatto (MA 2.1).
+- **B9 · MA 9 in `guida_github.md`**, in radice. Con lo stesso commit: i due rimandi in MA,
+  la voce «9.» di `carica.py`, A5, A6 e A11.
+- **B10 · Togliere Q10** con MA 8.3, i rimandi in MC, MD e scheda di testata, la riga di
+  `conta.py`; nel modello di verdetto di ME la riga Q10 e «7/10», che diventa su 9.
+- **B11 · B9 di ME più corto.** Via i verbi modali e il nesso causale, già nel revisore.
+  Restano «significant», che nel revisore non c'è, e i limiti degli autori.
+- **B12 · Caricare meno.** MA 2 solo in M, spostando in MA 1 «i moduli non si toccano durante
+  una stesura». MA 6 esce da B e F, non da C, che serve anche a rivedere testi esistenti.
+- **B13 · Un solo file per revisore.** Provato per il 5a. Per il 5b il revisore dichiara
+  l'ultima pagina letta di ogni fonte; se non arriva in fondo, righe «non controllate».
 
 ---
 

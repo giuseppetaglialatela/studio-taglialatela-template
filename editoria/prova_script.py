@@ -473,6 +473,78 @@ def b15_modello():
     assert cod == 0 and "| Consiglio | Chi non può |" in out, out
 
 
+# ------------------------------------- audit esterno, 28/12/2026 (frasi inventate)
+
+def _registro(nome, *righe):
+    return scrivi(nome, "id|stato|esito_sintetico|riscontro_verbatim\n" + "\n".join(righe) + "\n")
+
+
+FONTE_A = "La sostanza A si prende la sera dopo il pasto." + " Testo di riempimento." * 15
+
+
+@caso("Audit 28/12/2026: una barra di troppo sposta i campi e lo strumento usciva come superato")
+def passi_barra():
+    f = scrivi("fa.txt", FONTE_A)
+    buona = "F002|verificata|nota|La sostanza A si prende la sera"
+    for i, r in enumerate(["F001|verificata|nota | con barra|passo che nella fonte non esiste",
+                           "F001|verificata|nota|La sostanza A si prende la sera ~~ altro | passo che non esiste",
+                           "F001|verificata|La sostanza A si prende la sera"]):
+        p = _registro(f"barra{i}.csv", buona, r)
+        for arg in (["--id", "F001", f], ["--id", "F002", f], []):
+            cod, out = esegui("controlla_passi.py", p, *arg)
+            assert cod == 2 and "riga 3 (F001)" in out, out
+    cod, out = esegui("controlla_passi.py", _registro("barra_ok.csv", buona, ""), "--id", "F002", f)
+    assert cod == 0 and "trovato 1" in out, out
+
+
+@caso("Audit 28/12/2026: zero passi confrontati non è un controllo superato")
+def passi_zero():
+    cod, out = esegui("controlla_passi.py", _registro("zero.csv", "F001|verificata|nota|"), "--id", "F001", scrivi("fa.txt", FONTE_A))
+    assert cod == 2 and "NON eseguito" in out, out
+
+
+@caso("Audit 28/12/2026: i pezzi sotto 15 caratteri erano scartati senza avviso")
+def passi_corti():
+    cod, out = esegui("controlla_passi.py", _registro("corti.csv", "F001|verificata|nota|La sostanza A si prende la sera ~~ massimo 9 [p. 2]"),
+                      "--id", "F001", scrivi("fa.txt", FONTE_A))
+    assert cod == 1 and "«massimo 9»" in out and "trovato 1" in out and "non controllati 1" in out, out
+
+
+@caso("Audit 28/12/2026: la stessa barra di troppo nel registro letto da controlla_tipografia.py")
+def tipo_barra():
+    t = scrivi("tb.md", "# Uno\n\nSecondo Rossi et al. il valore cala [F001].\n")
+    testa = "id|livello|tipo|citazione|stato\n"
+    cod, out = esegui("controlla_tipografia.py", t, "--fonti", scrivi("tb1.csv", testa + "F001|3|review|Rossi M. Titolo.|verificata\n"))
+    assert cod == 0, out
+    cod, out = esegui("controlla_tipografia.py", t, "--fonti", scrivi("tb2.csv", testa + "F001|3|re|view|Rossi M. Titolo.|verificata\n"))
+    assert cod == 2 and "riga 2 (F001)" in out, out
+
+
+@caso("Audit 28/12/2026: cifre e ricalco leggevano la bibliografia sotto «Fonti»")
+def fonti_non_lette():
+    voce = "Rossi M, Bianchi L, Verdi G. Effect of the substance on body weight in obese adults: a randomized trial over 9 kg."
+    for i, titolo in enumerate(["## Fonti", "## Riferimenti bibliografici", "## 7. Fonti", "## Bibliografia"]):
+        corpo = "# T\n\nLa sostanza A riduce il peso di 5 kg negli adulti obesi trattati.\n\n" + titolo + "\n\n"
+        c = scrivi(f"fc{i}.md", corpo + "Prima voce. La sostanza A riduce il peso di 9 kg negli adulti obesi trattati.\n")
+        cod, out = esegui("controlla_cifre.py", c)
+        assert cod == 0 and "Coppie da valutare: 0" in out, titolo + out
+        a = scrivi(f"ra{i}.md", "# T\n\nPrimo testo.\n\n" + titolo + "\n\n" + voce + "\n")
+        b = scrivi(f"rb{i}.md", "# T\n\nAltro articolo.\n\n" + titolo + "\n\n" + voce + "\n")
+        cod, out = esegui("controlla_ricalco.py", a, b)
+        assert cod == 0, titolo + out
+
+
+@caso("Audit 28/12/2026: dopo «Fonti» il testo riprende e si controlla ancora; «Fonti di calcio» è corpo")
+def fonti_poi_testo():
+    for i, mezzo in enumerate(["## Fonti\n\n### Studi\n\nVoce.\n\n## Seconda parte", "## Fonti di calcio"]):
+        p = scrivi(f"fp{i}.md", "# T\n\nLa sostanza A riduce il peso di 5 kg negli adulti obesi trattati.\n\n" + mezzo +
+                   "\n\nPrima frase. La sostanza A riduce il peso di 9 kg negli adulti obesi trattati.\n")
+        cod, out = esegui("controlla_cifre.py", p)
+        assert cod == 1 and "Coppie da valutare: 1" in out, out
+        cod, out = esegui("controlla_ricalco.py", p, scrivi(f"fq{i}.txt", "La sostanza A riduce il peso di 9 kg negli adulti obesi trattati."))
+        assert cod == 1, out
+
+
 def main():
     falliti, attesi = 0, 0
     for nome, origine, attesa, f in CASI:

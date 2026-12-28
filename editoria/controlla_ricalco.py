@@ -24,7 +24,24 @@ def leggi(p):
     return Path(p).read_text(encoding="utf-8")
 
 
+FONTI = re.compile(r"(?:\d+[.)]?\s*)?(?:fonti|riferimenti bibliografici)\s*$", re.I)
+
+
+def senza_fonti(t):
+    """Toglie le sezioni «## Fonti» e «## Riferimenti bibliografici», fino al titolo successivo
+    di pari livello o superiore: il testo che viene dopo si controlla."""
+    fuori, livello = [], 0
+    for r in t.split("\n"):
+        m = re.match(r"(#+)\s*(.*)", r)
+        if m and (not livello or len(m.group(1)) <= livello):
+            livello = len(m.group(1)) if FONTI.match(m.group(2)) else 0
+        if not livello:
+            fuori.append(r)
+    return "\n".join(fuori)
+
+
 def parole(t):
+    t = senza_fonti(t)
     t = re.sub(r"[-\u2010\u00ad]\s*\n\s*", "", t)
     t = re.split(r"(?im)^\W*(?:\d+[.)]?\s*)?(?:bibliografia|riferimenti)\s*$", t)[0] if len(t) < 400000 else t
     t = re.sub(r"\[[^\]]*\]", " ", t)

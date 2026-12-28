@@ -38,7 +38,24 @@ VUOTE = set("della delle dello degli dalla dalle nella nelle sulla sulle anche c
 SERVIZIO = re.compile(r"^\W*(?:\d+[.)]?\s*)?(?:bibliografia|riferimenti)\s*$", re.I)
 
 
+FONTI = re.compile(r"(?:\d+[.)]?\s*)?(?:fonti|riferimenti bibliografici)\s*$", re.I)
+
+
+def senza_fonti(t):
+    """Toglie le sezioni «## Fonti» e «## Riferimenti bibliografici», fino al titolo successivo
+    di pari livello o superiore: il testo che viene dopo si controlla."""
+    fuori, livello = [], 0
+    for r in t.split("\n"):
+        m = re.match(r"(#+)\s*(.*)", r)
+        if m and (not livello or len(m.group(1)) <= livello):
+            livello = len(m.group(1)) if FONTI.match(m.group(2)) else 0
+        if not livello:
+            fuori.append(r)
+    return "\n".join(fuori)
+
+
 def pulisci(t):
+    t = senza_fonti(t)
     t = t.replace("\u2010", "-").replace("\u00ad", "").replace("−", "-").replace("’", "'")
     righe = []
     for r in t.splitlines():

@@ -18,7 +18,8 @@ Cinque controlli, nessun giudizio sul significato:
       registro approvato è impersonale (MC 7.2).
 Se il testo non ha alcun richiamo T1 è «non applicabile», e lo è T2 se non trova autori.
 Richiami riconosciuti: [F012], [F012, F014], [3], [3,4], apici ¹²³.
-Salta titoli, sezioni di servizio e bibliografia. Esce 1 se trova T1 o T2.
+Salta titoli, sezioni di servizio e bibliografia. Esce 1 se trova T1 o T2,
+2 se una riga del registro ha un numero di campi diverso dalla testata.
 """
 import re
 import sys
@@ -63,9 +64,16 @@ def frasi(cap):
 
 
 def primi_autori(percorso):
-    out = {}
-    for riga in open(percorso, encoding="utf-8"):
+    out, campi = {}, None
+    for n, riga in enumerate(open(percorso, encoding="utf-8-sig"), 1):
+        if not riga.strip():
+            continue
         c = riga.split("|")
+        campi = campi or len(c)
+        if len(c) != campi:
+            print(f"Registro, riga {n} ({c[0][:20].strip()}): {len(c)} campi invece di {campi}. "
+                  "Una barra «|» di troppo o di meno sposta i campi: controllo NON eseguito.")
+            sys.exit(2)
         if len(c) > 3 and re.match(r"F\d+$", c[0]):
             out[c[0]] = c[3].split()[0].strip(",.").lower() if c[3].split() else ""
     return out

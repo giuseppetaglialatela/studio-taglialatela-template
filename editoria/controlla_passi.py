@@ -16,7 +16,10 @@ segna un taglio. Esiti:
 Non vede l'eccezione che sta più avanti o nella frase dopo.
 Non giudica il significato: un passo TROVATO può essere fuori contesto. Le tabelle e le
 colonne del PDF possono dare un DIVERSO o un ASSENTE falso: si guarda la pagina.
-Esce 1 se c'è un esito diverso da TROVATO.
+I pezzi sotto 15 caratteri non si confrontano: si elencano come «non controllati».
+Esce 1 se c'è un esito diverso da TROVATO o un pezzo non controllato; 2 se il controllo non
+è stato eseguito: fonte illeggibile, nessun passo, riga del registro con una barra «|» di
+troppo o di meno, che sposta i campi.
 """
 import difflib
 import re
@@ -41,7 +44,8 @@ def norma(t):
     return t.strip()
 
 
-def passi(campo):
+def passi(campo, corti=None):
+    """I passi del campo; in «corti», se dato, finiscono i pezzi troppo brevi."""
     campo = campo.strip()
     if campo.startswith('"') and campo.endswith('"'):
         campo = campo[1:-1]
@@ -55,6 +59,8 @@ def passi(campo):
             x = re.sub(r"\s-\s*cap\d.*$", "", x).strip(' "')
             x = re.sub(r"\((?:par|sez|tab|abstract|results|methods|p)\b[^)]*\)\s*$", "", x, flags=re.I).strip(' "')
             pezzi = [s.strip(" .;,") for s in x.split("\0")]
+            if corti is not None:
+                corti.extend(s for s in pezzi if len(s) < 15 and re.search(r"\w", s))
             pezzi = [s for s in pezzi if len(s) >= 15]
             if pezzi:
                 out.append(pezzi)
@@ -124,6 +130,12 @@ def main(argv):
     if "riscontro_verbatim" not in testa:
         print("Il registro non ha il campo riscontro_verbatim: nessun passo da controllare.")
         return 2
+    storte = [(n, r) for n, r in enumerate(righe[1:], 2) if r.strip() and len(r.split("|")) != len(testa)]
+    if storte:
+        for n, r in storte:
+            print(f"riga {n} ({r.split('|')[0][:20]}): {len(r.split('|'))} campi invece di {len(testa)}")
+        print("Una barra «|» di troppo o di meno sposta i campi: controllo NON eseguito.")
+        return 2
     reg = [dict(zip(testa, r.split("|"))) for r in righe[1:] if r.strip()]
     if "--id" not in argv:
         verif = [r for r in reg if r["stato"].startswith("verificata")]
@@ -146,7 +158,14 @@ def main(argv):
         print("La fonte non contiene testo leggibile (scansione?): controllo NON eseguito.")
         return 2
     conti = {"TROVATO": 0, "TAGLIATO": 0, "DIVERSO": 0, "ASSENTE": 0}
-    for pezzi in passi(riga["riscontro_verbatim"]):
+    corti = []
+    elenco = passi(riga["riscontro_verbatim"], corti)
+    for s in corti:
+        print(f"NON CONTROLLATO  troppo breve: «{s}»")
+    if not elenco:
+        print(f"{chi}: nessun passo confrontato, controllo NON eseguito.")
+        return 2
+    for pezzi in elenco:
         for p in pezzi:
             n = norma(p)
             if n in fonte:
@@ -167,8 +186,9 @@ def main(argv):
                 a, b = re.findall(r"\d+(?:[.,]\d+)?", n), re.findall(r"\d+(?:[.,]\d+)?", f)
                 if a != b:
                     print(f"         CIFRE DIVERSE: {a} contro {b}")
-    print(f"{chi}: " + ", ".join(f"{k.lower()} {v}" for k, v in conti.items()))
-    return 1 if sum(conti.values()) > conti["TROVATO"] else 0
+    print(f"{chi}: " + ", ".join(f"{k.lower()} {v}" for k, v in conti.items())
+          + (f", non controllati {len(corti)}" if corti else ""))
+    return 1 if corti or sum(conti.values()) > conti["TROVATO"] else 0
 
 
 if __name__ == "__main__":
