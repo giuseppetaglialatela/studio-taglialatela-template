@@ -1,6 +1,6 @@
 # RILIEVI APERTI
 Coda delle modifiche ai moduli in attesa di una sessione dedicata.
-Studio Taglialatela · settore editoria · Ultima modifica: 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
+Studio Taglialatela · settore editoria · Ultima modifica: 28/12/2026 (aggiunti A20-A25 e B4-B7). 27/12/2026 (aggiunti A17, A18, A19). 18/12/2026 (A10, A12-A16 e C4 applicati e tolti; C1 corretto; A1, A2, A3, A7, A8, A9 applicati, A4 scartato; C2-C6 spostati nel progetto Mediserve) · Governato da MA
 
 **Perché esiste.** MA §2.1 (R39) vieta di toccare i moduli durante una sessione di
 stesura: i rilievi si accumulano e si applicano in una sessione dedicata. Fino a
@@ -107,10 +107,79 @@ descrizione iniziale si ferma a T4.
 
 ---
 
+### A20-A25 · Ordine di lavoro del 28/12/2026
+Testo integrale, con decisioni, prove richieste e compensazione dei byte: progetto
+Claude del motore, `claude/modifiche-motore-editoria-20261228.md`. Qui il fatto e i
+punti da sciogliere prima di applicare. **Non applicati.** Base: commit `2a38d36`.
+
+**Fatto comune (28/12/2026).** Prova alla cieca su un testo ECM di terzi del 2021 (34
+pagine, 293 frasi, nessuna con fonte): 11 rilievi clinici gravi, 8 dei quali omissioni;
+uno solo trovato da uno strumento.
+
+### A20 · carica.py — uscita a parti
+**Modifica.** Salvare il testo in parti da massimo 25.000 byte in `/tmp/editoria_fase/`,
+a schermo solo l'elenco; `--stampa` conserva il comportamento attuale. Aggiornare MA 4.
+
+**Fatto (28/12/2026).** `carica.py C --formato 1` stampa 98.440 byte e lo schermo li
+tronca. Misurate anche le altre fasi (formato 1): A 73.499, B 65.142, F 57.041, M 133.489.
+Nella stessa sessione un'uscita di 29,9 KB è stata troncata: il difetto riguarda tutte
+le fasi, non solo la C.
+
+**Da sciogliere.** La prova «identico byte per byte» va fatta sul corpo: `--stampa`
+aggiunge in coda la riga dei byte e delle sezioni omesse.
+
+### A21 · ME — B15, omissioni di sicurezza
+**Modifica.** Nuovo controllo bloccante dopo B14; esempio di verdetto a 15/15.
+
+**Fatto.** Quello comune: nessuna regola cercava ciò che manca.
+
+**Da sciogliere.** (1) Il fatto viene da un testo altrui: non è misurato se i testi
+scritti con il motore hanno lo stesso difetto. (2) Gli RCP dal sito AIFA non si leggono
+in automatico (MC PASSO 8): servono i PDF dall'autore. (3) Allineare «COSA IL COLLAUDO
+NON FA». (4) Accettazione: testo nuovo con almeno 10 omissioni note in una chiave a
+parte, tre esecuzioni in chat separate, soglia 9 su 10 e tutte le gravi; più un testo già
+corretto per i falsi allarmi. I testi della prova del 28/12 non valgono.
+
+### A22 · MC — B15 già in stesura
+**Modifica.** Una riga in PASSO 7: la riga di B15 si compila prima di scrivere un consiglio.
+
+**Fatto.** Quello comune. Dipende da A21.
+
+**Da sciogliere.** Il comando `--sezione ME CONTROLLI BLOCCANTI` funziona, ma carica
+14.007 byte in fase B (65.142) per una sola tabella: valutare le voci scritte nella riga.
+
+### A23 · conta.py — B10 senza `--strumentale`
+**Modifica.** Stampare «ripartizione non misurata: indicare le sezioni con --strumentale».
+
+**Fatto (28/12/2026).** Eseguito senza l'opzione, stampa «sostanza 100% / strumentale 0%»,
+che sembra una misura.
+
+**Da sciogliere.** Un testo che davvero non ha sezioni strumentali non avrebbe modo di
+dichiararlo e non passerebbe B10: serve un valore esplicito, per esempio «nessuna».
+
+### A24 · controlla_tipografia.py — testo senza richiami
+**Modifica.** T1 e T2 dicono «non applicabile: nessun richiamo nel testo», non `0`.
+
+**Fatto (28/12/2026).** Su un testo senza richiami stampa T1 0 e T2 0, come se fosse pulito.
+
+**Da sciogliere.** Su un testo senza richiami che cita un autore per nome, oggi T2 segnala
+1 ed esce con codice 1. Con la modifica alla lettera direbbe «non applicabile» uscendo 1,
+e l'autore senza nota sparirebbe dall'elenco. Proposta: «non applicabile» per T2 solo
+quando non trova nulla. Da fare insieme ad A19, stesso file.
+
+### A25 · Moduli — nome di un committente
+**Modifica.** Sostituirlo con «una dispensa per un provider»; restano le testate nelle schede.
+
+**Fatto (28/12/2026).** Cinque occorrenze nei moduli: MB riga 439, MC righe 269, 275 e
+472, MD riga 475. Altre in questo file (intestazione e sezione C) e una nell'addendum
+delle schede. La cronologia pubblica le conserva comunque.
+
+---
+
 ## B. CANDIDATI — non sono rilievi finché non hanno un fatto
 
 Stanno qui per non essere riscoperti da capo, **non** per essere applicati.
-Nessuno dei due diventa regola senza un difetto osservato su un lavoro reale.
+Nessuno diventa regola senza un difetto osservato su un lavoro reale.
 
 - **B1 · Accessibilità dichiarata all'ingresso a registro.** Annotare, quando una
   fonte entra, se sia ad accesso libero o dietro barriera. *Contro:*
@@ -127,6 +196,14 @@ Nessuno dei due diventa regola senza un difetto osservato su un lavoro reale.
   prossimo articolo:* nel PDRN era stato omesso un risultato favorevole dichiarato
   dagli autori, e il revisore che legge solo l'elenco non può vederlo. *Contro:*
   è lavoro in più, e non è dimostrato che l'avrebbe evitato.
+- **B4 · Revisione di un testo altrui senza registro** (fase C). Solo se arriva un incarico.
+- **B5 · Residui di copia** («(…)», sigle inglesi rimaste): possibile controllo in
+  `controlla_tipografia.py`.
+- **B6 · Parole che rassicurano o attenuano** (favorevole, ben tollerato, lieve,
+  transitorio, innocuo): possibile elenco di segnalazione, se il difetto compare in un
+  lavoro reale.
+- **B7 · Formato 1.** I provider usano anche webcast, caso clinico a bivi e rassegna in
+  PDF. Si aggiungono solo su richiesta.
 
 ---
 
