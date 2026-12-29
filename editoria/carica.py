@@ -69,8 +69,11 @@ MAPPA = {
 FASI_CON_FORMATO = "ABC"
 CARTELLA = "/tmp/editoria_fase"
 LIMITE = 25000  # byte per parte
-# sottosezioni che servono anche a fasi in cui il passo intero non si carica
-EXTRA = {"A": [("MC", "### 8.1")], "C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
+# sottosezioni che servono anche a fasi in cui il passo intero non si carica: vanno fino al
+# titolo seguente o alla riga ---
+EXTRA = {"A": [("MC", "### 8.1"), ("MC", "### 7.2"), ("ME", "**B15 — ")],
+         "B": [("ME", "**B15 — ")],
+         "C": [("MC", "### 1.1"), ("MC", "### 7.2")]}
 
 
 def sezioni(testo):
@@ -215,11 +218,11 @@ def main(argv):
                 omesse.append(f"{mod} {k}")
     for mod, inizio in EXTRA.get(fase, []):
         intero = "".join(t for _, t in testi[mod])
-        m = re.search(r"(?ms)^" + re.escape(inizio) + r"\b.*?(?=^#{2,3} |\Z)", intero)
+        m = re.search(r"(?ms)^" + re.escape(inizio) + r".*?(?=^#{2,3} |^---$|\Z)", intero)
         if m is None:
             print(f"CARICAMENTO FERMATO: {mod} non ha la sottosezione '{inizio}'.")
             return 1
-        stampato.append((f"{mod} {inizio.lstrip('# ')}", m.group(0)))
+        stampato.append((f"{mod} {inizio.strip('#* —')}", m.group(0)))
     corpo = "".join(testo for _, testo in stampato)
     riepilogo = (f"Fase {fase}" + (f", formato {formato}" if formato else "")
                  + f": {len(corpo.encode('utf-8'))} byte caricati")

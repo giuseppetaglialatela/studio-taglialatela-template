@@ -1,6 +1,6 @@
 # MA — NUCLEO
 Motore di scrittura scientifica — settore farmacia
-Studio Taglialatela · Ultima modifica: 28/12/2026 (tagli dopo l'audit e la prova) · Dipendenze: nessuna · Rilievi R28, R29, R39, R44, R46
+Studio Taglialatela · Ultima modifica: 29/12/2026 (byte caricati nelle fasi A e B) · Dipendenze: nessuna · Rilievi R28, R29, R39, R44, R46
 
 Questo file resta attivo in ogni fase, salvo la sezione 2 (solo manutenzione) e la 6
 (aprire un lavoro). Il resto si carica per fase dal router (sezione 4).
@@ -222,8 +222,8 @@ Le tre chat di un lavoro (sezione 7) sono le fasi A, B e C.
 
 | Fase | Che cosa si fa | Byte caricati, articolo per rivista |
 |---|---|---|
-| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 70.400 |
-| B | PASSI 6-7: buchi e stesura | 60.700 |
+| A | PASSI 0-5: delimitazione, obiettivi, ricerca, scheletro, saggio di prosa | 80.500 |
+| B | PASSI 6-7: buchi e stesura | 65.200 |
 | C | PASSI 8-9: verifica, pacchetto, collaudo; revisione di un testo esistente | 94.200 |
 | F | Solo fonti: ricerca bibliografica, aggiornamento del registro | 50.100 |
 | M | Manutenzione del motore, scheda di una testata nuova: moduli interi | 124.400 |

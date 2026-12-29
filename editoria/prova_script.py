@@ -267,6 +267,15 @@ def carica_sottosezioni():
     assert "### 1.1 " in out and "### 7.2 " in out, out[-400:]
 
 
+@caso("29/12/2026, articolo su un integratore: le fasi A e B chiedevano B15 (e A il registro) senza caricarli")
+def carica_b15():
+    for fase, attesi in (("A", ("**B15 — ", "### 7.2 ")), ("B", ("**B15 — ", "### 7.2 ")), ("C", ("**B15 — ", "### 7.2 "))):
+        _, out = esegui("carica.py", fase, "--formato", "2", "--stampa")
+        for x in attesi:
+            assert out.count("\n" + x) == 1, f"fase {fase}: {x!r} compare {out.count(chr(10) + x)} volte"
+        assert "**È grave**" in out and "Punto cieco del revisore" in out, f"fase {fase}: B15 tagliato"
+
+
 @caso("28/12/2026: carica.py C stampava 98.440 byte e lo schermo li troncava: uscita a parti")
 def carica_parti():
     cart = os.path.join(TMP, "parti")
@@ -465,6 +474,15 @@ def b15_specifica():
         cod, out = _b15(f"s{i}.md", **c)
         assert cod == 0, out
     assert "1 non controllate" in out, out
+
+
+@caso("29/12/2026, articolo su un integratore: «NC» dentro la casella non contato, 1 su 3")
+def b15_nc_interno():
+    cod, out = _b15("nc1.md", c1="NC: manca una fonte", c2="2 g al giorno; NC sui limiti del Ministero",
+                    c3="Nessuna dose sicura. Non controllati i limiti del Ministero")
+    assert cod == 0 and "3 non controllate" in out, out
+    cod, out = _b15("nc2.md", c1="ipertensione non controllata, asma non controllato, gravidanza")
+    assert cod == 0 and "0 non controllate" in out, out
 
 
 @caso("Prova del 28/12/2026: la fase A non carica le colonne di B15, le stampa lo strumento")

@@ -9,8 +9,8 @@ Uso: python3 controlla_b15.py tabella.md     controlla la tabella
 Ferma: tabella assente o senza righe, casella vuota, «non pertinente» senza motivo,
 casella fatta SOLO di formule generiche («se controindicato», «vedi scheda»), medicinale
 la cui fonte non cita i paragrafi 4.3 e 4.4. Accetta NP e NC per «non pertinente» e «non
-controllata», e il rimando a un'altra riga («Come 6»). Conta le caselle «non controllata», che non
-fermano ma impediscono di dichiarare B15 superato.
+controllata», e il rimando a un'altra riga («Come 6»). Conta le caselle «non
+controllata», anche con NC a metà casella: non fermano ma impediscono di dichiarare B15 superato.
 NON vede: una casella specifica ma incompleta o sbagliata, un consiglio che manca dalla
 tabella, una tabella scritta dopo il testo. Un esito pulito non è un B15 superato.
 Esce 1 se qualcosa è da completare.
@@ -35,6 +35,9 @@ VUOTE = re.compile(
 
 NP = r"(?:non pertinente|NP)\b"
 NC = r"(?:non controllat[aeio]|NC)\b"
+# dentro una casella vale solo la sigla, o la formula a inizio frase: «ipertensione non
+# controllata» è una malattia, non una verifica mancante
+NC_DENTRO = re.compile(r"\bNC\b|(?:^|[.;:]\s+)[Nn]on controllat[aeio]\b")
 STATO = re.compile(r"\bnel testo\b|\bomess[oaie]\b", re.I)
 
 
@@ -94,7 +97,7 @@ def main(argv):
             elif collaudo and not re.match(f"{NP}|{NC}", x, re.I) and not STATO.search(x):
                 guai.append(f"riga {i}, {nome}: manca «nel testo» o «omesso»")
             omesse += bool(re.search(r"\bomess[oaie]\b", x, re.I))
-        sospese += sum(bool(re.match(NC, x, re.I)) for x in c[1:])
+        sospese += sum(bool(re.match(NC, x, re.I) or NC_DENTRO.search(x)) for x in c[1:])
         fonte = c[-1]
         if not c[0]:
             guai.append(f"riga {i}: manca il consiglio")
